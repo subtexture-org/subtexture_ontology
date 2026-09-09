@@ -8,7 +8,8 @@ Notation (also printed at the top of the file):
   Class < Super       subclass; Thing means it has an id and a lifetime
   Class ⌂             foldered: authored as a markdown file under <Kit>/<Class>/
   prop!               required (cardinality or minCardinality ≥ 1 on the class)
-  prop*               multi-valued (ordering bag/seq declared, or the class states max-1 for others and not this)
+  prop*               multi-valued (ordering bag/seq declared, or used in a qualified cardinality)
+  prop→Class!  prop→Class+   exactly one / at least one link of that class is required
   prop→Class          object property; value is another Thing's id
   prop:type           datatype other than string (date, dateTime, integer, ...)
   prop{a|b|c}         enumerated values
@@ -74,6 +75,16 @@ def main():
                     v = g.value(r, k)
                     if v is not None and int(v) == 1: max1[c].add(p)
 
+    qualified = defaultdict(list)   # class -> [(prop, onClass, marker)]
+    qualified_props = set()
+    for c in classes:
+        for r in g.objects(c, RDFS.subClassOf):
+            if isinstance(r, BNode) and (r, RDF.type, OWL.Restriction) in g and g.value(r, OWL.onClass) is not None:
+                p = g.value(r, OWL.onProperty); oc = g.value(r, OWL.onClass)
+                exact = g.value(r, OWL.qualifiedCardinality); mn = g.value(r, OWL.minQualifiedCardinality)
+                marker = "!" if exact is not None and int(exact) == 1 else ("+" if mn is not None and int(mn) >= 1 else "")
+                qualified[c].append((p, oc, marker)); qualified_props.add(p)
+
     # properties by domain (expanding unions)
     by_domain = defaultdict(list)
     props = [p for t in (OWL.ObjectProperty, OWL.DatatypeProperty) for p in g.subjects(RDF.type, t) if isinstance(p, URIRef) and kit_of(p)]
@@ -91,8 +102,7 @@ def main():
         s = local(p)
         if cls is not None and p in required[cls]: s += "!"
         ordering = g.value(p, URIRef(ns["copia"] + "ordering")) if "copia" in ns else None
-        uses_cardinality = cls is not None and bool(max1[cls])
-        if ordering is not None or (uses_cardinality and p not in max1[cls] and p not in required[cls]):
+        if ordering is not None or p in qualified_props:
             s += "*"
         rng = g.value(p, RDFS.range)
         if rng is not None:
@@ -108,7 +118,7 @@ def main():
     out.append(f"# subtexture shape — generated {datetime.date.today()} from the kits: " + ", ".join(f"{s['name']} {s['version']}" for s in sources))
     out.append("# Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.")
     out.append("# Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.")
-    out.append("# Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared, or unbounded where the class bounds others) | prop→Class object link | prop:type non-string | prop{a|b} enumerated")
+    out.append("# Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one | prop→Class object link | prop:type non-string | prop{a|b} enumerated")
     out.append("")
     for kit in KITS:
         kit_classes = sorted((c for c in classes if kit_of(c) == kit), key=lambda c: (c != GL.Thing, not is_thing(g, c), local(c)))
@@ -128,6 +138,8 @@ def main():
             ps = sorted((p for p in by_domain.get(c, []) if kit_of(p) == kit), key=lambda p: (p not in required[c], local(p)))
             line = head
             if ps: line += "  " + " ".join(render_prop(p, c) for p in ps)
+            if qualified.get(c):
+                line += "  " + " ".join(f"{local(p)}→{local(oc)}{m}" for p, oc, m in sorted(qualified[c], key=lambda t: (t[2] != '!', local(t[1]))))
             if members[c]: line += "  = {" + " | ".join(members[c]) + "}"
             out.append(line)
         # domain-less properties of this kit
