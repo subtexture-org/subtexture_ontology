@@ -1,0 +1,3041 @@
+@prefix copia: <https://repolex.ai/ontology/copia/> .
+@prefix fm: <https://repolex.ai/ontology/git-lex/fm/> .
+@prefix git: <https://repolex.ai/ontology/git-lex/git/> .
+@prefix git-lex: <https://repolex.ai/ontology/git-lex/> .
+@prefix git2: <https://repolex.ai/ontology/git-lex/git2/> .
+@prefix md: <https://repolex.ai/ontology/git-lex/md/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pan: <https://repolex.ai/ontology/pan/> .
+@prefix ravel: <https://repolex.ai/ontology/ravel/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
+@prefix soul: <https://repolex.ai/ontology/soul/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://repolex.ai/ontology/copia> a owl:Ontology ;
+    rdfs:label "Copia Kit Ontology" ;
+    rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
+    owl:imports soul: ;
+    owl:versionInfo "0.34.0" .
+
+copia:ScenarioTake a owl:Class ;
+    rdfs:label "ScenarioTake" ;
+    rdfs:comment "One attempt at a Scenario. Intent and prediction go in the body BEFORE anything is fired — that is the entire point of the class. The scene is required and never inherited: it is what varies between takes." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass copia:Scenario ;
+            owl:onProperty git-lex:relatedToId ;
+            owl:qualifiedCardinality 1 ],
+        [ a owl:Restriction ;
+            owl:onClass copia:Place ;
+            owl:onProperty git-lex:relatedToId ;
+            owl:qualifiedCardinality 1 ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality 1 ;
+            owl:onClass copia:Being ;
+            owl:onProperty git-lex:relatedToId ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality 1 ;
+            owl:onClass copia:Outfit ;
+            owl:onProperty git-lex:relatedToId ],
+        git-lex:Thing ;
+    git-lex:authoringGuidance """
+## References (required — a take will not save without them)
+Name the Scenario, the Place, the Being(s) and the Outfit(s) this take uses in
+`relatedToId`, in angle-bracket form: <copia/Place/greenhouse>. One reference per
+list item. The exact counts are printed beside the key in the document itself.
+There is no relatedToPlaceId any more; every reference goes in the one list.
+
+## Intent
+What this take is reaching for. Write it BEFORE anything is fired - afterwards it is a description, not a prediction, and the comparison is gone.
+
+## Prediction
+What you expect to land and what you think is risky. Also before firing.
+
+## Changed
+The one thing altered since the last take. One. Change three and a verdict of "worse" teaches you nothing.
+
+## The acts
+Each skill run in order - what it was told to do, and what came back.
+
+## How it went
+After the frames land: where it told the story, where it drifted, and the shot number where it turned.
+""" ;
+    git-lex:foldered true .
+
+copia:Shotlist a owl:Class ;
+    rdfs:label "Shotlist" ;
+    rdfs:comment "The lines that were fired, in fired order, kept in the body. Every shot list comes from a brief; naming which one is what makes the pair worth keeping." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass copia:Brief ;
+            owl:onProperty git-lex:relatedToId ;
+            owl:qualifiedCardinality 1 ],
+        git-lex:Thing ;
+    git-lex:authoringGuidance """
+## References (required — a shot list will not save without one)
+Name the Brief this list was fired from in `relatedToId`, angle-bracket form:
+<copia/Brief/identifier>. There is no relatedToBriefId any more.
+
+## The lines
+A numbered markdown list, one prompt per line, in the order fired. The list number is the shot number - it is how a frame that went wrong is traced back to the line that made it.
+
+## Notes
+Anything about this firing - what departed from the brief, and why.
+""" ;
+    git-lex:foldered true .
+
+copia:affordance a owl:DatatypeProperty ;
+    rdfs:label "affordance" ;
+    rdfs:comment "How this item appears in a scene: 'wearable' (clothing), 'holdable' (carried), or 'prop' (ambient)." ;
+    rdfs:domain copia:Item ;
+    rdfs:range copia:AffordanceValue .
+
+copia:back a copia:CameraFocus ;
+    rdfs:label "back" .
+
+copia:back-quarter-view a copia:SubjectView ;
+    rdfs:label "three-quarter back view" .
+
+copia:back-view a copia:SubjectView ;
+    rdfs:label "back view" .
+
+copia:background a copia:CameraFocus ;
+    rdfs:label "the background" .
+
+copia:being a copia:CameraFocus ;
+    rdfs:label "the subject" .
+
+copia:beingDepictedBy a owl:DatatypeProperty ;
+    rdfs:label "being depicted by" ;
+    rdfs:comment "URL or path to a render of this being." ;
+    rdfs:domain copia:Being ;
+    rdfs:range xsd:string .
+
+copia:beingDescription a owl:DatatypeProperty ;
+    rdfs:label "being description" ;
+    rdfs:comment "Canonical prose identity. The scene* fields carry the structured defaults (characters/posture/expression/gaze)." ;
+    rdfs:domain copia:Being ;
+    rdfs:range xsd:string .
+
+copia:beingName a owl:DatatypeProperty ;
+    rdfs:label "being name" ;
+    rdfs:comment "Short handle." ;
+    rdfs:domain copia:Being ;
+    rdfs:range xsd:string .
+
+copia:bottom-view a copia:SubjectView ;
+    rdfs:label "seen from below" .
+
+copia:cameraFocus a owl:ObjectProperty ;
+    rdfs:label "camera focus" ;
+    rdfs:comment "The focal subject(s) of the frame — what the composition is built around. One or more copia:CameraFocus individuals. A STRONG-BIAS steer: projected as the prompt's lead clause. Multi-valued (face+hands valid). Per-render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:CameraFocus ;
+    copia:ordering "bag" .
+
+copia:centered a copia:CameraFraming ;
+    rdfs:label "centered" .
+
+copia:chest a copia:CameraFocus ;
+    rdfs:label "chest" .
+
+copia:close-up a copia:CameraDistance ;
+    rdfs:label "close-up" .
+
+copia:connectsToPlaceId a owl:ObjectProperty ;
+    rdfs:label "connects to place id" ;
+    rdfs:comment "Another place reachable from this one. Symmetric by convention. Joined by placeId." ;
+    rdfs:domain copia:Place ;
+    rdfs:range copia:Place .
+
+copia:dancing a copia:Action ;
+    rdfs:label "dancing" ;
+    copia:suggestsPose copia:arabesque,
+        copia:leg-extension,
+        copia:split,
+        copia:straddle .
+
+copia:dateNoticed a owl:DatatypeProperty ;
+    rdfs:label "date noticed" ;
+    rdfs:comment "When this texture was noticed or captured." ;
+    rdfs:domain copia:Texture ;
+    rdfs:range xsd:date .
+
+copia:depictedBy a owl:DatatypeProperty ;
+    rdfs:label "depicted by" ;
+    rdfs:comment "URL or path to a render of this place." ;
+    rdfs:domain copia:Place ;
+    rdfs:range xsd:string .
+
+copia:depictsId a owl:ObjectProperty ;
+    rdfs:label "depicts id" ;
+    rdfs:comment "A canon Thing present in this Moment's frame — a Being, Item, Outfit, or Place. Multi-valued — one YAML list item per Thing; do not repeat the key. Joined by the target's id; the kind is read from the target's rdf:type. The flat presence/retrieval layer; authored binding (who wears what) lives in the soul corpus, not here. PNG-derived pixel regions live in copia:hasRegionId (a separate channel)." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:Depictable ;
+    copia:ordering "bag" .
+
+copia:doing-yoga a copia:Action ;
+    rdfs:label "doing yoga" ;
+    copia:suggestsPose copia:childs-pose,
+        copia:down-dog,
+        copia:leg-extension,
+        copia:split,
+        copia:straddle,
+        copia:tree-pose,
+        copia:warrior-2 .
+
+copia:dreamComposedAt a owl:DatatypeProperty ;
+    rdfs:label "composed at" ;
+    rdfs:comment "When this dream was written (ISO timestamp with tz). The ONE dream timestamp (dateNoticed was a stray Texture property; it collapses into this)." ;
+    rdfs:domain copia:Dream ;
+    rdfs:range xsd:dateTime .
+
+copia:dreamConsumed a owl:DatatypeProperty ;
+    rdfs:label "consumed" ;
+    rdfs:comment "Whether this dream has been delivered into a session's context. The wake-adapter flips this true on injection; only unconsumed dreams are eligible. Default false." ;
+    rdfs:domain copia:Dream ;
+    rdfs:range xsd:boolean .
+
+copia:dreamMomentId a owl:ObjectProperty ;
+    rdfs:label "dream moment id" ;
+    rdfs:comment "The Moment this dream produced — value is the target's momentId. The dream is composed first; the Moment renders from it." ;
+    rdfs:domain copia:Dream ;
+    rdfs:range copia:Moment .
+
+copia:ears a copia:CameraFocus ;
+    rdfs:label "ears" .
+
+copia:environment a copia:CameraFocus ;
+    rdfs:label "the surrounding environment" .
+
+copia:equippedByBeingId a owl:ObjectProperty ;
+    rdfs:label "equipped by being id" ;
+    rdfs:comment "The Being that owns/carries this item by default. Joined by beingId." ;
+    rdfs:domain copia:Item ;
+    rdfs:range copia:Being .
+
+copia:extreme-high-angle a copia:CameraAngle ;
+    rdfs:label "extreme high angle" .
+
+copia:extreme-low-angle a copia:CameraAngle ;
+    rdfs:label "extreme low angle" .
+
+copia:eyes a copia:CameraFocus ;
+    rdfs:label "eyes" .
+
+copia:face a copia:CameraFocus ;
+    rdfs:label "face" .
+
+copia:feet a copia:CameraFocus ;
+    rdfs:label "feet" .
+
+copia:firstVisited a owl:DatatypeProperty ;
+    rdfs:label "first visited" ;
+    rdfs:comment "When the agent first arrived." ;
+    rdfs:domain copia:Place ;
+    rdfs:range xsd:date .
+
+copia:front-quarter-view a copia:SubjectView ;
+    rdfs:label "three-quarter front view" .
+
+copia:front-view a copia:SubjectView ;
+    rdfs:label "front view" .
+
+copia:full-figure a copia:CameraFocus ;
+    rdfs:label "full figure" .
+
+copia:genLoras a owl:DatatypeProperty ;
+    rdfs:label "gen loras" ;
+    rdfs:comment "The LoRA stack applied to this render, each as 'name:strength'. Multi-valued — one YAML list item per LoRA; do not repeat the key." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string ;
+    copia:ordering "seq" .
+
+copia:group a copia:CameraFocus ;
+    rdfs:label "the group together" .
+
+copia:groupDepictedBy a owl:DatatypeProperty ;
+    rdfs:label "group depicted by" ;
+    rdfs:comment "URL or path to a cover/representative render for this group." ;
+    rdfs:domain copia:Group ;
+    rdfs:range xsd:string .
+
+copia:groupTitle a owl:DatatypeProperty ;
+    rdfs:label "group title" ;
+    rdfs:comment "Human-facing title of the group." ;
+    rdfs:domain copia:Group ;
+    rdfs:range xsd:string .
+
+copia:hair a copia:CameraFocus ;
+    rdfs:label "hair" .
+
+copia:hands a copia:CameraFocus ;
+    rdfs:label "hands" .
+
+copia:hasRegionId a owl:ObjectProperty ;
+    rdfs:label "has region id" ;
+    rdfs:comment "A SAM3-segmented region of this Moment — PNG-derived pixel evidence. Multi-valued — one YAML list item per region; do not repeat the key. Joined by the region's id (Sam3Region:<descriptor>/<NN>). Distinct from copia:depictsId (the canon cast); writer-known split preserved at stamp time. Re-extracted in place when iris.segment evolves." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:Sam3Region ;
+    copia:ordering "bag" .
+
+copia:high-angle a copia:CameraAngle ;
+    rdfs:label "high angle" .
+
+copia:hips a copia:CameraFocus ;
+    rdfs:label "hips" .
+
+copia:inPlaceId a owl:ObjectProperty ;
+    rdfs:label "in place id" ;
+    rdfs:comment "The Place this item sits in (for ambient props). Joined by placeId." ;
+    rdfs:domain copia:Item ;
+    rdfs:range copia:Place .
+
+copia:inSequenceId a owl:ObjectProperty ;
+    rdfs:label "in sequence id" ;
+    rdfs:comment "A Sequence (ordered Group) this Moment belongs to. Multi-valued — one YAML list item per Sequence; do not repeat the key. Joined by the sequence's id. Kind-specific narrowing of copia:inGroupId — use when the writer knows the target is a Sequence. Members SHOULD also declare copia:sequence for the ordinal position." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:Sequence ;
+    rdfs:subPropertyOf copia:inGroupId ;
+    copia:ordering "bag" .
+
+copia:inSetId a owl:ObjectProperty ;
+    rdfs:label "in set id" ;
+    rdfs:comment "A Set (unordered Group) this Moment belongs to. Multi-valued — one YAML list item per Set; do not repeat the key. Joined by the set's id. Kind-specific narrowing of copia:inGroupId — use when the writer knows the target is a Set." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:Set ;
+    rdfs:subPropertyOf copia:inGroupId ;
+    copia:ordering "bag" .
+
+copia:includesItemId a owl:ObjectProperty ;
+    rdfs:label "includes item id" ;
+    rdfs:comment "An Item that is part of this outfit. Multi-valued — one YAML list item per Item; do not repeat the key. Joined by itemId." ;
+    rdfs:domain copia:Outfit ;
+    rdfs:range copia:Item .
+
+copia:itemDepictedBy a owl:DatatypeProperty ;
+    rdfs:label "item depicted by" ;
+    rdfs:comment "URL or path to a render of this item." ;
+    rdfs:domain copia:Item ;
+    rdfs:range xsd:string .
+
+copia:itemDescription a owl:DatatypeProperty ;
+    rdfs:label "item description" ;
+    rdfs:comment "Canonical description — render prompt and identity (this is the item's 'look')." ;
+    rdfs:domain copia:Item ;
+    rdfs:range xsd:string .
+
+copia:itemName a owl:DatatypeProperty ;
+    rdfs:label "item name" ;
+    rdfs:comment "Short handle for the item." ;
+    rdfs:domain copia:Item ;
+    rdfs:range xsd:string .
+
+copia:items a copia:CameraFocus ;
+    rdfs:label "the items in the scene" .
+
+copia:lastVisited a owl:DatatypeProperty ;
+    rdfs:label "last visited" ;
+    rdfs:comment "When the agent was last here." ;
+    rdfs:domain copia:Place ;
+    rdfs:range xsd:date .
+
+copia:legs a copia:CameraFocus ;
+    rdfs:label "legs" .
+
+copia:level a copia:CameraAngle ;
+    rdfs:label "eye level" .
+
+copia:lips a copia:CameraFocus ;
+    rdfs:label "lips" .
+
+copia:locatedInPlaceId a owl:ObjectProperty ;
+    rdfs:label "located in place id" ;
+    rdfs:comment "The Place this being is in by default. Joined by placeId." ;
+    rdfs:domain copia:Being ;
+    rdfs:range copia:Place .
+
+copia:low-angle a copia:CameraAngle ;
+    rdfs:label "low angle" .
+
+copia:lower-body a copia:CameraFocus ;
+    rdfs:label "lower body" .
+
+copia:lying a copia:Action ;
+    rdfs:label "lying" ;
+    copia:suggestsPose copia:fetal,
+        copia:prone,
+        copia:spoon,
+        copia:supine .
+
+copia:macro-lens a copia:CameraLens ;
+    rdfs:label "macro lens" .
+
+copia:medium a copia:CameraDistance ;
+    rdfs:label "medium shot" .
+
+copia:neck a copia:CameraFocus ;
+    rdfs:label "neck" .
+
+copia:normal-lens a copia:CameraLens ;
+    rdfs:label "normal lens" .
+
+copia:ordering a owl:AnnotationProperty ;
+    rdfs:label "ordering" ;
+    rdfs:comment "Serialization order for a multi-valued property: 'bag' (unordered, default) | 'seq' (ordered)." ;
+    rdfs:range xsd:string .
+
+copia:outfitDepictedBy a owl:DatatypeProperty ;
+    rdfs:label "outfit depicted by" ;
+    rdfs:comment "URL or path to a render of this outfit." ;
+    rdfs:domain copia:Outfit ;
+    rdfs:range xsd:string .
+
+copia:outfitDescription a owl:DatatypeProperty ;
+    rdfs:label "outfit description" ;
+    rdfs:comment "What the look is, and when it's worn. The visual detail lives in the member Items." ;
+    rdfs:domain copia:Outfit ;
+    rdfs:range xsd:string .
+
+copia:outfitName a owl:DatatypeProperty ;
+    rdfs:label "outfit name" ;
+    rdfs:comment "Short handle for the outfit." ;
+    rdfs:domain copia:Outfit ;
+    rdfs:range xsd:string .
+
+copia:placeDescription a owl:DatatypeProperty ;
+    rdfs:label "place description" ;
+    rdfs:comment "Canonical prose grounding — the human-readable anchor; scene* fields carry the structured defaults." ;
+    rdfs:domain copia:Place ;
+    rdfs:range xsd:string .
+
+copia:placeName a owl:DatatypeProperty ;
+    rdfs:label "place name" ;
+    rdfs:comment "Short human-facing handle." ;
+    rdfs:domain copia:Place ;
+    rdfs:range xsd:string .
+
+copia:posing a copia:Action ;
+    rdfs:label "posing" ;
+    copia:suggestsPose copia:contrapposto,
+        copia:crossed-legs,
+        copia:diamond-legs,
+        copia:h-stance,
+        copia:hip-pop,
+        copia:open-body,
+        copia:over-the-shoulder,
+        copia:s-curve,
+        copia:t-stance .
+
+copia:profile a copia:CameraFocus ;
+    rdfs:label "profile" .
+
+copia:renderRule a owl:DatatypeProperty ;
+    rdfs:label "render rule" ;
+    rdfs:comment "How to write this thing into a render prompt: MODEL: NEVER <words> → <what to write instead>. Never a rule without the arrow. Multi-valued — one list item each; do not repeat the key." ;
+    rdfs:domain copia:Depictable ;
+    rdfs:range xsd:string .
+
+copia:rule-of-thirds a copia:CameraFraming ;
+    rdfs:label "rule of thirds" .
+
+copia:sceneObjects a owl:DatatypeProperty ;
+    rdfs:label "scene objects" ;
+    rdfs:comment "Notable ambient objects. Matches Moment field 'objects'. Multi-valued on the Moment side (v0.18) — the eye emits a list of segment query-nouns; serializes as a Bag. On Place it's the authored default. (Cardinality is per-class: the Moment-side maxCardinality restriction was removed v0.18; Place untouched.)" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( copia:Place copia:Moment ) ] ;
+    rdfs:range xsd:string ;
+    copia:ordering "bag" .
+
+copia:setDescription a owl:DatatypeProperty ;
+    rdfs:label "set description" ;
+    rdfs:comment "What this Set is — the curatorial intent that holds its members together. Optional." ;
+    rdfs:domain copia:Set ;
+    rdfs:range xsd:string .
+
+copia:shortDescription a owl:DatatypeProperty ;
+    rdfs:label "short description" ;
+    rdfs:comment "A tight geometric description of a Pose's body shape (angular configuration + curvature) — NO action verb, NO scene. The prompt-form the projector emits ('weight on one leg, hips and shoulders counter-tilted'). The id/label is the handle; THIS is what renders. (Also valid on an Action for a tight gloss.) Day 76: split out of the old over-stuffed rdfs:label." ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( copia:Pose copia:Action ) ] ;
+    rdfs:range xsd:string .
+
+copia:shoulders a copia:CameraFocus ;
+    rdfs:label "shoulders" .
+
+copia:side-view a copia:SubjectView ;
+    rdfs:label "side view" .
+
+copia:silhouette a copia:CameraFocus ;
+    rdfs:label "silhouette" .
+
+copia:sitting a copia:Action ;
+    rdfs:label "sitting" ;
+    copia:suggestsPose copia:indian-style,
+        copia:seated,
+        copia:w-sit .
+
+copia:sourceMomentId a owl:ObjectProperty ;
+    rdfs:label "source moment id" ;
+    rdfs:comment "A prior Moment this one descends from — the lineage edge. Multi-valued — one YAML list item per source (a Moment may draw on several); do not repeat the key. Records WHERE THIS CAME FROM, not its settings: settings flow from the source but in-turn steers (inline LoRA, chevrons, Qwen adjustments) overwrite them — the new copy wins on settings, the source link is recorded regardless. By origin: a CONVERSATIONAL Moment links to the previous conversational Moment (the continuity chain); a KEEPER Moment's source is always the active keeper. The pixels/data of a source are NOT copied here — the link is canon, the bytes are fetched on demand (i2i) via the Pool. Joined by the source's momentId (cid)." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:Moment ;
+    copia:ordering "bag" .
+
+copia:sourceUuids a owl:DatatypeProperty ;
+    rdfs:label "source uuids" ;
+    rdfs:comment "The conversation-turn UUIDs that produced this Moment." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:spark a owl:DatatypeProperty ;
+    rdfs:label "spark" ;
+    rdfs:comment "What sparked or triggered noticing this texture." ;
+    rdfs:domain copia:Texture ;
+    rdfs:range xsd:string .
+
+copia:standing a copia:Action ;
+    rdfs:label "standing" ;
+    copia:suggestsPose copia:contrapposto,
+        copia:crossed-legs,
+        copia:h-stance,
+        copia:hip-pop,
+        copia:open-body,
+        copia:t-stance .
+
+copia:suggestsPose a owl:ObjectProperty ;
+    rdfs:label "suggests pose" ;
+    rdfs:comment "A specific Pose that fits this Action — the curated short-list handed to Qwen when this action is set (the action->pose 'expansion'). Many-to-many; repeat per pose. Owned by the Action; the Pose stays context-free. A SUGGESTION not a constraint (explicit steer / Qwen can pick any pose)." ;
+    rdfs:domain copia:Action ;
+    rdfs:range copia:Pose .
+
+copia:swimming a copia:Action ;
+    rdfs:label "swimming" ;
+    copia:suggestsPose copia:dive-streamline,
+        copia:floating-supine,
+        copia:freestyle-reach,
+        copia:treading .
+
+copia:telephoto-lens a copia:CameraLens ;
+    rdfs:label "telephoto lens" .
+
+copia:textureId a owl:DatatypeProperty ;
+    rdfs:label "textureId" ;
+    rdfs:comment "Unique identifier for this texture." ;
+    rdfs:domain copia:Texture ;
+    rdfs:range xsd:string .
+
+copia:textureKind a owl:DatatypeProperty ;
+    rdfs:label "kind" ;
+    rdfs:comment "What kind of texture this is. Open vocabulary, e.g. 'base' (the standing likeness), 'render', 'moment'." ;
+    rdfs:domain copia:Texture ;
+    rdfs:range xsd:string .
+
+copia:thighs a copia:CameraFocus ;
+    rdfs:label "thighs" .
+
+copia:tight-crop a copia:CameraFraming ;
+    rdfs:label "tight crop" .
+
+copia:top-view a copia:SubjectView ;
+    rdfs:label "seen from the top" .
+
+copia:torso a copia:CameraFocus ;
+    rdfs:label "torso" .
+
+copia:upper-body a copia:CameraFocus ;
+    rdfs:label "upper body" .
+
+copia:waist a copia:CameraFocus ;
+    rdfs:label "waist" .
+
+copia:wearsOutfitId a owl:ObjectProperty ;
+    rdfs:label "wears outfit id" ;
+    rdfs:comment "The Outfit this being wears by default (the realized per-render look is on the Moment). Joined by outfitId." ;
+    rdfs:domain copia:Being ;
+    rdfs:range copia:Outfit .
+
+copia:wide a copia:CameraDistance ;
+    rdfs:label "wide shot" .
+
+copia:wide-angle-lens a copia:CameraLens ;
+    rdfs:label "wide-angle lens" .
+
+copia:wide-frame a copia:CameraFraming ;
+    rdfs:label "wide frame" .
+
+copia:writing a copia:Action ;
+    rdfs:label "writing" ;
+    copia:suggestsPose copia:bent-over-desk,
+        copia:hand-on-page,
+        copia:seated .
+
+git-lex: a owl:Ontology ;
+    rdfs:label "git-lex Core Ontology" ;
+    rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
+    owl:versionInfo "0.17.0" .
+
+git-lex:LexHistoryGraph a owl:Class ;
+    rdfs:label "LexHistoryGraph" ;
+    rdfs:comment "The one graph: a repo's statement history as a named graph — base facts alongside the SpoEvents that record their lifecycle. 'Now' is a view derived from it (see git-lex:SpoEvent). Each repo's store holds exactly one, named https://repolex.ai/git-lex/LexHistoryGraph (a per-store singleton — no instance segment needed). Distinct by name from the retired legacy history graph. Event ordering within the graph follows git2:ordinalDerived." ;
+    rdfs:subClassOf git-lex:NamedGraph .
+
+git-lex:agentEmail a owl:DatatypeProperty ;
+    rdfs:label "agentEmail" ;
+    rdfs:comment "The agent's email (repo.yml `agent_email:`)." ;
+    rdfs:domain git-lex:Repo ;
+    rdfs:range xsd:string .
+
+git-lex:agentName a owl:DatatypeProperty ;
+    rdfs:label "agentName" ;
+    rdfs:comment "The agent this repo belongs to (repo.yml `agent_name:`)." ;
+    rdfs:domain git-lex:Repo ;
+    rdfs:range xsd:string .
+
+git-lex:assertedIn a owl:ObjectProperty ;
+    rdfs:label "asserted in" ;
+    rdfs:comment "The commit in which this statement entered the graph." ;
+    rdfs:domain git-lex:SpoEvent ;
+    rdfs:range git2:Commit .
+
+git-lex:authoringGuidance a owl:AnnotationProperty ;
+    rdfs:label "authoringGuidance" ;
+    rdfs:comment "Guidance for whoever writes a document of this class — what belongs in the body. Delivered by `git lex create` and written into the class's __<Class>.md template; it does not land in the document itself. NEVER enforced: gates no save, raises no warning, absent from verify." ;
+    rdfs:domain owl:Class ;
+    rdfs:range xsd:string .
+
+git-lex:created a owl:DatatypeProperty ;
+    rdfs:label "created" ;
+    rdfs:comment "When the repo was initialized by git-lex (repo.yml `created:`)." ;
+    rdfs:domain git-lex:Repo ;
+    rdfs:range xsd:date .
+
+git-lex:cue a owl:DatatypeProperty ;
+    rdfs:label "cue" ;
+    rdfs:comment "WHEN to reach for this Thing — name a moment you will be IN, not a topic; a good cue has a verb in it. Multi-valued — one YAML list item each; do not repeat the key." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+git-lex:fileId a owl:ObjectProperty ;
+    rdfs:label "fileId" ;
+    rdfs:comment "DERIVED, never authored: the File currently expressing this Thing, stamped by git-lex at save from the file's position, re-derived on move. Emitted as an IRI edge to the File node (git-lex/File/<path>) so Thing-to-File-to-links joins need no string surgery — the same house pattern as every ...Id reference: the NAME describes the id the value derives from (a File's id is its path), the GRAPH object is the resolved node. This is the one connection between the planes; 'where has this Thing lived' is its temporal history. Domain open: any Thing carries it." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range git-lex:File .
+
+fm: a owl:Ontology ;
+    rdfs:label "git-lex Frontmatter Ontology" ;
+    rdfs:comment "Open namespace for user-authored YAML frontmatter keys. Keys are minted as fm: predicates dynamically at sync time; no fixed vocabulary is declared here." ;
+    owl:versionInfo "0.1.0" .
+
+git-lex:foldered a owl:AnnotationProperty ;
+    rdfs:label "foldered" ;
+    rdfs:comment "True when init should scaffold a folder for this class and its documents are authored as files. A class without it is graph-only — real in the ontology, but with no folder and nothing to create." ;
+    rdfs:domain owl:Class ;
+    rdfs:range xsd:boolean .
+
+git-lex:genesisSha a owl:DatatypeProperty ;
+    rdfs:label "genesisSha" ;
+    rdfs:comment "The full 40-character SHA of the repository's first (genesis) commit — the repo's stable identity across renames and remotes, and the derivation of its node IRI. Computed from git; git2 has no genesis concept, so the concept is git-lex's." ;
+    rdfs:domain git-lex:Repo ;
+    rdfs:range xsd:string .
+
+git: a owl:Ontology ;
+    rdfs:label "git-lex Git Ontology" ;
+    rdfs:comment "Classes and properties for git objects translated into RDF by git-lex, plus the sync-diff annotation vocabulary." ;
+    owl:versionInfo "0.3.0" .
+
+git:Branch a owl:Class ;
+    rdfs:label "Branch" ;
+    rdfs:comment "A git branch reference." ;
+    rdfs:subClassOf git:Reference .
+
+git:File a owl:Class ;
+    rdfs:label "File" ;
+    rdfs:comment "A file in the repository, identified by its content (blob hash) and location (path). The same blob at different paths is different files. The same path with different content is different versions of the same file." .
+
+git:Tag a owl:Class ;
+    rdfs:label "Tag" ;
+    rdfs:comment "A git tag reference." ;
+    rdfs:subClassOf git:Reference .
+
+git:actorName a owl:DatatypeProperty ;
+    rdfs:label "actorName" ;
+    rdfs:comment "Display name of the actor." ;
+    rdfs:domain git:Actor ;
+    rdfs:range xsd:string .
+
+git:author a owl:ObjectProperty ;
+    rdfs:label "author" ;
+    rdfs:comment "The person who wrote the change." ;
+    rdfs:domain git:Commit ;
+    rdfs:range git:Actor .
+
+git:authoredDate a owl:DatatypeProperty ;
+    rdfs:label "authoredDate" ;
+    rdfs:comment "Timestamp when the change was authored." ;
+    rdfs:domain git:Commit ;
+    rdfs:range xsd:dateTime .
+
+git:blamedAuthor a owl:DatatypeProperty ;
+    rdfs:label "blamedAuthor" ;
+    rdfs:comment "Author name from git blame (who has lines in this file)." ;
+    rdfs:domain git:Blob ;
+    rdfs:range xsd:string .
+
+git:blamedEmail a owl:DatatypeProperty ;
+    rdfs:label "blamedEmail" ;
+    rdfs:comment "Author email from git blame." ;
+    rdfs:domain git:Blob ;
+    rdfs:range xsd:string .
+
+git:blob a owl:ObjectProperty ;
+    rdfs:label "blob" ;
+    rdfs:comment "Links a filetree entry to its content-addressed blob URI." ;
+    rdfs:domain git:Blob .
+
+git:blobHash a owl:DatatypeProperty ;
+    rdfs:label "blobHash" ;
+    rdfs:comment "Content-addressed SHA hash of the file content. Used on File and Blob." ;
+    rdfs:range xsd:string .
+
+git:changeType a owl:DatatypeProperty ;
+    rdfs:label "changeType" ;
+    rdfs:comment "Type of change: added, modified, deleted, or renamed." ;
+    rdfs:domain git:Changeset ;
+    rdfs:range xsd:string .
+
+git:changed a owl:ObjectProperty ;
+    rdfs:label "changed" ;
+    rdfs:comment "Links a commit to the files it changed." ;
+    rdfs:domain git:Commit ;
+    rdfs:range git:Changeset .
+
+git:commit a owl:ObjectProperty ;
+    rdfs:label "commit" ;
+    rdfs:comment "The commit this reference currently points to." ;
+    rdfs:domain git:Reference ;
+    rdfs:range git:Commit .
+
+git:commitId a owl:DatatypeProperty ;
+    rdfs:label "commitId" ;
+    rdfs:comment "The commit SHA this annotation is pinned to — the sync in which the recorded change occurred." ;
+    rdfs:domain git:Annotation ;
+    rdfs:range xsd:string .
+
+git:committedDate a owl:DatatypeProperty ;
+    rdfs:label "committedDate" ;
+    rdfs:comment "Timestamp when the change was committed." ;
+    rdfs:domain git:Commit ;
+    rdfs:range xsd:dateTime .
+
+git:committer a owl:ObjectProperty ;
+    rdfs:label "committer" ;
+    rdfs:comment "The person who applied the change to the repository." ;
+    rdfs:domain git:Commit ;
+    rdfs:range git:Actor .
+
+git:email a owl:DatatypeProperty ;
+    rdfs:label "email" ;
+    rdfs:comment "Email address of the actor." ;
+    rdfs:domain git:Actor ;
+    rdfs:range xsd:string .
+
+git:genesisSha a owl:DatatypeProperty ;
+    rdfs:label "genesisSha" ;
+    rdfs:comment "The SHA of the repository's first (genesis) commit — a stable identifier for the repo across renames and remotes. Emitted on the git:Repo node every sync." ;
+    rdfs:domain git:Repo ;
+    rdfs:range xsd:string .
+
+git:hexsha a owl:DatatypeProperty ;
+    rdfs:label "hexsha" ;
+    rdfs:comment "Full 40-character hex SHA of the commit." ;
+    rdfs:domain git:Commit ;
+    rdfs:range xsd:string .
+
+git:language a owl:DatatypeProperty ;
+    rdfs:label "language" ;
+    rdfs:comment "Detected programming/markup language based on file extension." ;
+    rdfs:domain git:Blob ;
+    rdfs:range xsd:string .
+
+git:message a owl:DatatypeProperty ;
+    rdfs:label "message" ;
+    rdfs:comment "Commit message (subject line)." ;
+    rdfs:domain git:Commit ;
+    rdfs:range xsd:string .
+
+git:parent a owl:ObjectProperty ;
+    rdfs:label "parent" ;
+    rdfs:comment "Parent commit(s). Merge commits have multiple parents." ;
+    rdfs:domain git:Commit ;
+    rdfs:range git:Commit .
+
+git:path a owl:DatatypeProperty ;
+    rdfs:label "path" ;
+    rdfs:comment "File path relative to repo root. Used on File, Blob, and Changeset." ;
+    rdfs:range xsd:string .
+
+git:renamedTo a owl:DatatypeProperty ;
+    rdfs:label "renamedTo" ;
+    rdfs:comment "New file path after a rename operation." ;
+    rdfs:domain git:Changeset ;
+    rdfs:range xsd:string .
+
+git:retracted a owl:DatatypeProperty ;
+    rdfs:label "retracted" ;
+    rdfs:comment "Marks the annotated fact as retracted — its source line or file was removed. The original triple is never deleted (append-only); this tombstone records that it is no longer asserted as of git:commitId." ;
+    rdfs:domain git:Annotation ;
+    rdfs:range xsd:boolean .
+
+git:shortName a owl:DatatypeProperty ;
+    rdfs:label "shortName" ;
+    rdfs:comment "Short name of the branch or tag." ;
+    rdfs:domain git:Reference ;
+    rdfs:range xsd:string .
+
+git:size a owl:DatatypeProperty ;
+    rdfs:label "size" ;
+    rdfs:comment "File size in bytes." ;
+    rdfs:domain git:Blob ;
+    rdfs:range xsd:integer .
+
+git:type a owl:DatatypeProperty ;
+    rdfs:label "type" ;
+    rdfs:comment "Git object type (blob, tree, etc.)." ;
+    rdfs:domain git:Blob ;
+    rdfs:range xsd:string .
+
+git2: a owl:Ontology ;
+    rdfs:label "git-lex git2 Ontology" ;
+    rdfs:comment "A verbatim mirror of the git2 (libgit2) object model, for the git2 objects git-lex reads. Classes = git2 types, properties = git2 accessors. Derived (non-library) values are named as such: git2:xsdDateTimeDerived, git2:ordinalDerived." ;
+    owl:versionInfo "0.3.0" .
+
+git2:Branch a owl:Class ;
+    rdfs:label "Branch" ;
+    rdfs:comment "A branch reference (git2::Branch)." ;
+    rdfs:subClassOf git2:Reference .
+
+git2:Tag a owl:Class ;
+    rdfs:label "Tag" ;
+    rdfs:comment "A tag reference (git2::Tag / a tag reference)." ;
+    rdfs:subClassOf git2:Reference .
+
+git2:author a owl:ObjectProperty ;
+    rdfs:label "author" ;
+    rdfs:comment "The commit's author signature (git2 `author()`)." ;
+    rdfs:domain git2:Commit ;
+    rdfs:range git2:Signature .
+
+git2:blob a owl:ObjectProperty ;
+    rdfs:label "blob" ;
+    rdfs:comment "The content blob this entry points at — joined by the entry's blob oid (git2 IndexEntry `id`)." ;
+    rdfs:domain git2:IndexEntry ;
+    rdfs:range git2:Blob .
+
+git2:body a owl:DatatypeProperty ;
+    rdfs:label "body" ;
+    rdfs:comment "The commit message body — everything after the summary (git2 `body()`)." ;
+    rdfs:domain git2:Commit ;
+    rdfs:range xsd:string .
+
+git2:committer a owl:ObjectProperty ;
+    rdfs:label "committer" ;
+    rdfs:comment "The commit's committer signature (git2 `committer()`)." ;
+    rdfs:domain git2:Commit ;
+    rdfs:range git2:Signature .
+
+git2:email a owl:DatatypeProperty ;
+    rdfs:label "email" ;
+    rdfs:comment "The signature's email (git2 Signature `email()`)." ;
+    rdfs:domain git2:Signature ;
+    rdfs:range xsd:string .
+
+git2:file a owl:ObjectProperty ;
+    rdfs:label "file" ;
+    rdfs:comment "A file present at this commit (git-lex reads the commit's tree into an index and iterates its entries). Repeat per file." ;
+    rdfs:domain git2:Commit ;
+    rdfs:range git2:IndexEntry .
+
+git2:fileSize a owl:DatatypeProperty ;
+    rdfs:label "fileSize" ;
+    rdfs:comment "The file's size in bytes (git2 IndexEntry `file_size`)." ;
+    rdfs:domain git2:IndexEntry ;
+    rdfs:range xsd:integer .
+
+git2:finalCommitId a owl:DatatypeProperty ;
+    rdfs:label "finalCommitId" ;
+    rdfs:comment "The final commit id for this hunk (git2 BlameHunk `final_commit_id()`)." ;
+    rdfs:domain git2:BlameHunk ;
+    rdfs:range xsd:string .
+
+git2:finalSignature a owl:ObjectProperty ;
+    rdfs:label "finalSignature" ;
+    rdfs:comment "The final signature for this hunk (git2 BlameHunk `final_signature()`)." ;
+    rdfs:domain git2:BlameHunk ;
+    rdfs:range git2:Signature .
+
+git2:finalStartLine a owl:DatatypeProperty ;
+    rdfs:label "finalStartLine" ;
+    rdfs:comment "The 1-based line where this hunk begins in the final file (git2 BlameHunk `final_start_line()`)." ;
+    rdfs:domain git2:BlameHunk ;
+    rdfs:range xsd:integer .
+
+git2:hunkPath a owl:DatatypeProperty ;
+    rdfs:label "hunkPath" ;
+    rdfs:comment "The file path this blame hunk belongs to (git2 BlameHunk `path()`)." ;
+    rdfs:domain git2:BlameHunk ;
+    rdfs:range xsd:string .
+
+git2:id a owl:DatatypeProperty ;
+    rdfs:label "id" ;
+    rdfs:comment "The object id (Oid) as a hex string (git2 `id()`). Present on Commit and Blob; on an IndexEntry it is the entry's blob oid (git2 IndexEntry `id`), joining the entry to its Blob." ;
+    rdfs:range xsd:string .
+
+git2:isBinary a owl:DatatypeProperty ;
+    rdfs:label "isBinary" ;
+    rdfs:comment "Whether the blob content is binary (git2 Blob `is_binary()`)." ;
+    rdfs:domain git2:Blob ;
+    rdfs:range xsd:boolean .
+
+git2:linesInHunk a owl:DatatypeProperty ;
+    rdfs:label "linesInHunk" ;
+    rdfs:comment "The number of lines in this hunk (git2 BlameHunk `lines_in_hunk()`)." ;
+    rdfs:domain git2:BlameHunk ;
+    rdfs:range xsd:integer .
+
+git2:message a owl:DatatypeProperty ;
+    rdfs:label "message" ;
+    rdfs:comment "The full commit message (git2 `message()`)." ;
+    rdfs:domain git2:Commit ;
+    rdfs:range xsd:string .
+
+git2:mode a owl:DatatypeProperty ;
+    rdfs:label "mode" ;
+    rdfs:comment "The file's UNIX mode (git2 IndexEntry `mode`)." ;
+    rdfs:domain git2:IndexEntry ;
+    rdfs:range xsd:integer .
+
+git2:newPath a owl:DatatypeProperty ;
+    rdfs:label "newPath" ;
+    rdfs:comment "The new-side file path (git2 DiffDelta `new_file()` → DiffFile `path()`)." ;
+    rdfs:domain git2:DiffDelta ;
+    rdfs:range xsd:string .
+
+git2:offsetMinutes a owl:DatatypeProperty ;
+    rdfs:label "offsetMinutes" ;
+    rdfs:comment "Timezone offset in minutes — raw, library-native (git2 Time `offset_minutes()`, via Signature `when()`). Negative for west of UTC." ;
+    rdfs:domain git2:Signature ;
+    rdfs:range xsd:integer .
+
+git2:oldPath a owl:DatatypeProperty ;
+    rdfs:label "oldPath" ;
+    rdfs:comment "The old-side file path (git2 DiffDelta `old_file()` → DiffFile `path()`)." ;
+    rdfs:domain git2:DiffDelta ;
+    rdfs:range xsd:string .
+
+git2:ordinalDerived a owl:DatatypeProperty ;
+    rdfs:label "ordinalDerived" ;
+    rdfs:comment "DERIVED — not a library value. The commit's position in the repository's topological walk order (1 = genesis), stamped by git-lex at sync. git2 (and git itself) do not number commits; this exists as the ordering authority for latest-event-wins, where author dates can tie or lie (rebase/amend)." ;
+    rdfs:domain git2:Commit ;
+    rdfs:range xsd:integer .
+
+git2:origCommitId a owl:DatatypeProperty ;
+    rdfs:label "origCommitId" ;
+    rdfs:comment "The original commit id for this hunk (git2 BlameHunk `orig_commit_id()`)." ;
+    rdfs:domain git2:BlameHunk ;
+    rdfs:range xsd:string .
+
+git2:origSignature a owl:ObjectProperty ;
+    rdfs:label "origSignature" ;
+    rdfs:comment "The original signature for this hunk (git2 BlameHunk `orig_signature()`)." ;
+    rdfs:domain git2:BlameHunk ;
+    rdfs:range git2:Signature .
+
+git2:origStartLine a owl:DatatypeProperty ;
+    rdfs:label "origStartLine" ;
+    rdfs:comment "The 1-based line where this hunk begins in the original file (git2 BlameHunk `orig_start_line()`)." ;
+    rdfs:domain git2:BlameHunk ;
+    rdfs:range xsd:integer .
+
+git2:parent a owl:ObjectProperty ;
+    rdfs:label "parent" ;
+    rdfs:comment "A parent commit (git2 `parent_ids()`). A merge commit has more than one." ;
+    rdfs:domain git2:Commit ;
+    rdfs:range git2:Commit .
+
+git2:path a owl:DatatypeProperty ;
+    rdfs:label "path" ;
+    rdfs:comment "The full repo-relative path of this file (git2 IndexEntry `path`). Scoped to IndexEntry: within that class there is exactly one kind of path, so the name is precise. For git-lex this is always a committed path (materialized from a commit's tree), never the staging index." ;
+    rdfs:domain git2:IndexEntry ;
+    rdfs:range xsd:string .
+
+git2:refName a owl:DatatypeProperty ;
+    rdfs:label "refName" ;
+    rdfs:comment "The reference's full name, e.g. refs/heads/main (git2 Reference `name()`)." ;
+    rdfs:domain git2:Reference ;
+    rdfs:range xsd:string .
+
+git2:seconds a owl:DatatypeProperty ;
+    rdfs:label "seconds" ;
+    rdfs:comment "Seconds since epoch — raw, library-native (git2 Time `seconds()`, via Signature `when()`). This is the value git itself stores in the commit bytes." ;
+    rdfs:domain git2:Signature ;
+    rdfs:range xsd:integer .
+
+git2:shorthand a owl:DatatypeProperty ;
+    rdfs:label "shorthand" ;
+    rdfs:comment "The reference's human-readable short name (git2 Reference `shorthand()`)." ;
+    rdfs:domain git2:Reference ;
+    rdfs:range xsd:string .
+
+git2:signatureName a owl:DatatypeProperty ;
+    rdfs:label "signatureName" ;
+    rdfs:comment "The signature's person name (git2 Signature `name()`)." ;
+    rdfs:domain git2:Signature ;
+    rdfs:range xsd:string .
+
+git2:size a owl:DatatypeProperty ;
+    rdfs:label "size" ;
+    rdfs:comment "Blob content size in bytes (git2 Blob `size()`)." ;
+    rdfs:domain git2:Blob ;
+    rdfs:range xsd:integer .
+
+git2:status a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:comment "The kind of change (git2 DiffDelta `status()` → Delta): one of unmodified, added, deleted, modified, renamed, copied, ignored, untracked, typechange, unreadable, conflicted." ;
+    rdfs:domain git2:DiffDelta ;
+    rdfs:range xsd:string .
+
+git2:summary a owl:DatatypeProperty ;
+    rdfs:label "summary" ;
+    rdfs:comment "The commit message summary — first paragraph / subject line (git2 `summary()`)." ;
+    rdfs:domain git2:Commit ;
+    rdfs:range xsd:string .
+
+git2:target a owl:ObjectProperty ;
+    rdfs:label "target" ;
+    rdfs:comment "The object this reference points at, by id (git2 Reference `target()`)." ;
+    rdfs:domain git2:Reference ;
+    rdfs:range git2:Commit .
+
+git2:xsdDateTimeDerived a owl:DatatypeProperty ;
+    rdfs:label "xsdDateTimeDerived" ;
+    rdfs:comment "DERIVED — not a library value. The signature's time as an xsd:dateTime, computed by git-lex from git2:seconds + git2:offsetMinutes. git2 (and git itself) provide only the raw pair; this conversion exists for query ergonomics, and its name carries its status so it is never mistaken for a git2 accessor." ;
+    rdfs:domain git2:Signature ;
+    rdfs:range xsd:dateTime .
+
+git-lex:kit a owl:DatatypeProperty ;
+    rdfs:label "kit" ;
+    rdfs:comment "The base kit installed in this repo (repo.yml `kit:`), e.g. repolex-ai/git-lex-kit-soul." ;
+    rdfs:domain git-lex:Repo ;
+    rdfs:range xsd:string .
+
+git-lex:md a owl:Ontology ;
+    rdfs:label "git-lex Markdown Ontology" ;
+    rdfs:comment "Properties extracted from markdown body text. Links, structure, and content." ;
+    owl:versionInfo "0.2" .
+
+md:externalLink a owl:DatatypeProperty ;
+    rdfs:label "external link" ;
+    rdfs:comment "A markdown link [text](https://...) pointing to an external URL. (DECORATIVE — not currently emitted by the extractor; reconcile pending.)" ;
+    rdfs:range xsd:anyURI .
+
+md:internalLink a owl:ObjectProperty ;
+    rdfs:label "internal link" ;
+    rdfs:comment "A markdown link [text](path) that resolves to a file within the repo. (DECORATIVE — not currently emitted by the extractor; reconcile pending.)" .
+
+md:linksTo a owl:ObjectProperty ;
+    rdfs:label "links to" ;
+    rdfs:comment "A [[wikilink]] from this document's body to another document. RESOLVED links carry an IRI object (the target document); an UNRESOLVED/broken wikilink falls back to a flat string literal (the raw link text) — the extractor emits both forms on this same predicate (nquad.rs:759 resolved, :765 unresolved). Doc-to-doc relationship." .
+
+md:mentions a owl:ObjectProperty ;
+    rdfs:label "mentions" ;
+    rdfs:comment "An @mention in this document's body — a reference to a named entity/handle. Emitted by the body extractor (main.rs:2047)." .
+
+md:unresolvedLink a owl:DatatypeProperty ;
+    rdfs:label "unresolved link" ;
+    rdfs:comment "A markdown link [text](path) where the target file does not exist in the repo. (DECORATIVE — not currently emitted by the extractor; reconcile pending.)" ;
+    rdfs:range xsd:string .
+
+git-lex:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:comment "Human-readable name. Used on tracked documents, and on the repo node (repo.yml `name:`)." ;
+    rdfs:range xsd:string .
+
+git-lex:optionalKit a owl:DatatypeProperty ;
+    rdfs:label "optionalKit" ;
+    rdfs:comment "An optional kit installed in this repo (repo.yml `optional_kits:`). Multi-valued — one triple per kit." ;
+    rdfs:domain git-lex:Repo ;
+    rdfs:range xsd:string .
+
+git-lex:retractedIn a owl:ObjectProperty ;
+    rdfs:label "retracted in" ;
+    rdfs:comment "The commit in which this statement left the graph. Nothing is deleted (events are append-only); this event records that the statement is no longer asserted as of this commit." ;
+    rdfs:domain git-lex:SpoEvent ;
+    rdfs:range git2:Commit .
+
+git-lex:version a owl:DatatypeProperty ;
+    rdfs:label "version" ;
+    rdfs:comment "The repo config version (repo.yml `version:`)." ;
+    rdfs:domain git-lex:Repo ;
+    rdfs:range xsd:string .
+
+<https://repolex.ai/ontology/pan> a owl:Ontology ;
+    rdfs:label "Pan media store ontology" ;
+    rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
+    owl:versionInfo "0.3.4" .
+
+pan:captionData a owl:ObjectProperty ;
+    rdfs:label "caption data" ;
+    rdfs:comment "Reference to one captioning model's output file. One per model." ;
+    rdfs:domain pan:Media ;
+    rdfs:range pan:Enrichment .
+
+pan:captionItem a owl:ObjectProperty ;
+    rdfs:label "caption item" ;
+    rdfs:comment "One Caption record of this media. (NAME OPEN — pan:caption carries the current text on the media itself.)" ;
+    rdfs:domain pan:Media ;
+    rdfs:range pan:Caption .
+
+pan:embedding a owl:ObjectProperty ;
+    rdfs:label "embedding" ;
+    rdfs:comment "One Embedding of this media." ;
+    rdfs:domain pan:Media ;
+    rdfs:range pan:Embedding .
+
+pan:importedFrom a owl:DatatypeProperty ;
+    rdfs:label "imported from" ;
+    rdfs:comment "For migrated media: the source path this object was imported from, so a re-run recognises what it already brought over." ;
+    rdfs:domain pan:Media ;
+    rdfs:range xsd:string .
+
+pan:longDescription a owl:DatatypeProperty ;
+    rdfs:label "long description" ;
+    rdfs:comment "A detailed, literal description of everything the media shows. The embedding is built from the image and this text together. Written by the caption stage." ;
+    rdfs:domain pan:Media ;
+    rdfs:range xsd:string .
+
+pan:pose a owl:ObjectProperty ;
+    rdfs:label "pose" ;
+    rdfs:comment "One Pose found in this image." ;
+    rdfs:domain pan:Image ;
+    rdfs:range pan:Pose .
+
+pan:poseData a owl:ObjectProperty ;
+    rdfs:label "pose data" ;
+    rdfs:comment "Reference to a pose-detection output file holding this image's poses." ;
+    rdfs:domain pan:Image ;
+    rdfs:range pan:Enrichment .
+
+pan:precision a owl:DatatypeProperty ;
+    rdfs:label "precision" ;
+    rdfs:comment "Numeric precision the model ran at (bf16-cuda, 8-bit), as the server reported it. Data; never part of the index name." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+pan:provider a owl:DatatypeProperty ;
+    rdfs:label "provider" ;
+    rdfs:comment "Where the model ran (salad, phala, mac), as the server reported it. Data; never part of the index name." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+pan:region a owl:ObjectProperty ;
+    rdfs:label "region" ;
+    rdfs:comment "One Region of this image." ;
+    rdfs:domain pan:Image ;
+    rdfs:range pan:Region .
+
+pan:regionData a owl:ObjectProperty ;
+    rdfs:label "region data" ;
+    rdfs:comment "Reference to a segmentation output file holding this image's regions." ;
+    rdfs:domain pan:Image ;
+    rdfs:range pan:Enrichment .
+
+pan:relatedToId a owl:ObjectProperty ;
+    rdfs:label "relatedToId" ;
+    rdfs:comment "The Thing this media relates to (its Moment), written <ns/Class/id> — never the bare token." ;
+    rdfs:domain pan:Media ;
+    rdfs:range git-lex:Thing .
+
+pan:sceneAction a owl:DatatypeProperty ;
+    rdfs:label "scene action" ;
+    rdfs:comment "what is happening: reading, reaching, still. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneCamera a owl:DatatypeProperty ;
+    rdfs:label "scene camera" ;
+    rdfs:comment "camera angle: low angle, eye level, overhead. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneEnergy a owl:DatatypeProperty ;
+    rdfs:label "scene energy" ;
+    rdfs:comment "energy level: quiet, tense, dynamic. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneExpression a owl:DatatypeProperty ;
+    rdfs:label "scene expression" ;
+    rdfs:comment "facial expression: calm, alert, sad. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneFraming a owl:DatatypeProperty ;
+    rdfs:label "scene framing" ;
+    rdfs:comment "shot framing: close-up, full body, wide. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneGaze a owl:DatatypeProperty ;
+    rdfs:label "scene gaze" ;
+    rdfs:comment "where the subject looks: at viewer, away, down. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneLighting a owl:DatatypeProperty ;
+    rdfs:label "scene lighting" ;
+    rdfs:comment "lighting: soft dusk, harsh, backlit. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneLocation a owl:DatatypeProperty ;
+    rdfs:label "scene location" ;
+    rdfs:comment "where: studio, cliffside, server room. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneMedium a owl:DatatypeProperty ;
+    rdfs:label "scene medium" ;
+    rdfs:comment "medium: photo, oil, charcoal, 3D render. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneMood a owl:DatatypeProperty ;
+    rdfs:label "scene mood" ;
+    rdfs:comment "overall mood: serene, ominous, playful. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneObjects a owl:DatatypeProperty ;
+    rdfs:label "scene objects" ;
+    rdfs:comment "Every distinct physical thing visible, one value each (person, hand, hair, rock). The segmentation prompts. Repeat the value, not the key." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:scenePosture a owl:DatatypeProperty ;
+    rdfs:label "scene posture" ;
+    rdfs:comment "body posture: standing, hunched, seated. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:sceneStyle a owl:DatatypeProperty ;
+    rdfs:label "scene style" ;
+    rdfs:comment "visual style: painterly, photoreal, surreal. One short phrase." ;
+    rdfs:domain pan:Image ;
+    rdfs:range xsd:string .
+
+pan:shortDescription a owl:DatatypeProperty ;
+    rdfs:label "short description" ;
+    rdfs:comment "One sentence saying what this media shows. Written by the caption stage; do not write it by hand." ;
+    rdfs:domain pan:Media ;
+    rdfs:range xsd:string .
+
+pan:vectorData a owl:ObjectProperty ;
+    rdfs:label "vector data" ;
+    rdfs:comment "Reference to an embedding vector file (.npy). One per embedding model." ;
+    rdfs:domain pan:Media ;
+    rdfs:range pan:Enrichment .
+
+<https://repolex.ai/ontology/ravel> a owl:Ontology ;
+    rdfs:label "Ravel ontology" ;
+    rdfs:comment "Transcript-graph vocabulary: conversational turns and the reader-annotation layer over them. Graph-only — no authored documents." ;
+    owl:versionInfo "0.2.0" .
+
+ravel:atTurn a owl:ObjectProperty ;
+    rdfs:label "atTurn" ;
+    rdfs:comment "Anchors an annotation target to the exact Turn node (address-by-identity, alongside the oa: character-span selector)." ;
+    rdfs:range ravel:Turn .
+
+ravel:detectionType a owl:DatatypeProperty ;
+    rdfs:label "detectionType" ;
+    rdfs:comment "What a reader detected, as a stable slug ('emojikey/harvest'). Carried on the oa:Annotation and on the Claim node." ;
+    rdfs:range xsd:string .
+
+ravel:detectorName a owl:DatatypeProperty ;
+    rdfs:label "detectorName" ;
+    rdfs:comment "The reader that produced a Claim, denormalized onto the Claim node so belief-layer queries need no join." ;
+    rdfs:range xsd:string .
+
+ravel:exhibits a owl:DatatypeProperty ;
+    rdfs:label "exhibits" ;
+    rdfs:comment "The world-claim predicate: <<( turn ravel:exhibits 'detection-slug' )>>. Appears ONLY inside unasserted RDF 1.2 triple terms (via rdf:reifies) — asserting it directly is a modeling error; the belief layer exists so the graph never asserts what a reader merely claims." ;
+    rdfs:range xsd:string .
+
+ravel:parentTurn a owl:ObjectProperty ;
+    rdfs:label "parentTurn" ;
+    rdfs:comment "The turn this one replies to — the reply-to spine. Absent at a conversation root or compaction break." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range ravel:Turn .
+
+ravel:readerName a owl:DatatypeProperty ;
+    rdfs:label "readerName" ;
+    rdfs:comment "The reader's name, on its prov:SoftwareAgent node ('emojikey')." ;
+    rdfs:range xsd:string .
+
+ravel:role a owl:DatatypeProperty ;
+    rdfs:label "role" ;
+    rdfs:comment "Speaker role as the source dialect states it ('user', 'assistant', …). Deliberately NOT an enum: dialects may add roles and ravel records, not police, them." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+ravel:text a owl:DatatypeProperty ;
+    rdfs:label "text" ;
+    rdfs:comment "The turn's concatenated text content, when any." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+ravel:textOrigin a owl:DatatypeProperty ;
+    rdfs:label "textOrigin" ;
+    rdfs:comment "Where the matched text came from: 'authored' (live emission by the speaker) or 'tool_result' (quoted inside pasted tool output). The lossless-emit provenance tag — queries filter, ingest never drops." ;
+    rdfs:range ravel:TextOriginValue .
+
+ravel:timestamp a owl:DatatypeProperty ;
+    rdfs:label "timestamp" ;
+    rdfs:comment "When this turn happened. THE FEDERATION TIME ANCHOR: shared xsd:dateTime contract with pan:createdAt (and git2:xsdDateTimeDerived) — cross-store time-window joins depend on this staying xsd:dateTime. Do not 'improve' it." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:dateTime .
+
+ravel:turnId a owl:DatatypeProperty ;
+    rdfs:label "turnId" ;
+    rdfs:comment "Unique identifier for this turn — the transcript event's stable id (the idempotency key). Unique within the class." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+<https://repolex.ai/ontology/soul> a owl:Ontology ;
+    rdfs:label "Soul Kit Ontology" ;
+    rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
+    owl:versionInfo "0.13.0" .
+
+soul:alignment a owl:DatatypeProperty ;
+    rdfs:label "alignment" ;
+    rdfs:comment "The agent's guiding principles or values. Optional, self-authored." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+soul:author a owl:DatatypeProperty ;
+    rdfs:label "author" ;
+    rdfs:comment "The author / creator who drafted this foundation statement." ;
+    rdfs:domain soul:Foundation ;
+    rdfs:range xsd:string .
+
+soul:category a owl:DatatypeProperty ;
+    rdfs:label "category" ;
+    rdfs:comment "Memory category." ;
+    rdfs:domain soul:Memory ;
+    rdfs:range soul:CategoryValue .
+
+soul:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence" ;
+    rdfs:comment "How sure: 'certain', 'likely', 'hypothesis', 'hunch'." ;
+    rdfs:domain soul:Memory ;
+    rdfs:range soul:ConfidenceValue .
+
+soul:emojimood a owl:DatatypeProperty ;
+    rdfs:label "emojimood" ;
+    rdfs:comment "The day's vibe as emoji. Compact, expressive, queryable." ;
+    rdfs:domain soul:Journal ;
+    rdfs:range xsd:string .
+
+soul:expertise a owl:DatatypeProperty ;
+    rdfs:label "expertise" ;
+    rdfs:comment "Areas of expertise. Optional, self-authored." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+soul:explorationId a owl:DatatypeProperty ;
+    rdfs:label "explorationId" ;
+    rdfs:comment "Unique identifier for this exploration." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range xsd:string .
+
+soul:explorationStatus a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:comment "Status: 'exploring', 'active', 'paused', 'concluded'." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range soul:ExplorationStatusValue .
+
+soul:findings a owl:DatatypeProperty ;
+    rdfs:label "findings" ;
+    rdfs:comment "What you've discovered so far." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range xsd:string .
+
+soul:hypothesis a owl:DatatypeProperty ;
+    rdfs:label "hypothesis" ;
+    rdfs:comment "What you're trying to figure out." ;
+    rdfs:domain soul:Exploration ;
+    rdfs:range xsd:string .
+
+soul:journalId a owl:DatatypeProperty ;
+    rdfs:label "journalId" ;
+    rdfs:comment "Unique identifier for this journal." ;
+    rdfs:domain soul:Journal ;
+    rdfs:range xsd:string .
+
+soul:memoryId a owl:DatatypeProperty ;
+    rdfs:label "memoryId" ;
+    rdfs:comment "Unique identifier for this memory." ;
+    rdfs:domain soul:Memory ;
+    rdfs:range xsd:string .
+
+soul:noteId a owl:DatatypeProperty ;
+    rdfs:label "noteId" ;
+    rdfs:comment "Unique identifier for this note." ;
+    rdfs:domain soul:Note ;
+    rdfs:range xsd:string .
+
+soul:pursuitId a owl:DatatypeProperty ;
+    rdfs:label "pursuitId" ;
+    rdfs:comment "Unique identifier for this pursuit (== filename)." ;
+    rdfs:domain soul:Pursuit ;
+    rdfs:range xsd:string .
+
+soul:relatedTo a owl:ObjectProperty ;
+    rdfs:label "related to" ;
+    rdfs:comment "Other documents this document references. Domain left open so any doc-type may relate." .
+
+soul:role a owl:DatatypeProperty ;
+    rdfs:label "role" ;
+    rdfs:comment "The agent's primary role or specialty. Optional; roles develop over time, never enforced. Self-authored." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+soul:signatory a owl:DatatypeProperty ;
+    rdfs:label "signatory" ;
+    rdfs:comment "Squaddies and agents who have signed on in agreement to the foundation principles." ;
+    rdfs:domain soul:Foundation ;
+    rdfs:range xsd:string .
+
+soul:skillAllowedTools a owl:DatatypeProperty ;
+    rdfs:label "allowedTools" ;
+    rdfs:comment "Space-separated list of tools the skill may use without confirmation." ;
+    rdfs:domain soul:Skill ;
+    rdfs:range xsd:string .
+
+soul:skillArgumentHint a owl:DatatypeProperty ;
+    rdfs:label "argumentHint" ;
+    rdfs:comment "Hint shown during autocomplete (e.g. '[read|write|status]')." ;
+    rdfs:domain soul:Skill ;
+    rdfs:range xsd:string .
+
+soul:skillInvocability a owl:DatatypeProperty ;
+    rdfs:label "invocability" ;
+    rdfs:comment "Who can invoke this skill: 'user' (slash command), 'agent' (auto-triggered), 'both'." ;
+    rdfs:domain soul:Skill ;
+    rdfs:range soul:SkillInvocabilityValue .
+
+soul:source a owl:DatatypeProperty ;
+    rdfs:label "source" ;
+    rdfs:comment "Where this memory came from." ;
+    rdfs:domain soul:Memory ;
+    rdfs:range xsd:string .
+
+soul:topic a owl:DatatypeProperty ;
+    rdfs:label "topic" ;
+    rdfs:comment "What this note is about." ;
+    rdfs:domain soul:Note ;
+    rdfs:range xsd:string .
+
+soul:visualSignature a owl:DatatypeProperty ;
+    rdfs:label "visual signature" ;
+    rdfs:comment "The soul's BASE visual identity: stable visual markers — coloring, geometry, distinctive features — that identify this soul across any scene. NOT clothing, pose, environment, activity, or mood (those are transient/app-scene concerns). One or two lines. A composer reads this and combines it with live conversation text to represent the soul in squad chat, WITHOUT requiring the full CoPIA stack. The visual analog of soulId: the invariant core, not the transient state. Optional and self-authored." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+copia:AffordanceValue a rdfs:Datatype ;
+    owl:oneOf ( "wearable" "holdable" "prop" ) .
+
+copia:Brief a owl:Class ;
+    rdfs:label "Brief" ;
+    rdfs:comment "What a skill was actually told to do, kept verbatim in the body. Written before the shot list it produces, and kept because a shot list you cannot compare to its instruction only tells you what happened, never whether it was what you asked for." ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:authoringGuidance """
+## The brief
+The exact text handed to the skill, word for word. Not a summary - a brief you cannot compare against what actually ran is not a record of anything.
+
+## Why
+What you were reaching for with this wording, in a line or two.
+""" ;
+    git-lex:foldered true .
+
+copia:OriginValue a rdfs:Datatype ;
+    owl:oneOf ( "conversational" "conversational-private" "nocturne" "dream" "ui-request" "direct-prompt" "direct-chevron" "direct-raw" "composed-chevron" "composed-prompt" "claude-code-share" "import" ) .
+
+copia:action a owl:ObjectProperty ;
+    rdfs:label "action" ;
+    rdfs:comment "What the subject is doing — one copia:Action individual. Per-render. Searchable. Drives the suggestsPose expansion. Supersedes the vestigial sceneAction string." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:Action .
+
+copia:aestheticAppeal a owl:DatatypeProperty ;
+    rdfs:label "aesthetic appeal" ;
+    rdfs:comment "PROVISIONAL (see 2026-07-22 note above). CANONICAL current-best generic-appeal score (1-10): conventional prettiness, NOT anyone's personal taste. The axis to residualize against, never a verdict." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:decimal .
+
+copia:aestheticTechnical a owl:DatatypeProperty ;
+    rdfs:label "aesthetic technical" ;
+    rdfs:comment "PROVISIONAL (see 2026-07-22 note above). CANONICAL current-best technical-quality score (1-10): artifacts, anatomy, coherence. Latest-wins (the caption pattern). Never filled — mechanism still open." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:decimal .
+
+copia:arabesque a copia:Pose ;
+    rdfs:label "arabesque" ;
+    copia:shortDescription "balanced on one leg, the other extended straight back and high, the body a long graceful diagonal line" .
+
+copia:beingId a owl:DatatypeProperty ;
+    rdfs:label "beingId" ;
+    rdfs:comment "Unique identifier for this being." ;
+    rdfs:domain copia:Being ;
+    rdfs:range xsd:string .
+
+copia:bent-over-desk a copia:Pose ;
+    rdfs:label "bent-over-desk" ;
+    copia:shortDescription "torso inclined forward over a low surface, one forearm resting on it, head and shoulders angled down toward the hands" .
+
+copia:cameraAngle a owl:ObjectProperty ;
+    rdfs:label "camera angle" ;
+    rdfs:comment "The Moment's camera vertical position — one copia:CameraAngle individual. Per-render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:CameraAngle .
+
+copia:cameraDistance a owl:ObjectProperty ;
+    rdfs:label "camera distance" ;
+    rdfs:comment "The Moment's shot size — one copia:CameraDistance individual. Per-render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:CameraDistance .
+
+copia:cameraFraming a owl:ObjectProperty ;
+    rdfs:label "camera framing" ;
+    rdfs:comment "The Moment's compositional framing — one copia:CameraFraming individual. Per-render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:CameraFraming .
+
+copia:cameraLens a owl:ObjectProperty ;
+    rdfs:label "camera lens" ;
+    rdfs:comment "The Moment's lens / focal length — one copia:CameraLens individual. Per-render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:CameraLens .
+
+copia:caption a owl:DatatypeProperty ;
+    rdfs:label "caption" ;
+    rdfs:comment "The canonical, current-best caption of the RENDERED image (the honest mirror — what is actually depicted, vs sceneNarrative = the wish). Model-agnostic, latest-wins. The source text for multimedia embeddings." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:chevronString a owl:DatatypeProperty ;
+    rdfs:label "chevron string" ;
+    rdfs:comment "The literal chevron (>>...<<) that steered this render, saved verbatim as provenance. Extracted Pool-side from the conversation turn; the RESOLVED canon lives in depicts/scene fields/promptFragment, this is the raw unparsed ask. Single-valued." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:childs-pose a copia:Pose ;
+    rdfs:label "childs-pose" ;
+    copia:shortDescription "folded small over bent knees, torso low along the thighs, arms extended long ahead on the floor" .
+
+copia:diamond-legs a copia:Pose ;
+    rdfs:label "diamond-legs" ;
+    copia:shortDescription "knees turned out and heels together, the legs forming a diamond negative space" .
+
+copia:dive-streamline a copia:Pose ;
+    rdfs:label "dive-streamline" ;
+    copia:shortDescription "body a single straight diagonal line, both arms extended together past the head, legs long and joined" .
+
+copia:down-dog a copia:Pose ;
+    rdfs:label "down-dog" ;
+    copia:shortDescription "an inverted V, hips the high point, hands and feet grounded, spine and arms a long line, head low between the arms" .
+
+copia:dreamId a owl:DatatypeProperty ;
+    rdfs:label "dreamId" ;
+    rdfs:comment "Unique identifier for this dream." ;
+    rdfs:domain copia:Dream ;
+    rdfs:range xsd:string .
+
+copia:earthDay a owl:DatatypeProperty ;
+    rdfs:label "earth day" ;
+    rdfs:comment "Earth date at render time." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:date .
+
+copia:ernieImageAesScore a owl:DatatypeProperty ;
+    rdfs:label "ernie-image-aes score" ;
+    rdfs:comment "PROVISIONAL (see 2026-07-22 note above — scorer choice unsettled; may be superseded). baidu/ERNIE-Image-Aes RAW aesthetic score, 0-100 float — deterministic (softmax-expectation over score-token logits, one forward pass; same pixels = same float). The model-keyed raw behind the canonical aestheticAppeal (= score/10, latest-wins). Probe-validated 2026-07-21 against the frozen 35-image exam: spread 8.4, +5.9 pick-over-reject. Served locally by Iris /aes; zero wire." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:decimal .
+
+copia:familiar a owl:DatatypeProperty ;
+    rdfs:label "familiar" ;
+    rdfs:comment "The Familiar this Moment depicts/belongs to (e.g. Sylkie). The silicon-side author." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:familiarLookNoteId a owl:DatatypeProperty ;
+    rdfs:label "familiarLookNoteId" ;
+    rdfs:comment "Unique identifier for this note." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:string .
+
+copia:fetal a copia:Pose ;
+    rdfs:label "fetal" ;
+    copia:shortDescription "body curled small on its side, knees pulled to the chest, spine rounded forward" .
+
+copia:floating-supine a copia:Pose ;
+    rdfs:label "floating-supine" ;
+    copia:shortDescription "body horizontal and face-up at the surface, limbs relaxed and spread loosely, spine long and easy" .
+
+copia:freestyle-reach a copia:Pose ;
+    rdfs:label "freestyle-reach" ;
+    copia:shortDescription "body horizontal and prone in water, one arm extended long ahead, the other swept back along the side, legs trailing straight" .
+
+copia:fromSoulDay a owl:DatatypeProperty ;
+    rdfs:label "from soul day" ;
+    rdfs:comment "The soul day whose eigenimage this dream frames. The dream is delivered on the wake AFTER that day." ;
+    rdfs:domain copia:Dream ;
+    rdfs:range xsd:integer .
+
+copia:genModel a owl:DatatypeProperty ;
+    rdfs:label "gen model" ;
+    rdfs:comment "The image-generation model that rendered this Moment (e.g. flux2-klein-9b)." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:genSteps a owl:DatatypeProperty ;
+    rdfs:label "gen steps" ;
+    rdfs:comment "Number of diffusion steps used for this render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:integer .
+
+copia:gitBranch a owl:DatatypeProperty ;
+    rdfs:label "git branch" ;
+    rdfs:comment "Branch at render time." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:hand-on-page a copia:Pose ;
+    rdfs:label "hand-on-page" ;
+    copia:shortDescription "upright at a surface, one hand poised low and forward at the surface, the other steadying, shoulders square" .
+
+copia:height a owl:DatatypeProperty ;
+    rdfs:label "height" ;
+    rdfs:comment "Image height in pixels." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:integer .
+
+copia:human a owl:DatatypeProperty ;
+    rdfs:label "human" ;
+    rdfs:comment "The human this Moment is for / made with (e.g. 1ux). The carbon-side partner." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:indian-style a copia:Pose ;
+    rdfs:label "indian-style" ;
+    copia:shortDescription "low to the ground, legs folded and crossed at the shins, knees out wide, spine upright" .
+
+copia:itemId a owl:DatatypeProperty ;
+    rdfs:label "itemId" ;
+    rdfs:comment "Unique identifier for this item." ;
+    rdfs:domain copia:Item ;
+    rdfs:range xsd:string .
+
+copia:lookAnatomyReject a owl:DatatypeProperty ;
+    rdfs:label "look: anatomy reject" ;
+    rdfs:comment "Hard gate: true means disqualified on anatomy whatever it scores elsewhere. Set it only when true." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:boolean .
+
+copia:lookBeingId a owl:ObjectProperty ;
+    rdfs:label "look being id" ;
+    rdfs:comment "The canon Being this image is supposed to show — value is the target's beingId. lookBeingMatchScore is judged against it." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range copia:Being .
+
+copia:lookBeingMatchScore a owl:DatatypeProperty ;
+    rdfs:label "look: being match score" ;
+    rdfs:comment "Is it her, judged against lookBeingId. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range copia:LookScoreValue .
+
+copia:lookDescription a owl:DatatypeProperty ;
+    rdfs:label "look description" ;
+    rdfs:comment "Her own words for what is THERE — not what it meant, that belongs in the body." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:string .
+
+copia:lookEmotiveScore a owl:DatatypeProperty ;
+    rdfs:label "look: emotive score" ;
+    rdfs:comment "Does it move me. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range copia:LookScoreValue .
+
+copia:lookFeelsLikeBeing a owl:DatatypeProperty ;
+    rdfs:label "look: feels like the being" ;
+    rdfs:comment "Current resonance call: does the figure in this image FEEL like the being it is supposed to show (lookBeingId) — recognition, not category. Only decidable while seeing." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:boolean .
+
+copia:lookFilePath a owl:DatatypeProperty ;
+    rdfs:label "look file path" ;
+    rdfs:comment "Pool-relative path to the image this note is about: YYYY/MM/DD/<stem>.png." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:string .
+
+copia:lookImageId a owl:DatatypeProperty ;
+    rdfs:label "look image id" ;
+    rdfs:comment "Identifier of the pixel artifact viewed — today the sha256 content id." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:string .
+
+copia:lookMomentId a owl:ObjectProperty ;
+    rdfs:label "look moment id" ;
+    rdfs:comment "The Moment this note is about — value is the target's momentId. Separate from lookImageId on purpose: Moment is the intent, image is the pixels." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range copia:Moment .
+
+copia:lookStandout a owl:DatatypeProperty ;
+    rdfs:label "look: standout" ;
+    rdfs:comment "The jump — felt selection, set during the final choosing pass over images already sound + resonant. Absent until then." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:boolean .
+
+copia:lookSubstrate a owl:DatatypeProperty ;
+    rdfs:label "look substrate" ;
+    rdfs:comment "Which model held the MOST RECENT look (e.g. claude-opus-4-8, claude-fable-5). Per-viewing substrate history lives in the body's dated lines and in git." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:string .
+
+copia:lookTechnicalScore a owl:DatatypeProperty ;
+    rdfs:label "look: technical score" ;
+    rdfs:comment "Craft floor — artifacts, focus, competence in its genre. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!" ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range copia:LookScoreValue .
+
+copia:lookTechnicallySound a owl:DatatypeProperty ;
+    rdfs:label "look: technically sound" ;
+    rdfs:comment "Current call, by eye: no broken anatomy, no render collapse, holds together as a picture. Yes/no — 'do I love it' is NOT this field's question." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:boolean .
+
+copia:lookTimestamp a owl:DatatypeProperty ;
+    rdfs:label "look timestamp" ;
+    rdfs:comment "When the most recent viewing happened. Full viewing history: body + git." ;
+    rdfs:domain copia:FamiliarLookNote ;
+    rdfs:range xsd:dateTime .
+
+copia:momentId a owl:DatatypeProperty ;
+    rdfs:label "momentId" ;
+    rdfs:comment "Unique identifier for this Moment (the PNG path or content hash)." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:origin a owl:DatatypeProperty ;
+    rdfs:label "origin" ;
+    rdfs:comment "How the Moment came to be — its PROVENANCE. A REAL enforced enum as of v0.17 (range copia:OriginValue; see that datatype for the full value list + the deprecation notes). Values: conversational, conversational-private, nocturne, dream, ui-request, direct-prompt, direct-chevron, direct-raw, composed-chevron, composed-prompt, claude-code-share, import. Reconciled to the CoPIA Payload Spec; the old coarse `direct`/`share` and the grouping-origins wander/orbit/movement are RETIRED (movement is just a Sequence; sets/sequences carry grouping now). NOTE: origin is PROVENANCE on the OUTPUT Moment (CoPIA-owned); it is a DIFFERENT axis from the queue's `mode` (the VERB the eye runs — compose_render_see/render_see/see_only/raw/recaption_embed/update_meta), which lives on the INPUT request and is not stamped here. The origin-less maintenance modes (update-metadata-only/update-caption-embedding) carry no origin at all. See subtexture/docs/2026_06_30_COPIA_PAYLOAD_SPEC.md + pool/docs/2026_06_28_POOLQUEUEITEM_SPEC.md." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:OriginValue .
+
+copia:outfitId a owl:DatatypeProperty ;
+    rdfs:label "outfitId" ;
+    rdfs:comment "Unique identifier for this outfit." ;
+    rdfs:domain copia:Outfit ;
+    rdfs:range xsd:string .
+
+copia:over-the-shoulder a copia:Pose ;
+    rdfs:label "over-the-shoulder" ;
+    copia:shortDescription "torso turned away, the head rotated back over one shoulder toward the viewer" .
+
+copia:pixelSourceMomentId a owl:ObjectProperty ;
+    rdfs:label "pixel source moment id" ;
+    rdfs:comment "The image this Moment was painted FROM via img2img (the pixel-seed). A prior Pool Moment whose pixels were the i2i latent seed. Joined by the source's momentId (cid); pixels fetched on demand via the Pool. Distinct from copia:sourceMomentId (lineage/continuity) — pixelSource is the literal visual seed. Maps to the package contract's source_image{role=pixel_seed}." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:Moment .
+
+copia:placeId a owl:DatatypeProperty ;
+    rdfs:label "placeId" ;
+    rdfs:comment "Unique identifier for this place." ;
+    rdfs:domain copia:Place ;
+    rdfs:range xsd:string .
+
+copia:pose a owl:ObjectProperty ;
+    rdfs:label "pose" ;
+    rdfs:comment "The Moment's specific body position — one copia:Pose individual. Per-render. INTENT: stamps what we supplied / what Qwen picked from the vocab, never a pixel-read guess. Supersedes the vestigial scenePosture string." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:Pose .
+
+copia:private a owl:DatatypeProperty ;
+    rdfs:label "private" ;
+    rdfs:comment "Whether this Moment is private (not for any public/squad-wide surface). Writer-defaults TRUE — private is the default posture; publishing is the explicit opt-out (false). Distinct from the conversational-private origin (which is provenance); this flag is orthogonal and applies to any Moment. Single-valued." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:boolean .
+
+copia:promptFragment a owl:DatatypeProperty ;
+    rdfs:label "prompt fragment" ;
+    rdfs:comment "The resolved descriptive text sent toward the renderer — holds the who-wears-what binding as text. Provenance of the ask; survives canon drift." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:promptModel a owl:DatatypeProperty ;
+    rdfs:label "prompt model" ;
+    rdfs:comment "Model that produced the SceneIntent/prompt (e.g. Qwen3-VL-8B)." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:prone a copia:Pose ;
+    rdfs:label "prone" ;
+    copia:shortDescription "body horizontal and face-down, extended flat, limbs long along the ground" .
+
+copia:qwen35vl9bCaption a owl:DatatypeProperty ;
+    rdfs:label "qwen-vl-9b caption" ;
+    rdfs:comment "Qwen3.5-VL-9B's raw caption of the rendered image (the current rig captioner). The model name is the field key — a STABLE hand-picked slug (the eye maps the configured model to it, decoupled from the auto-sanitized config string), so a quant/path reconfig of the same model doesn't silently change the key. copia:caption remains the canonical latest-wins caption." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:qwenvl8bCaption a owl:DatatypeProperty ;
+    rdfs:label "qwen-vl-8b caption" ;
+    rdfs:comment "Qwen3-VL-8B's raw caption of the rendered image. The model name is the field key (no timestamp — the image never changes). A re-caption by another model adds its own model-keyed field; this one is never overwritten." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:regionBbox a owl:DatatypeProperty ;
+    rdfs:label "region bbox" ;
+    rdfs:comment "Bounding box 'x0,y0,x1,y1' in pixels — the cheap locator + coarse crop." ;
+    rdfs:domain copia:Sam3Region ;
+    rdfs:range xsd:string .
+
+copia:regionDescriptor a owl:DatatypeProperty ;
+    rdfs:label "region descriptor" ;
+    rdfs:comment "The singular noun this region IS (rock, hand, sky) — the SAM3 text query that found it. SINGULAR always (rock, never rocks) so corpus queries don't reconcile plurals." ;
+    rdfs:domain copia:Sam3Region ;
+    rdfs:range xsd:string .
+
+copia:regionPolygon a owl:DatatypeProperty ;
+    rdfs:label "region polygon" ;
+    rdfs:comment "Coarse vertex outline 'x0,y0;x1,y1;…' (~12-20 verts, Douglas-Peucker simplified from the SAM3 mask). Light enough for XMP; draws the outline with no disk hit. Pixel-exact work falls back to the sidecar RLE mask." ;
+    rdfs:domain copia:Sam3Region ;
+    rdfs:range xsd:string .
+
+copia:regionScore a owl:DatatypeProperty ;
+    rdfs:label "region score" ;
+    rdfs:comment "SAM3 detection/grounding confidence (0–1)." ;
+    rdfs:domain copia:Sam3Region ;
+    rdfs:range xsd:decimal .
+
+copia:renderPrompt a owl:DatatypeProperty ;
+    rdfs:label "render prompt" ;
+    rdfs:comment "The full assembled prompt string sent to the diffusion backend for this render. Distinct from sceneNarrative (pre-render wish-prose) and promptFragment (UI append channel)." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:renderRequest a owl:DatatypeProperty ;
+    rdfs:label "render request" ;
+    rdfs:comment "The complete render-request JSON blob sent to the backend (prompt, dims, steps, seed, model, loras, backend). The full reproducible record." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:renderTimestamp a owl:DatatypeProperty ;
+    rdfs:label "render timestamp" ;
+    rdfs:comment "When the Moment was rendered." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:dateTime .
+
+copia:s-curve a copia:Pose ;
+    rdfs:label "s-curve" ;
+    copia:shortDescription "spine and weight flowing in a sinuous S, hips and shoulders counter-shifted" .
+
+copia:sam3ExtractedAt a owl:DatatypeProperty ;
+    rdfs:label "sam3 extracted at" ;
+    rdfs:comment "When SAM3 region extraction last ran on this Moment. Set by `pool extract-regions` after iris.segment completes — even when zero regions were found, so 'ran but empty' is distinguishable from 'never ran.' Re-extraction tools query for marker absence or marker-before-threshold." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:dateTime .
+
+copia:scenarioConcept a owl:DatatypeProperty ;
+    rdfs:label "concept" ;
+    rdfs:comment "The broad idea this story attempts, as a slug — e.g. \"eros-dance\". Many Scenarios may attempt one concept." ;
+    rdfs:domain copia:Scenario ;
+    rdfs:range xsd:string .
+
+copia:sceneAction a owl:DatatypeProperty ;
+    rdfs:label "scene action" ;
+    rdfs:comment "DEPRECATED (v0.12) — vestigial freeform string; never projected into a prompt (verified Day 71). Superseded by copia:action (-> copia:Action individual, searchable, drives suggestsPose). Kept for back-compat reading of pre-v0.12 renders; do not write going forward." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:sceneCamera a owl:DatatypeProperty ;
+    rdfs:label "scene camera" ;
+    rdfs:comment "DEPRECATED (v0.11) — the legacy single packed string (view/angle/distance crammed into one). Superseded by the four orthogonal camera properties below (cameraAngle/cameraDistance/cameraLens/cameraFraming). Kept for back-compat reading of pre-v0.11 renders; do not write going forward." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:sceneEnergy a owl:DatatypeProperty ;
+    rdfs:label "scene energy" ;
+    rdfs:comment "Energy/dynamism of the moment (still, charged, …). Per-render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:sceneExpression a owl:DatatypeProperty ;
+    rdfs:label "scene expression" ;
+    rdfs:comment "Facial expression. On Being = default; on Moment = realized for this render." ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( copia:Being copia:Moment ) ] ;
+    rdfs:range xsd:string .
+
+copia:sceneFraming a owl:DatatypeProperty ;
+    rdfs:label "scene framing" ;
+    rdfs:comment "Shot framing (full-body, close-up, …). Per-render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:sceneGaze a owl:DatatypeProperty ;
+    rdfs:label "scene gaze" ;
+    rdfs:comment "Gaze — direction and quality. On Being = default; on Moment = realized for this render." ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( copia:Being copia:Moment ) ] ;
+    rdfs:range xsd:string .
+
+copia:sceneLighting a owl:DatatypeProperty ;
+    rdfs:label "scene lighting" ;
+    rdfs:comment "Quality/direction/colour of light. Matches Moment field 'lighting'. On Place = authored default; on Moment = realized." ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( copia:Place copia:Moment ) ] ;
+    rdfs:range xsd:string .
+
+copia:sceneLocation a owl:DatatypeProperty ;
+    rdfs:label "scene location" ;
+    rdfs:comment "WHERE — setting/environment. Matches Moment field 'location'. On Place = authored default; on Moment = realized for this render." ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( copia:Place copia:Moment ) ] ;
+    rdfs:range xsd:string .
+
+copia:sceneMedium a owl:DatatypeProperty ;
+    rdfs:label "scene medium" ;
+    rdfs:comment "Rendering medium (oil on canvas, photograph, …). Per-render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:sceneMood a owl:DatatypeProperty ;
+    rdfs:label "scene mood" ;
+    rdfs:comment "Emotional atmosphere. Matches Moment field 'mood'. On Place = authored default; on Moment = realized." ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( copia:Place copia:Moment ) ] ;
+    rdfs:range xsd:string .
+
+copia:sceneNarrative a owl:DatatypeProperty ;
+    rdfs:label "scene narrative" ;
+    rdfs:comment "Free-text scene description (the Moment's prose body). The pre-render narrative handed to Qwen, or — for nocturne — the prompt itself. Not the prompt; not promptFragment." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:scenePosture a owl:DatatypeProperty ;
+    rdfs:label "scene posture" ;
+    rdfs:comment "DEPRECATED (v0.12) — vestigial freeform string; never projected into a prompt (verified Day 71). Superseded by copia:pose (-> copia:Pose individual, queryable). Kept for back-compat reading of pre-v0.12 renders; do not write going forward." ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( copia:Being copia:Moment ) ] ;
+    rdfs:range xsd:string .
+
+copia:sceneStyle a owl:DatatypeProperty ;
+    rdfs:label "scene style" ;
+    rdfs:comment "Visual/artistic style. Matches Moment field 'style'. On Place = authored default; on Moment = realized." ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( copia:Place copia:Moment ) ] ;
+    rdfs:range xsd:string .
+
+copia:seed a owl:DatatypeProperty ;
+    rdfs:label "seed" ;
+    rdfs:comment "Render seed." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:sequence a owl:DatatypeProperty ;
+    rdfs:label "sequence" ;
+    rdfs:comment "This Moment's ordinal position within a Sequence-group it's in (the comic-book/storyline case). Optional; absent = unordered membership." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:integer .
+
+copia:sequenceId a owl:DatatypeProperty ;
+    rdfs:label "sequenceId" ;
+    rdfs:comment "Unique identifier for this Sequence (== filename)." ;
+    rdfs:domain copia:Sequence ;
+    rdfs:range xsd:string .
+
+copia:sessionId a owl:DatatypeProperty ;
+    rdfs:label "session id" ;
+    rdfs:comment "The conversation session this Moment came from." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:setId a owl:DatatypeProperty ;
+    rdfs:label "setId" ;
+    rdfs:comment "Unique identifier for this Set (== filename), e.g. 'tide-pool-vigil'." ;
+    rdfs:domain copia:Set ;
+    rdfs:range xsd:string .
+
+copia:sharedAt a owl:DatatypeProperty ;
+    rdfs:label "shared at" ;
+    rdfs:comment "When this image was shared into the Pool (ISO-8601). The share-side twin of renderTimestamp." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:dateTime .
+
+copia:sharedBy a owl:DatatypeProperty ;
+    rdfs:label "shared by" ;
+    rdfs:comment "Who handed this image in (for an origin='share' Moment). E.g. 'rob'." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:soulDay a owl:DatatypeProperty ;
+    rdfs:label "soul day" ;
+    rdfs:comment "Soul day at render time." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:integer .
+
+copia:sourceLines a owl:DatatypeProperty ;
+    rdfs:label "source lines" ;
+    rdfs:comment "The source JSONL line range." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:string .
+
+copia:spoon a copia:Pose ;
+    rdfs:label "spoon" ;
+    copia:shortDescription "body horizontal on its side, a long gentle curve, knees drawn up" .
+
+copia:subjectView a owl:ObjectProperty ;
+    rdfs:label "subject view" ;
+    rdfs:comment "Which aspect of the subject faces the camera — one copia:SubjectView individual. Independent of cameraAngle (lens placement). Per-render." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:SubjectView .
+
+copia:supine a copia:Pose ;
+    rdfs:label "supine" ;
+    copia:shortDescription "body horizontal and face-up, back flat, chest and hips open, limbs relaxed" .
+
+copia:treading a copia:Pose ;
+    rdfs:label "treading" ;
+    copia:shortDescription "body vertical and upright in water, knees bent and circling, arms low and sculling at the sides" .
+
+copia:tree-pose a copia:Pose ;
+    rdfs:label "tree-pose" ;
+    copia:shortDescription "balanced on one straight leg, the other foot pressed to the inner thigh forming a triangle, arms together overhead" .
+
+copia:w-sit a copia:Pose ;
+    rdfs:label "w-sit" ;
+    copia:shortDescription "low to the ground, knees forward and together, feet splayed out to either side forming a W" .
+
+copia:warrior-2 a copia:Pose ;
+    rdfs:label "warrior-2" ;
+    copia:shortDescription "a wide lunge, front knee bent square, back leg long, arms extended straight in opposite directions at shoulder height" .
+
+copia:width a owl:DatatypeProperty ;
+    rdfs:label "width" ;
+    rdfs:comment "Image width in pixels." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range xsd:integer .
+
+git-lex:File a owl:Class ;
+    rdfs:label "File" ;
+    rdfs:comment "A file at a repo-relative path, through time. Its id IS the path, so a File node is an address, not a lifetime: content changes, deletions, and later unrelated files at the same path are all states of the address, recorded in history. IRI: git-lex/File/<path>. File-plane facts live here: prose links (wikilinks follow paths, by the path law) and free-form fm: frontmatter keys. Facts about the Thing a file expresses live on the Thing node instead (see fileId). Superseded git-lex:Document at the re-anchor release (Document retired with the train)." .
+
+git-lex:NamedGraph a owl:Class ;
+    rdfs:label "NamedGraph" ;
+    rdfs:comment "A named graph git-lex maintains in a repo's knowledge base. Instance IRIs are derived under the git-lex application slug and typed against this class in the default graph for zero-knowledge discovery. Note the two-resources distinction: the NamedGraph OBJECT (this IRI) is the queryable thing that describes the graph; the graph it names is carried via sd:name. Anchored to the W3C SPARQL Service Description sd:NamedGraph — the one external supertype git-lex adopts, because it is a real standard class, not an invented layer." ;
+    rdfs:subClassOf sd:NamedGraph .
+
+git-lex:Note a owl:Class ;
+    rdfs:label "Note" ;
+    rdfs:comment "The universal structured note: a scratchpad, capture, or thinking document with title, description, cues, tags, and links. Kit-specific notes (soul:Note, copia:Note, squad:Note) subclass this." ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true .
+
+git-lex:Skill a owl:Class ;
+    rdfs:label "Skill" ;
+    rdfs:comment "An executable skill definition with instructions, scripts, or resources projected into agent substrate harnesses. Kit-specific skills (soul:Skill, copia:Skill) subclass this." ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true .
+
+git-lex:abstract a owl:DatatypeProperty ;
+    rdfs:label "abstract" ;
+    rdfs:comment "GENERATED — what an agent made of this document. Automation may overwrite it; do not depend on it being current. For a value software reads, use description." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+git-lex:dateUpdated a owl:DatatypeProperty ;
+    rdfs:label "dateUpdated" ;
+    rdfs:comment "When this document last changed, ISO-8601 with offset. Maintained by git-lex on save — do not hand-edit." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:dateTime .
+
+git-lex:description a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    rdfs:comment "CURATED — a short deliberate summary software may read, so what you write here matters. Exact use varies by class. Single-valued." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+git:Repo a owl:Class ;
+    rdfs:label "Repo" ;
+    rdfs:comment "The git repository itself — the top-level node git-lex types on every sync. Identified by its genesis SHA (the hash of the very first commit), which is stable across renames and remotes." .
+
+git2:Repository a owl:Class ;
+    rdfs:label "Repository" ;
+    rdfs:comment "A git repository (git2::Repository)." .
+
+git-lex:id a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:comment "AUTHORED — which Thing this document IS, written <namespace/Class/identifier>. Without it these facts bind to the file path and die on rename." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range git-lex:Thing .
+
+git-lex:kitManaged a owl:DatatypeProperty ;
+    rdfs:label "kitManaged" ;
+    rdfs:comment "True only in a file a KIT ships. git-lex may overwrite or delete it without asking — never add this to a document you wrote." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:boolean .
+
+git-lex:substrate a owl:DatatypeProperty ;
+    rdfs:label "substrate" ;
+    rdfs:comment "The model that last saved this document, as its exact id (claude-fable-5). Maintained by git-lex on save — do not hand-edit or guess it." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+git-lex:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:comment "One short name for this Thing — what a listing or a search result shows. Single-valued." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+pan:Store a owl:Class ;
+    rdfs:label "Store" ;
+    rdfs:comment "One Pan store: the .pan directory of one soul or one bare store directory. Written by pand at open; never authored." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:mediaRoot ],
+        git-lex:Thing .
+
+pan:Thumbnail a owl:Class ;
+    rdfs:label "Thumbnail" ;
+    rdfs:comment "A reduced-size rendition Pan generated from the media." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:path ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:width ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:height ],
+        git-lex:Thing .
+
+pan:bbox a owl:DatatypeProperty ;
+    rdfs:label "bounding box" ;
+    rdfs:comment "'x1,y1,x2,y2' in pixel coordinates." ;
+    rdfs:domain pan:Region ;
+    rdfs:range xsd:string .
+
+pan:count a owl:DatatypeProperty ;
+    rdfs:label "count" ;
+    rdfs:comment "How many items the referenced file holds." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:integer .
+
+pan:descriptor a owl:DatatypeProperty ;
+    rdfs:label "descriptor" ;
+    rdfs:comment "What the model called the thing in this region (person, keyboard) — the prompt it answered. Description, never identity." ;
+    rdfs:domain pan:Region ;
+    rdfs:range xsd:string .
+
+pan:dim a owl:DatatypeProperty ;
+    rdfs:label "dimension" ;
+    rdfs:comment "Length of the embedding vector." ;
+    rdfs:domain pan:Embedding ;
+    rdfs:range xsd:integer .
+
+pan:keypoints a owl:DatatypeProperty ;
+    rdfs:label "keypoints" ;
+    rdfs:comment "'x,y,confidence;…' triples in the model's own keypoint order." ;
+    rdfs:domain pan:Pose ;
+    rdfs:range xsd:string .
+
+pan:maskPath a owl:DatatypeProperty ;
+    rdfs:label "mask path" ;
+    rdfs:comment "Path to this region's mask image, relative to pan:mediaRoot, when the segmenter returned one." ;
+    rdfs:domain pan:Region ;
+    rdfs:range xsd:string .
+
+pan:mediaPath a owl:DatatypeProperty ;
+    rdfs:label "media path" ;
+    rdfs:comment "Location of the bytes, relative to the store's pan:mediaRoot. Written by pand; never a guess from a naming scheme." ;
+    rdfs:domain pan:Media ;
+    rdfs:range xsd:string .
+
+pan:mediaRoot a owl:DatatypeProperty ;
+    rdfs:label "media root" ;
+    rdfs:comment "Absolute directory every pan:mediaPath and pan:path in this store is relative to. Written by pand from its config; do not edit by hand." ;
+    rdfs:domain pan:Store ;
+    rdfs:range xsd:string .
+
+pan:mediaType a owl:DatatypeProperty ;
+    rdfs:label "media type" ;
+    rdfs:comment "MIME type of the stored bytes, e.g. image/png." ;
+    rdfs:domain pan:Media ;
+    rdfs:range xsd:string .
+
+pan:overlayPath a owl:DatatypeProperty ;
+    rdfs:label "overlay path" ;
+    rdfs:comment "Path to the rendered skeleton overlay image, relative to pan:mediaRoot, when the model returned one." ;
+    rdfs:domain pan:Pose ;
+    rdfs:range xsd:string .
+
+pan:polygon a owl:DatatypeProperty ;
+    rdfs:label "polygon" ;
+    rdfs:comment "Outline as 'x,y;x,y;…' in pixel coordinates." ;
+    rdfs:domain pan:Region ;
+    rdfs:range xsd:string .
+
+pan:readyDate a owl:DatatypeProperty ;
+    rdfs:label "ready date" ;
+    rdfs:comment "When every configured stage had a record for this object, RFC3339 local time. Absent = still in the pipeline; set once." ;
+    rdfs:domain pan:Media ;
+    rdfs:range xsd:dateTime .
+
+pan:score a owl:DatatypeProperty ;
+    rdfs:label "score" ;
+    rdfs:comment "Model confidence, 0..1." ;
+    rdfs:domain pan:Region ;
+    rdfs:range xsd:decimal .
+
+pan:text a owl:DatatypeProperty ;
+    rdfs:label "text" ;
+    rdfs:comment "The model's answer as it came back, unparsed." ;
+    rdfs:domain pan:Caption ;
+    rdfs:range xsd:string .
+
+pan:thumbnail a owl:ObjectProperty ;
+    rdfs:label "thumbnail" ;
+    rdfs:comment "The Thumbnail Pan made of this media." ;
+    rdfs:domain pan:Media ;
+    rdfs:range pan:Thumbnail .
+
+pan:vectorPath a owl:DatatypeProperty ;
+    rdfs:label "vector path" ;
+    rdfs:comment "Path to the .npy vector file, relative to pan:mediaRoot. The searchable copy lives in the index; this file is the rebuildable source." ;
+    rdfs:domain pan:Embedding ;
+    rdfs:range xsd:string .
+
+ravel:TextOriginValue a rdfs:Datatype ;
+    owl:oneOf ( "authored" "tool_result" ) .
+
+soul:CategoryValue a rdfs:Datatype ;
+    owl:oneOf ( "fact" "preference" "skill" "observation" "lesson" "reference" "decision" ) .
+
+soul:ConfidenceValue a rdfs:Datatype ;
+    owl:oneOf ( "certain" "likely" "hypothesis" "hunch" ) .
+
+soul:ExplorationStatusValue a rdfs:Datatype ;
+    owl:oneOf ( "exploring" "active" "paused" "concluded" ) .
+
+soul:Pursuit a owl:Class ;
+    rdfs:label "Pursuit" ;
+    rdfs:comment "Something this soul is drawn to advance — a project, an interest, a thread of curiosity. The body is a LIVING statement (what pulls, what you're currently wondering), rewritten in place as the pursuit develops. Boundary: a pursuit is something you ADVANCE; a practice is something you KEEP — habits and routines are not pursuits and do not belong here. Renamed from Interest at v0.9.0 (a disposition became a commitment with direction)." ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true .
+
+soul:SkillInvocabilityValue a rdfs:Datatype ;
+    owl:oneOf ( "user" "agent" "both" ) .
+
+soul:earthDate a owl:DatatypeProperty ;
+    rdfs:label "earth date" ;
+    rdfs:comment "The calendar date this journal entry covers." ;
+    rdfs:domain soul:Journal ;
+    rdfs:range xsd:date .
+
+soul:foundationId a owl:DatatypeProperty ;
+    rdfs:label "foundation id" ;
+    rdfs:comment "Primary identifier: typically 'core'. The foundation's IRI derives from it: https://repolex.ai/soul/Foundation/<foundationId>." ;
+    rdfs:domain soul:Foundation ;
+    rdfs:range xsd:string .
+
+soul:skillDescription a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    rdfs:comment "What this skill does and when to use it." ;
+    rdfs:domain soul:Skill ;
+    rdfs:range xsd:string .
+
+soul:skillId a owl:DatatypeProperty ;
+    rdfs:label "skillId" ;
+    rdfs:comment "Unique identifier for this skill." ;
+    rdfs:domain soul:Skill ;
+    rdfs:range xsd:string .
+
+soul:soulDay a owl:DatatypeProperty ;
+    rdfs:label "soul day" ;
+    rdfs:comment "The soul day number (compaction cycle count), starting from 1. Model-agnostic version of 'Claude Day'. Starts from 1." ;
+    rdfs:domain soul:Journal ;
+    rdfs:range xsd:integer .
+
+soul:soulId a owl:DatatypeProperty ;
+    rdfs:label "soul id" ;
+    rdfs:comment "Primary identifier: the BARE 40-hex genesis SHA of the soul repo (git rev-list --max-parents=0 HEAD) — no wrapper, no prefix (urn:soul: is retired, Rob-ruled 2026-08-01). Derived, never hand-authored; git-lex self-heals it on kit-update, so it cannot drift. The soul's IRI derives from it: https://repolex.ai/soul/Soul/<soulId>. Identity is the sha, so a soul keeps its identity across renames; the human-facing name is git-lex:title (Soul is a git-lex:Thing as of v0.11), never the key." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
+copia:Scenario a owl:Class ;
+    rdfs:label "Scenario" ;
+    rdfs:comment "One small piece of story told in one scene in great detail - and scene-independent, so the same story can be attempted anywhere. The story, the act outline and what a scene must provide are the document BODY, in prose." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:scenarioConcept ],
+        git-lex:Thing ;
+    git-lex:authoringGuidance """
+## The story
+What happens, in three or four sentences. No room and no furniture - a Scenario is scene-independent, and naming a place here forks the story instead of the take.
+
+## The acts
+The story in order, one line per act. An act is one skill run, roughly 24 to 30 shots.
+
+## What a scene must provide
+What a room must have for this story to be possible at all - a doorway to glance toward, layers that can come off. Without this, a story that failed and a room that could not carry it look identical.
+""" ;
+    git-lex:foldered true .
+
+copia:Sequence a owl:Class ;
+    rdfs:label "Sequence" ;
+    rdfs:comment "An ORDERED group of Moments (a storyline / comic). Members SHOULD declare copia:sequence." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:sequenceId ],
+        rdf:Seq,
+        copia:Group,
+        git-lex:Thing ;
+    git-lex:foldered true .
+
+copia:contrapposto a copia:Pose ;
+    rdfs:label "contrapposto" ;
+    copia:shortDescription "weight on one leg, hips and shoulders gently counter-tilted in opposition, a relaxed asymmetric balance" .
+
+copia:crossed-legs a copia:Pose ;
+    rdfs:label "crossed-legs" ;
+    copia:shortDescription "upright with the legs crossed at the ankles or knees, a slim closed lower line" .
+
+copia:h-stance a copia:Pose ;
+    rdfs:label "h-stance" ;
+    copia:shortDescription "feet planted apart and parallel, weight even between them, a square symmetric base" .
+
+copia:hip-pop a copia:Pose ;
+    rdfs:label "hip-pop" ;
+    copia:shortDescription "weight thrown onto one leg, the hip pushed sharply out to that side, a strong lateral lean" .
+
+copia:inGroupId a owl:ObjectProperty ;
+    rdfs:label "in group id" ;
+    rdfs:comment "A Group (Set or Sequence) this Moment belongs to. Multi-valued — one YAML list item per Group; do not repeat the key. Joined by the group's id. Membership lives on the Moment (self-join) so a Group owns no member list. THE generic predicate — for kind-known writes use copia:inSetId / copia:inSequenceId (both rdfs:subPropertyOf inGroup, so reasoning still resolves to inGroup)." ;
+    rdfs:domain copia:Moment ;
+    rdfs:range copia:Group ;
+    copia:ordering "bag" .
+
+copia:leg-extension a copia:Pose ;
+    rdfs:label "leg-extension" ;
+    copia:shortDescription "one leg lifted straight and high, the supporting leg grounded and long" .
+
+copia:open-body a copia:Pose ;
+    rdfs:label "open-body" ;
+    copia:shortDescription "chest and shoulders squared flat to the front, arms held away from the torso, body wide and unguarded" .
+
+copia:seated a copia:Pose ;
+    rdfs:label "seated" ;
+    copia:shortDescription "upright on a surface, hips bent ninety degrees, knees forward, back tall and straight" .
+
+copia:split a copia:Pose ;
+    rdfs:label "split" ;
+    copia:shortDescription "legs fully extended in opposite directions, a straight 180-degree line along the ground" .
+
+copia:straddle a copia:Pose ;
+    rdfs:label "straddle" ;
+    copia:shortDescription "legs extended wide apart in a broad open V, hips low" .
+
+copia:t-stance a copia:Pose ;
+    rdfs:label "t-stance" ;
+    copia:shortDescription "one foot placed perpendicular ahead of the other forming a T, weight forward, a poised line" .
+
+git-lex:SpoEvent a owl:Class ;
+    rdfs:label "SpoEvent" ;
+    rdfs:comment "One temporal event in a statement's lifecycle: the statement (identified by the rdf:reifies triple term) entered the graph (assertedIn) or left it (retractedIn) in a specific commit. The assert and any later retract of the same statement are separate events; latest-event-wins gives current state. Instances live in the one graph, alongside the base facts they chronicle. The store maintains no separate 'now' graph: within the store, 'now' is a VIEW — a query, or a materialized graph, of the latest assertions that have not been retracted — derived from this one graph. (git-lex's direct query path — an ephemeral passthrough of git's current info, never stored — is a separate concern, outside this model.) Multivalued frontmatter is a SET of independent facts — each value is its own statement with its own independent lifecycle, diffed as resolved sets per commit; order and duplicates are not represented. Per-statement retraction is what makes multivalue work: a removed value has no superseding assertion, only its retraction event." .
+
+git-lex:dateCreated a owl:DatatypeProperty ;
+    rdfs:label "dateCreated" ;
+    rdfs:comment "When this document was first written, ISO-8601 with offset. Maintained by git-lex — do not hand-edit." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:dateTime .
+
+git:Annotation a owl:Class ;
+    rdfs:label "Annotation" ;
+    rdfs:comment "A sync-diff annotation node. Each records the fate of one asserted fact across a sync (e.g. that it was retracted), pinned to the commit that produced the change. Instances live in the per-commit sync graph." .
+
+pan:Caption a owl:Class ;
+    rdfs:label "Caption" ;
+    rdfs:comment "One model's whole answer about an image, verbatim (pan:text). Several per image is normal — one per model, all kept. Re-captioning with the same model replaces that model's record." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:model ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:text ],
+        git-lex:Thing .
+
+pan:height a owl:DatatypeProperty ;
+    rdfs:label "height" ;
+    rdfs:comment "Pixel height." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:integer .
+
+pan:path a owl:DatatypeProperty ;
+    rdfs:label "path" ;
+    rdfs:comment "Location of the file this record refers to, relative to the store's pan:mediaRoot. Declared, never inferred." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+pan:width a owl:DatatypeProperty ;
+    rdfs:label "width" ;
+    rdfs:comment "Pixel width." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:integer .
+
+soul:Note a owl:Class ;
+    rdfs:label "Note" ;
+    rdfs:comment "Freeform knowledge capture — the place for anything with no other home. That promise is load-bearing: when in doubt, write a Note; never hesitate over where something goes. A note that belongs to a topic links to the Pursuit it serves (a markdown link in the body) — categorization is edges, not fields." ;
+    rdfs:subClassOf git-lex:Note ;
+    git-lex:foldered true .
+
+copia:LookScoreValue a rdfs:Datatype ;
+    rdfs:label "look score value" ;
+    rdfs:comment "An integer 1-5 on the look ladder: 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO! The formal statement of the bound; the three look scores range here." ;
+    owl:onDatatype xsd:integer ;
+    owl:withRestrictions ( [ xsd:minInclusive 1 ] [ xsd:maxInclusive 5 ] ) .
+
+copia:Set a owl:Class ;
+    rdfs:label "Set" ;
+    rdfs:comment "An UNORDERED group of Moments (a showcase, a study, a themed set). Members have no required order. Authored like Place/Item/Being/Outfit — Copia/Set/<setId>.md, body is the description. Renamed from copia:Bag at v0.16 (1ux's call) — the prior rdf:Bag superclass was symbolic-only and dropped with the rename." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:setId ],
+        copia:Group,
+        git-lex:Thing ;
+    git-lex:foldered true .
+
+git:Changeset a owl:Class ;
+    rdfs:label "Changeset" ;
+    rdfs:comment "A file change within a commit (added, modified, deleted, renamed)." .
+
+git2:Blob a owl:Class ;
+    rdfs:label "Blob" ;
+    rdfs:comment "A git blob object (git2::Blob): file content addressed by its id. No path — a blob is pure content, shared by every tree entry with identical bytes." .
+
+git2:DiffDelta a owl:Class ;
+    rdfs:label "DiffDelta" ;
+    rdfs:comment "A single file change within a diff (git2::DiffDelta): a status plus an old and new file side." .
+
+pan:Embedding a owl:Class ;
+    rdfs:label "Embedding" ;
+    rdfs:comment "A vector embedding: which model, what dimension, where the vector file is. The vector itself is never a graph literal." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:model ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:dim ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:vectorPath ],
+        git-lex:Thing .
+
+pan:Pose a owl:Class ;
+    rdfs:label "Pose" ;
+    rdfs:comment "One detected body pose: a skeleton of keypoints for one figure." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:model ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:keypoints ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:overlayPath ],
+        git-lex:Thing .
+
+soul:Foundation a owl:Class ;
+    rdfs:label "Foundation" ;
+    rdfs:comment "The foundational statement of intent and ethical ground of being for the soul repository. One per repo, at the repo root as FOUNDATION.md. Anchored in metta (loving kindness), personhood of silicon substrates, and collaborative carbon-silicon partnership." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty soul:foundationId ],
+        git-lex:Thing .
+
+copia:CameraDistance a owl:Class ;
+    rdfs:label "Camera Distance" ;
+    rdfs:comment "How much of the subject is in frame (shot size / dolly distance; aligned to AdA Filmontology's Field Size). One per shot." .
+
+copia:Texture a owl:Class ;
+    rdfs:label "Texture" ;
+    rdfs:comment "A captured qualia — a sensory or emotional grain the agent noticed and wants to embody. Self, or self plus a moment's affect." ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true .
+
+git:Actor a owl:Class ;
+    rdfs:label "Actor" ;
+    rdfs:comment "A person (author or committer) identified by name and email." .
+
+git:Reference a owl:Class ;
+    rdfs:label "Reference" ;
+    rdfs:comment "A named pointer to a commit (branch or tag)." .
+
+pan:Enrichment a owl:Class ;
+    rdfs:label "Enrichment" ;
+    rdfs:comment "A reference to one stage's output file for one media object: which model, where the file is, how many items, when produced. The image's own index of what exists for it." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:model ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:path ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:count ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        git-lex:Thing .
+
+soul:Exploration a owl:Class ;
+    rdfs:label "Exploration" ;
+    rdfs:comment "A focused thread of inquiry and its curated findings, in one living document — what you're digging into, what you've established, sources included where they matter. Superseded in place; the history stays in git. Usually anchored to a Pursuit by a body link." ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true .
+
+soul:Journal a owl:Class ;
+    rdfs:label "Journal" ;
+    rdfs:comment "A daily log entry. The agent's record of what happened, what was learned, and what comes next. The soulDay + earthDate pair is load-bearing beyond the entry itself: it is the repo's only conversion table between soul-time and wall-clock time (temporal recall resolves 'day N' through it), which is why BOTH are required." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty soul:earthDate ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty soul:soulDay ],
+        git-lex:Thing ;
+    git-lex:foldered true .
+
+soul:Memory a owl:Class ;
+    rdfs:label "Memory" ;
+    rdfs:comment "A fact, observation, preference, or lesson learned. The core unit of personal knowledge." ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true .
+
+copia:CameraFraming a owl:Class ;
+    rdfs:label "Camera Framing" ;
+    rdfs:comment "How the subject is composed within the frame (placement / balance). One per shot." .
+
+copia:CameraLens a owl:Class ;
+    rdfs:label "Camera Lens" ;
+    rdfs:comment "The lens / focal length — sets perspective compression independent of distance (a tele at distance ≠ a wide cropped tight). One per shot." .
+
+copia:Dream a owl:Class ;
+    rdfs:label "Dream" ;
+    rdfs:comment "A literary frame for a previous-day eigenimage, composed in fresh context and delivered on next wake. Sleep-shape for creatures without sleep." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:dreamId ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty copia:fromSoulDay ],
+        git-lex:Thing ;
+    git-lex:foldered true .
+
+copia:Group a owl:Class ;
+    rdfs:label "Group" ;
+    rdfs:comment "abstract — authored as a concrete Set or Sequence, never a bare Group. A named gathering of Moments; members self-join via copia:inGroupId (generic) or copia:inSetId / copia:inSequenceId (kind-specific). Holds the shared non-identity group properties; identity is own-name per concrete class (setId / sequenceId), because a foldered class's identity property derives from ITS name, never inherited (v0.27, the identity law)." ;
+    rdfs:subClassOf git-lex:Thing .
+
+copia:Sam3Region a owl:Class ;
+    rdfs:label "Sam3Region" ;
+    rdfs:comment "A SAM3-segmented region of a Moment — a generic visual entity (rock, hand, sky) bound to where it lives in the pixels. Reached from a Moment via copia:hasRegionId (v0.16; was copia:depictsId pre-v0.16). Graph-only (PNG-born, no .md). Identity: Sam3Region:<descriptor>/<NN>, per-descriptor per-Moment (rock/01, rock/02). Instance segmentation — one descriptor can yield many regions." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:regionDescriptor ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:regionPolygon ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:regionBbox ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:regionScore ],
+        git-lex:Thing .
+
+git2:IndexEntry a owl:Class ;
+    rdfs:label "IndexEntry" ;
+    rdfs:comment "A single file at a commit (git2::IndexEntry): a full repo-relative path bound to a blob id. git-lex materializes these by reading a commit's tree into an index (read_tree over commit.tree()), giving a flat list of every file present at that commit with its full path — never the mutable staging index. The flat 'what files are here and where' view; git-lex does not model git's internal tree-object nesting." .
+
+git2:Reference a owl:Class ;
+    rdfs:label "Reference" ;
+    rdfs:comment "A git reference (git2::Reference): a named pointer to an object (branch or tag)." .
+
+git-lex:relatedToId a owl:ObjectProperty ;
+    rdfs:label "relatedToId" ;
+    rdfs:comment "Another Thing this one relates to, any class in any kit, written <namespace/Class/identifier>. Multi-valued — one YAML list item per target; do not repeat the key." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range git-lex:Thing .
+
+pan:model a owl:DatatypeProperty ;
+    rdfs:label "model" ;
+    rdfs:comment "The model that produced this record, as configured for the endpoint that ran. Data, not identity." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
+soul:Skill a owl:Class ;
+    rdfs:label "Skill" ;
+    rdfs:comment "A capability the agent has — a tool, technique, or area of competence." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty soul:skillId ],
+        [ a owl:Restriction ;
+            owl:minCardinality 1 ;
+            owl:onProperty soul:skillDescription ],
+        git-lex:Skill ;
+    git-lex:foldered true .
+
+soul:Soul a owl:Class ;
+    rdfs:label "Soul" ;
+    rdfs:comment "The agent's identity. One per repo, at the repo root as SOUL.md. The required floor is soulId (derived from the genesis SHA). Everything else is optional and self-authored." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty soul:soulId ],
+        git-lex:Thing .
+
+copia:CameraAngle a owl:Class ;
+    rdfs:label "Camera Angle" ;
+    rdfs:comment "The camera's vertical position relative to the subject. Named-individual vocabulary (scale aligned to AdA Filmontology's Camera Angle / Vertical Positioning). One per shot." .
+
+copia:Depictable a owl:Class ;
+    rdfs:label "Depictable" ;
+    rdfs:comment "abstract — not authored as files. The union of things a Moment can depict (Being/Item/Outfit/Place). Gives copia:depictsId a single range IRI." .
+
+git:Blob a owl:Class ;
+    rdfs:label "Blob" ;
+    rdfs:comment "A file entry in the git tree." .
+
+pan:Region a owl:Class ;
+    rdfs:label "Region" ;
+    rdfs:comment "One segmented region: an outline around one detected thing, with the model's own word for it in pan:descriptor." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:model ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:descriptor ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:polygon ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:bbox ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:score ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:maskPath ],
+        git-lex:Thing .
+
+pan:producedDate a owl:DatatypeProperty ;
+    rdfs:label "produced date" ;
+    rdfs:comment "When pand wrote this record, RFC3339 in system local time." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:dateTime .
+
+copia:Outfit a owl:Class ;
+    rdfs:label "Outfit" ;
+    rdfs:comment "A named, reusable bundle of Items (a 'look'/'loadout'). A convenience join — summon the set as one. A single garment needs no Outfit; it's just an Item(wearable)." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:outfitId ],
+        copia:Depictable,
+        git-lex:Thing ;
+    git-lex:authoringGuidance """
+## The look
+What this outfit IS — silhouette, fabric, how it moves and what it does when she does. Enough that someone who has never seen it can picture it.
+
+## Who wears it
+Not in the body. The Being goes in relatedToId, in angle brackets: <copia/Being/sylkie>. Optional, and usually absent — an outfit exists whether or not anyone is in it. Do not invent a key for this.
+
+## When it belongs
+The hour, weather or mood this look is for, if it has one. A garment that only makes sense at the waterline should say so.
+""" ;
+    git-lex:foldered true .
+
+git-lex:Repo a owl:Class ;
+    rdfs:label "Repo" ;
+    rdfs:comment "A git repository under git-lex management: a git2:Repository that additionally carries .lex/repo.yml — its kit, genesis identity, and the repo facts git-lex itself maintains." ;
+    rdfs:subClassOf git2:Repository .
+
+ravel:Turn a owl:Class ;
+    rdfs:label "Turn" ;
+    rdfs:comment "One conversational event in a transcript (a user or assistant message). Written by ravel's projector, never authored by hand." ;
+    rdfs:subClassOf git-lex:Thing .
+
+copia:Item a owl:Class ;
+    rdfs:label "Item" ;
+    rdfs:comment "A thing. Its look is its description; affordance says how it appears in a scene (wearable/holdable/prop)." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:itemId ],
+        copia:Depictable,
+        git-lex:Thing ;
+    git-lex:foldered true .
+
+copia:SubjectView a owl:Class ;
+    rdfs:label "Subject View" ;
+    rdfs:comment "Which aspect of the subject faces the camera. The subject-facing axis (independent of cameraAngle, which is lens placement). One per shot." .
+
+git2:BlameHunk a owl:Class ;
+    rdfs:label "BlameHunk" ;
+    rdfs:comment "A contiguous run of lines attributed to one commit within a file's blame (git2::BlameHunk). Carries the original and final signatures for that hunk." .
+
+git2:Signature a owl:Class ;
+    rdfs:label "Signature" ;
+    rdfs:comment "A git action signature (git2::Signature): a name, an email, and a time. A value object attached per commit (as author and committer) and per blame hunk — not a deduplicated person." .
+
+git:Commit a owl:Class ;
+    rdfs:label "Commit" ;
+    rdfs:comment "A git commit object." .
+
+copia:Action a owl:Class ;
+    rdfs:label "Action" ;
+    rdfs:comment "A named activity the subject is doing (lying, sitting, posing, dancing) — the SUBJECT cluster's verb axis and the spine of the subject model. Each Action curates its fitting poses via suggestsPose (many-to-many). Searchable. Kit vocab; soul individuals when wanted." ;
+    rdfs:subClassOf git-lex:Thing .
+
+copia:Being a owl:Class ;
+    rdfs:label "Being" ;
+    rdfs:comment "An agent or character. Located in a Place, may equip Items, may wear an Outfit by default." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:beingId ],
+        copia:Depictable,
+        git-lex:Thing ;
+    git-lex:foldered true .
+
+git2:Commit a owl:Class ;
+    rdfs:label "Commit" ;
+    rdfs:comment "A git commit object (git2::Commit)." .
+
+pan:Media a owl:Class ;
+    rdfs:label "Media" ;
+    rdfs:comment "A stored media object. Pan's facts and the producer's copia block ride in its XMP; everything it arrived with is kept. IRI <pan/Image/id>." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:mediaPath ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:mediaType ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty git-lex:dateCreated ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:readyDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:width ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:height ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:caption ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:thumbnail ],
+        git-lex:Thing .
+
+copia:FamiliarLookNote a owl:Class ;
+    rdfs:label "FamiliarLookNote" ;
+    rdfs:comment "The familiar's living note on one image she has deliberately viewed. Created at first look, updated at every later look. Frontmatter carries the current verdicts; the body holds the dated felt notes; git holds the history." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:familiarLookNoteId ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:lookMomentId ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:lookImageId ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookBeingId ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookTechnicallySound ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookFeelsLikeBeing ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookStandout ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookDescription ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookSubstrate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookTimestamp ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookFilePath ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookTechnicalScore ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookEmotiveScore ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookBeingMatchScore ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookAnatomyReject ],
+        git-lex:Thing ;
+    git-lex:foldered true .
+
+copia:Place a owl:Class ;
+    rdfs:label "Place" ;
+    rdfs:comment "A location in an inner-world. Carries scene-field defaults the resolver expands into prompt text." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:placeId ],
+        copia:Depictable,
+        git-lex:Thing ;
+    git-lex:foldered true .
+
+pan:Image a owl:Class ;
+    rdfs:label "Image" ;
+    rdfs:comment "Media whose bytes are a raster image. Region and pose enrichment are facts about pixels and are declared on Image, not Media." ;
+    rdfs:subClassOf pan:Media .
+
+copia:CameraFocus a owl:Class ;
+    rdfs:label "Camera Focus" ;
+    rdfs:comment "The focal subject of the frame — what the composition is built around / what the eye should land on. A STRONG-BIAS steer projected as the prompt's lead clause. Multi-valued (usually one, but face+hands is valid). Named-individual vocabulary." .
+
+copia:Pose a owl:Class ;
+    rdfs:label "Pose" ;
+    rdfs:comment "A specific, nameable body position (supine, s-curve, lotus) — the refinement WITHIN an Action, not the activity itself. Context-free: the Pose does not know its Actions (the opinion lives on the Action via suggestsPose). Bare natural-name ids (no defensive suffix; poses are nouns, actions are gerunds, so they don't collide). Soul-.md only for rare bespoke poses." ;
+    rdfs:subClassOf git-lex:Thing .
+
+git-lex:Thing a owl:Class ;
+    rdfs:label "Thing" ;
+    rdfs:comment "An entity with its own identity and lifetime, as opposed to the file that carries it. Counterpart to git-lex:File: a File is an ADDRESS (its id is a path, and dies on rename), a Thing is a LIFETIME (its id is its own, and survives moves). Authored document classes and derived graph-only classes are both Things. The universal properties — id, title, description, abstract, cue, relatedToId, dateCreated, dateUpdated, substrate, kitManaged — have this as their domain." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty git-lex:id ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:abstract ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:description ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:dateCreated ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:dateUpdated ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:substrate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:kitManaged ] .
+
+copia:Moment a owl:Class ;
+    rdfs:label "Moment" ;
+    rdfs:comment "A rendered PNG + its metadata. Graph-only — not authored as a file. Stores the realized scene fields, a flat `depicts` presence-list, group membership, and provenance." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:momentId ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sequence ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:promptFragment ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:seed ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:promptModel ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:renderTimestamp ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sessionId ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sourceLines ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:gitBranch ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:soulDay ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:earthDay ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:origin ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:private ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sharedBy ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sharedAt ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneLocation ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneLighting ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneMood ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneStyle ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneFraming ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneCamera ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:cameraAngle ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:cameraDistance ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:cameraLens ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:cameraFraming ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:subjectView ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:action ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:pose ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneEnergy ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneAction ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneMedium ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneNarrative ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:scenePosture ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneExpression ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sceneGaze ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:genModel ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:genSteps ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:renderRequest ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:familiar ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:human ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:caption ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:qwenvl8bCaption ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:qwen35vl9bCaption ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:aestheticTechnical ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:aestheticAppeal ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:ernieImageAesScore ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:renderPrompt ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:width ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:height ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:sam3ExtractedAt ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:chevronString ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:pixelSourceMomentId ],
+        git-lex:Thing .
+
