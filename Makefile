@@ -2,6 +2,7 @@
 build:
 	uv run scripts/build_unified.py
 	uv run scripts/build_spine.py
+	uv run scripts/build_shape.py
 lite:
 	uv run scripts/build_unified.py --strip-annotations --out dist/lite
 check:

@@ -26,6 +26,12 @@ Outputs land in `dist/`:
   one fact per line as SPARQL-TSV, sorted, blank-node restriction shells
   excluded. Built for loading into an LLM context cache; no prose, only shape.
 
+- `subtexture_shape.md` — the whole vocabulary grouped by kit, **one line per
+  class** with its properties inline (required `!`, multi `*`, links `→Class`,
+  enumerations `{a|b}`), plus the IRI and frontmatter rules at the top. Built to
+  be loaded at startup so a reader holds the entire shape before the first query.
+  Measured at roughly 6,000 tokens.
+
 ## Sources
 
 `scripts/sources.py` lists them. They are read from the **kit** repos under
