@@ -1,0 +1,1189 @@
+GCF profile=graph tool=subtexture_ontology symbols=455 edges=721
+## classes
+@0 class copia:Action
+@1 class copia:Being foldered
+@2 class copia:Brief foldered
+@3 class copia:CameraAngle
+@4 class copia:CameraDistance
+@5 class copia:CameraFocus
+@6 class copia:CameraFraming
+@7 class copia:CameraLens
+@8 class copia:Depictable
+@9 class copia:Dream foldered
+@10 class copia:FamiliarLookNote foldered
+@11 class copia:Group
+@12 class copia:Item foldered
+@13 class copia:Moment
+@14 class copia:Outfit foldered
+@15 class copia:Place foldered
+@16 class copia:Pose
+@17 class copia:Sam3Region
+@18 class copia:Scenario foldered
+@19 class copia:ScenarioTake foldered
+@20 class copia:Sequence foldered
+@21 class copia:Set foldered
+@22 class copia:Shotlist foldered
+@23 class copia:SubjectView
+@24 class copia:Texture foldered
+@25 class git-lex:File
+@26 class git-lex:LexHistoryGraph
+@27 class git-lex:NamedGraph
+@28 class git-lex:Note foldered
+@29 class git-lex:Repo
+@30 class git-lex:Skill foldered
+@31 class git-lex:SpoEvent
+@32 class git-lex:Thing
+@33 class git2:BlameHunk
+@34 class git2:Blob
+@35 class git2:Branch
+@36 class git2:Commit
+@37 class git2:DiffDelta
+@38 class git2:IndexEntry
+@39 class git2:Reference
+@40 class git2:Repository
+@41 class git2:Signature
+@42 class git2:Tag
+@43 class git:Actor
+@44 class git:Annotation
+@45 class git:Blob
+@46 class git:Branch
+@47 class git:Changeset
+@48 class git:Commit
+@49 class git:File
+@50 class git:Reference
+@51 class git:Repo
+@52 class git:Tag
+@53 class pan:Caption
+@54 class pan:Embedding
+@55 class pan:Enrichment
+@56 class pan:Image
+@57 class pan:Media
+@58 class pan:Pose
+@59 class pan:Region
+@60 class pan:Store
+@61 class pan:Thumbnail
+@62 class ravel:Turn
+@63 class soul:Exploration foldered
+@64 class soul:Foundation
+@65 class soul:Journal foldered
+@66 class soul:Memory foldered
+@67 class soul:Note foldered
+@68 class soul:Pursuit foldered
+@69 class soul:Skill foldered
+@70 class soul:Soul
+## properties
+@71 obj copia:action
+@72 data copia:aestheticAppeal
+@73 data copia:aestheticTechnical
+@74 data copia:affordance
+@75 data copia:beingDepictedBy
+@76 data copia:beingDescription
+@77 data copia:beingId
+@78 data copia:beingName
+@79 obj copia:cameraAngle
+@80 obj copia:cameraDistance
+@81 obj copia:cameraFocus
+@82 obj copia:cameraFraming
+@83 obj copia:cameraLens
+@84 data copia:caption
+@85 data copia:chevronString
+@86 obj copia:connectsToPlaceId
+@87 data copia:dateNoticed
+@88 data copia:depictedBy
+@89 obj copia:depictsId
+@90 data copia:dreamComposedAt
+@91 data copia:dreamConsumed
+@92 data copia:dreamId
+@93 obj copia:dreamMomentId
+@94 data copia:earthDay
+@95 obj copia:equippedByBeingId
+@96 data copia:ernieImageAesScore
+@97 data copia:familiar
+@98 data copia:familiarLookNoteId
+@99 data copia:firstVisited
+@100 data copia:fromSoulDay
+@101 data copia:genLoras
+@102 data copia:genModel
+@103 data copia:genSteps
+@104 data copia:gitBranch
+@105 data copia:groupDepictedBy
+@106 data copia:groupTitle
+@107 obj copia:hasRegionId
+@108 data copia:height
+@109 data copia:human
+@110 obj copia:inGroupId
+@111 obj copia:inPlaceId
+@112 obj copia:inSequenceId
+@113 obj copia:inSetId
+@114 obj copia:includesItemId
+@115 data copia:itemDepictedBy
+@116 data copia:itemDescription
+@117 data copia:itemId
+@118 data copia:itemName
+@119 data copia:lastVisited
+@120 obj copia:locatedInPlaceId
+@121 data copia:lookAnatomyReject
+@122 obj copia:lookBeingId
+@123 data copia:lookBeingMatchScore
+@124 data copia:lookDescription
+@125 data copia:lookEmotiveScore
+@126 data copia:lookFeelsLikeBeing
+@127 data copia:lookFilePath
+@128 data copia:lookImageId
+@129 obj copia:lookMomentId
+@130 data copia:lookStandout
+@131 data copia:lookSubstrate
+@132 data copia:lookTechnicalScore
+@133 data copia:lookTechnicallySound
+@134 data copia:lookTimestamp
+@135 data copia:momentId
+@136 data copia:origin
+@137 data copia:outfitDepictedBy
+@138 data copia:outfitDescription
+@139 data copia:outfitId
+@140 data copia:outfitName
+@141 obj copia:pixelSourceMomentId
+@142 data copia:placeDescription
+@143 data copia:placeId
+@144 data copia:placeName
+@145 obj copia:pose
+@146 data copia:private
+@147 data copia:promptFragment
+@148 data copia:promptModel
+@149 data copia:qwen35vl9bCaption
+@150 data copia:qwenvl8bCaption
+@151 data copia:regionBbox
+@152 data copia:regionDescriptor
+@153 data copia:regionPolygon
+@154 data copia:regionScore
+@155 data copia:renderPrompt
+@156 data copia:renderRequest
+@157 data copia:renderRule
+@158 data copia:renderTimestamp
+@159 data copia:sam3ExtractedAt
+@160 data copia:scenarioConcept
+@161 data copia:sceneAction
+@162 data copia:sceneCamera
+@163 data copia:sceneEnergy
+@164 data copia:sceneExpression
+@165 data copia:sceneFraming
+@166 data copia:sceneGaze
+@167 data copia:sceneLighting
+@168 data copia:sceneLocation
+@169 data copia:sceneMedium
+@170 data copia:sceneMood
+@171 data copia:sceneNarrative
+@172 data copia:sceneObjects
+@173 data copia:scenePosture
+@174 data copia:sceneStyle
+@175 data copia:seed
+@176 data copia:sequence
+@177 data copia:sequenceId
+@178 data copia:sessionId
+@179 data copia:setDescription
+@180 data copia:setId
+@181 data copia:sharedAt
+@182 data copia:sharedBy
+@183 data copia:shortDescription
+@184 data copia:soulDay
+@185 data copia:sourceLines
+@186 obj copia:sourceMomentId
+@187 data copia:sourceUuids
+@188 data copia:spark
+@189 obj copia:subjectView
+@190 obj copia:suggestsPose
+@191 data copia:textureId
+@192 data copia:textureKind
+@193 obj copia:wearsOutfitId
+@194 data copia:width
+@195 data git-lex:abstract
+@196 data git-lex:agentEmail
+@197 data git-lex:agentName
+@198 obj git-lex:assertedIn
+@199 data git-lex:created
+@200 data git-lex:cue
+@201 data git-lex:dateCreated
+@202 data git-lex:dateUpdated
+@203 data git-lex:description
+@204 obj git-lex:fileId
+@205 data git-lex:genesisSha
+@206 obj git-lex:id
+@207 data git-lex:kit
+@208 data git-lex:kitManaged
+@209 data git-lex:name
+@210 data git-lex:optionalKit
+@211 obj git-lex:relatedToId
+@212 obj git-lex:retractedIn
+@213 data git-lex:substrate
+@214 data git-lex:title
+@215 data git-lex:version
+@216 obj git2:author
+@217 obj git2:blob
+@218 data git2:body
+@219 obj git2:committer
+@220 data git2:email
+@221 obj git2:file
+@222 data git2:fileSize
+@223 data git2:finalCommitId
+@224 obj git2:finalSignature
+@225 data git2:finalStartLine
+@226 data git2:hunkPath
+@227 data git2:id
+@228 data git2:isBinary
+@229 data git2:linesInHunk
+@230 data git2:message
+@231 data git2:mode
+@232 data git2:newPath
+@233 data git2:offsetMinutes
+@234 data git2:oldPath
+@235 data git2:ordinalDerived
+@236 data git2:origCommitId
+@237 obj git2:origSignature
+@238 data git2:origStartLine
+@239 obj git2:parent
+@240 data git2:path
+@241 data git2:refName
+@242 data git2:seconds
+@243 data git2:shorthand
+@244 data git2:signatureName
+@245 data git2:size
+@246 data git2:status
+@247 data git2:summary
+@248 obj git2:target
+@249 data git2:xsdDateTimeDerived
+@250 data git:actorName
+@251 obj git:author
+@252 data git:authoredDate
+@253 data git:blamedAuthor
+@254 data git:blamedEmail
+@255 obj git:blob
+@256 data git:blobHash
+@257 data git:changeType
+@258 obj git:changed
+@259 obj git:commit
+@260 data git:commitId
+@261 data git:committedDate
+@262 obj git:committer
+@263 data git:email
+@264 data git:genesisSha
+@265 data git:hexsha
+@266 data git:language
+@267 data git:message
+@268 obj git:parent
+@269 data git:path
+@270 data git:renamedTo
+@271 data git:retracted
+@272 data git:shortName
+@273 data git:size
+@274 data git:type
+@275 data md:externalLink
+@276 obj md:internalLink
+@277 obj md:linksTo
+@278 obj md:mentions
+@279 data md:unresolvedLink
+@280 data pan:bbox
+@281 obj pan:captionData
+@282 obj pan:captionItem
+@283 data pan:count
+@284 data pan:descriptor
+@285 data pan:dim
+@286 obj pan:embedding
+@287 data pan:height
+@288 data pan:importedFrom
+@289 data pan:keypoints
+@290 data pan:longDescription
+@291 data pan:maskPath
+@292 data pan:mediaPath
+@293 data pan:mediaRoot
+@294 data pan:mediaType
+@295 data pan:model
+@296 data pan:overlayPath
+@297 data pan:path
+@298 data pan:polygon
+@299 obj pan:pose
+@300 obj pan:poseData
+@301 data pan:precision
+@302 data pan:producedDate
+@303 data pan:provider
+@304 data pan:readyDate
+@305 obj pan:region
+@306 obj pan:regionData
+@307 obj pan:relatedToId
+@308 data pan:sceneAction
+@309 data pan:sceneCamera
+@310 data pan:sceneEnergy
+@311 data pan:sceneExpression
+@312 data pan:sceneFraming
+@313 data pan:sceneGaze
+@314 data pan:sceneLighting
+@315 data pan:sceneLocation
+@316 data pan:sceneMedium
+@317 data pan:sceneMood
+@318 data pan:sceneObjects
+@319 data pan:scenePosture
+@320 data pan:sceneStyle
+@321 data pan:score
+@322 data pan:shortDescription
+@323 data pan:text
+@324 obj pan:thumbnail
+@325 obj pan:vectorData
+@326 data pan:vectorPath
+@327 data pan:width
+@328 obj ravel:atTurn
+@329 data ravel:detectionType
+@330 data ravel:detectorName
+@331 data ravel:exhibits
+@332 obj ravel:parentTurn
+@333 data ravel:readerName
+@334 data ravel:role
+@335 data ravel:text
+@336 data ravel:textOrigin
+@337 data ravel:timestamp
+@338 data ravel:turnId
+@339 data soul:alignment
+@340 data soul:author
+@341 data soul:category
+@342 data soul:confidence
+@343 data soul:earthDate
+@344 data soul:emojimood
+@345 data soul:expertise
+@346 data soul:explorationId
+@347 data soul:explorationStatus
+@348 data soul:findings
+@349 data soul:foundationId
+@350 data soul:hypothesis
+@351 data soul:journalId
+@352 data soul:memoryId
+@353 data soul:noteId
+@354 data soul:pursuitId
+@355 obj soul:relatedTo
+@356 data soul:role
+@357 data soul:signatory
+@358 data soul:skillAllowedTools
+@359 data soul:skillArgumentHint
+@360 data soul:skillDescription
+@361 data soul:skillId
+@362 data soul:skillInvocability
+@363 data soul:soulDay
+@364 data soul:soulId
+@365 data soul:source
+@366 data soul:topic
+@367 data soul:visualSignature
+## values
+@368 value copia:arabesque
+@369 value copia:back
+@370 value copia:back-quarter-view
+@371 value copia:back-view
+@372 value copia:background
+@373 value copia:being
+@374 value copia:bent-over-desk
+@375 value copia:bottom-view
+@376 value copia:centered
+@377 value copia:chest
+@378 value copia:childs-pose
+@379 value copia:close-up
+@380 value copia:contrapposto
+@381 value copia:crossed-legs
+@382 value copia:dancing
+@383 value copia:diamond-legs
+@384 value copia:dive-streamline
+@385 value copia:doing-yoga
+@386 value copia:down-dog
+@387 value copia:ears
+@388 value copia:environment
+@389 value copia:extreme-high-angle
+@390 value copia:extreme-low-angle
+@391 value copia:eyes
+@392 value copia:face
+@393 value copia:feet
+@394 value copia:fetal
+@395 value copia:floating-supine
+@396 value copia:freestyle-reach
+@397 value copia:front-quarter-view
+@398 value copia:front-view
+@399 value copia:full-figure
+@400 value copia:group
+@401 value copia:h-stance
+@402 value copia:hair
+@403 value copia:hand-on-page
+@404 value copia:hands
+@405 value copia:high-angle
+@406 value copia:hip-pop
+@407 value copia:hips
+@408 value copia:indian-style
+@409 value copia:items
+@410 value copia:leg-extension
+@411 value copia:legs
+@412 value copia:level
+@413 value copia:lips
+@414 value copia:low-angle
+@415 value copia:lower-body
+@416 value copia:lying
+@417 value copia:macro-lens
+@418 value copia:medium
+@419 value copia:neck
+@420 value copia:normal-lens
+@421 value copia:open-body
+@422 value copia:over-the-shoulder
+@423 value copia:posing
+@424 value copia:profile
+@425 value copia:prone
+@426 value copia:rule-of-thirds
+@427 value copia:s-curve
+@428 value copia:seated
+@429 value copia:shoulders
+@430 value copia:side-view
+@431 value copia:silhouette
+@432 value copia:sitting
+@433 value copia:split
+@434 value copia:spoon
+@435 value copia:standing
+@436 value copia:straddle
+@437 value copia:supine
+@438 value copia:swimming
+@439 value copia:t-stance
+@440 value copia:telephoto-lens
+@441 value copia:thighs
+@442 value copia:tight-crop
+@443 value copia:top-view
+@444 value copia:torso
+@445 value copia:treading
+@446 value copia:tree-pose
+@447 value copia:upper-body
+@448 value copia:w-sit
+@449 value copia:waist
+@450 value copia:warrior-2
+@451 value copia:wide
+@452 value copia:wide-angle-lens
+@453 value copia:wide-frame
+@454 value copia:writing
+## enums [7]{id,values}
+copia:AffordanceValue|wearable,holdable,prop
+copia:OriginValue|conversational,conversational-private,nocturne,dream,ui-request,direct-prompt,direct-chevron,direct-raw,composed-chevron,composed-prompt,claude-code-share,import
+ravel:TextOriginValue|authored,tool_result
+soul:CategoryValue|fact,preference,skill,observation,lesson,reference,decision
+soul:ConfidenceValue|certain,likely,hypothesis,hunch
+soul:ExplorationStatusValue|exploring,active,paused,concluded
+soul:SkillInvocabilityValue|user,agent,both
+## edges [721]
+@32<@0 subClassOf
+@8<@1 subClassOf
+@32<@1 subClassOf
+@32<@2 subClassOf
+@32<@9 subClassOf
+@32<@10 subClassOf
+@32<@11 subClassOf
+@8<@12 subClassOf
+@32<@12 subClassOf
+@32<@13 subClassOf
+@8<@14 subClassOf
+@32<@14 subClassOf
+@8<@15 subClassOf
+@32<@15 subClassOf
+@32<@16 subClassOf
+@32<@17 subClassOf
+@32<@18 subClassOf
+@32<@19 subClassOf
+rdf:Seq<@20 subClassOf
+@32<@20 subClassOf
+@11<@20 subClassOf
+@11<@21 subClassOf
+@32<@21 subClassOf
+@32<@22 subClassOf
+@32<@24 subClassOf
+@27<@26 subClassOf
+sd:NamedGraph<@27 subClassOf
+@32<@28 subClassOf
+@40<@29 subClassOf
+@32<@30 subClassOf
+@39<@35 subClassOf
+@39<@42 subClassOf
+@50<@46 subClassOf
+@50<@52 subClassOf
+@32<@53 subClassOf
+@32<@54 subClassOf
+@32<@55 subClassOf
+@57<@56 subClassOf
+@32<@57 subClassOf
+@32<@58 subClassOf
+@32<@59 subClassOf
+@32<@60 subClassOf
+@32<@61 subClassOf
+@32<@62 subClassOf
+@32<@63 subClassOf
+@32<@64 subClassOf
+@32<@65 subClassOf
+@32<@66 subClassOf
+@28<@67 subClassOf
+@32<@68 subClassOf
+@30<@69 subClassOf
+@32<@70 subClassOf
+@13<@71 domain
+@13<@72 domain
+@13<@73 domain
+@12<@74 domain
+@1<@75 domain
+@1<@76 domain
+@1<@77 domain
+@1<@78 domain
+@13<@79 domain
+@13<@80 domain
+@13<@81 domain
+@13<@82 domain
+@13<@83 domain
+@13<@84 domain
+@13<@85 domain
+@15<@86 domain
+@24<@87 domain
+@15<@88 domain
+@13<@89 domain
+@9<@90 domain
+@9<@91 domain
+@9<@92 domain
+@9<@93 domain
+@13<@94 domain
+@12<@95 domain
+@13<@96 domain
+@13<@97 domain
+@10<@98 domain
+@15<@99 domain
+@9<@100 domain
+@13<@101 domain
+@13<@102 domain
+@13<@103 domain
+@13<@104 domain
+@11<@105 domain
+@11<@106 domain
+@13<@107 domain
+@13<@108 domain
+@13<@109 domain
+@13<@110 domain
+@12<@111 domain
+@13<@112 domain
+@13<@113 domain
+@14<@114 domain
+@12<@115 domain
+@12<@116 domain
+@12<@117 domain
+@12<@118 domain
+@15<@119 domain
+@1<@120 domain
+@10<@121 domain
+@10<@122 domain
+@10<@123 domain
+@10<@124 domain
+@10<@125 domain
+@10<@126 domain
+@10<@127 domain
+@10<@128 domain
+@10<@129 domain
+@10<@130 domain
+@10<@131 domain
+@10<@132 domain
+@10<@133 domain
+@10<@134 domain
+@13<@135 domain
+@13<@136 domain
+@14<@137 domain
+@14<@138 domain
+@14<@139 domain
+@14<@140 domain
+@13<@141 domain
+@15<@142 domain
+@15<@143 domain
+@15<@144 domain
+@13<@145 domain
+@13<@146 domain
+@13<@147 domain
+@13<@148 domain
+@13<@149 domain
+@13<@150 domain
+@17<@151 domain
+@17<@152 domain
+@17<@153 domain
+@17<@154 domain
+@13<@155 domain
+@13<@156 domain
+@8<@157 domain
+@13<@158 domain
+@13<@159 domain
+@18<@160 domain
+@13<@161 domain
+@13<@162 domain
+@13<@163 domain
+@1<@164 domain
+@13<@164 domain
+@13<@165 domain
+@1<@166 domain
+@13<@166 domain
+@15<@167 domain
+@13<@167 domain
+@15<@168 domain
+@13<@168 domain
+@13<@169 domain
+@15<@170 domain
+@13<@170 domain
+@13<@171 domain
+@15<@172 domain
+@13<@172 domain
+@1<@173 domain
+@13<@173 domain
+@15<@174 domain
+@13<@174 domain
+@13<@175 domain
+@13<@176 domain
+@20<@177 domain
+@13<@178 domain
+@21<@179 domain
+@21<@180 domain
+@13<@181 domain
+@13<@182 domain
+@16<@183 domain
+@0<@183 domain
+@13<@184 domain
+@13<@185 domain
+@13<@186 domain
+@13<@187 domain
+@24<@188 domain
+@13<@189 domain
+@0<@190 domain
+@24<@191 domain
+@24<@192 domain
+@1<@193 domain
+@13<@194 domain
+@32<@195 domain
+@29<@196 domain
+@29<@197 domain
+@31<@198 domain
+@29<@199 domain
+@32<@200 domain
+@32<@201 domain
+@32<@202 domain
+@32<@203 domain
+@32<@204 domain
+@29<@205 domain
+@32<@206 domain
+@29<@207 domain
+@32<@208 domain
+@29<@210 domain
+@32<@211 domain
+@31<@212 domain
+@32<@213 domain
+@32<@214 domain
+@29<@215 domain
+@36<@216 domain
+@38<@217 domain
+@36<@218 domain
+@36<@219 domain
+@41<@220 domain
+@36<@221 domain
+@38<@222 domain
+@33<@223 domain
+@33<@224 domain
+@33<@225 domain
+@33<@226 domain
+@34<@228 domain
+@33<@229 domain
+@36<@230 domain
+@38<@231 domain
+@37<@232 domain
+@41<@233 domain
+@37<@234 domain
+@36<@235 domain
+@33<@236 domain
+@33<@237 domain
+@33<@238 domain
+@36<@239 domain
+@38<@240 domain
+@39<@241 domain
+@41<@242 domain
+@39<@243 domain
+@41<@244 domain
+@34<@245 domain
+@37<@246 domain
+@36<@247 domain
+@39<@248 domain
+@41<@249 domain
+@43<@250 domain
+@48<@251 domain
+@48<@252 domain
+@45<@253 domain
+@45<@254 domain
+@45<@255 domain
+@47<@257 domain
+@48<@258 domain
+@50<@259 domain
+@44<@260 domain
+@48<@261 domain
+@48<@262 domain
+@43<@263 domain
+@51<@264 domain
+@48<@265 domain
+@45<@266 domain
+@48<@267 domain
+@48<@268 domain
+@47<@270 domain
+@44<@271 domain
+@50<@272 domain
+@45<@273 domain
+@45<@274 domain
+@59<@280 domain
+@57<@281 domain
+@57<@282 domain
+@32<@283 domain
+@59<@284 domain
+@54<@285 domain
+@57<@286 domain
+@32<@287 domain
+@57<@288 domain
+@58<@289 domain
+@57<@290 domain
+@59<@291 domain
+@57<@292 domain
+@60<@293 domain
+@57<@294 domain
+@32<@295 domain
+@58<@296 domain
+@32<@297 domain
+@59<@298 domain
+@56<@299 domain
+@56<@300 domain
+@32<@301 domain
+@32<@302 domain
+@32<@303 domain
+@57<@304 domain
+@56<@305 domain
+@56<@306 domain
+@57<@307 domain
+@56<@308 domain
+@56<@309 domain
+@56<@310 domain
+@56<@311 domain
+@56<@312 domain
+@56<@313 domain
+@56<@314 domain
+@56<@315 domain
+@56<@316 domain
+@56<@317 domain
+@56<@318 domain
+@56<@319 domain
+@56<@320 domain
+@59<@321 domain
+@57<@322 domain
+@53<@323 domain
+@57<@324 domain
+@57<@325 domain
+@54<@326 domain
+@32<@327 domain
+@62<@332 domain
+@62<@334 domain
+@62<@335 domain
+@62<@337 domain
+@62<@338 domain
+@70<@339 domain
+@64<@340 domain
+@66<@341 domain
+@66<@342 domain
+@65<@343 domain
+@65<@344 domain
+@70<@345 domain
+@63<@346 domain
+@63<@347 domain
+@63<@348 domain
+@64<@349 domain
+@63<@350 domain
+@65<@351 domain
+@66<@352 domain
+@67<@353 domain
+@68<@354 domain
+@70<@356 domain
+@64<@357 domain
+@69<@358 domain
+@69<@359 domain
+@69<@360 domain
+@69<@361 domain
+@69<@362 domain
+@65<@363 domain
+@70<@364 domain
+@66<@365 domain
+@67<@366 domain
+@70<@367 domain
+@0<@71 range
+xsd:decimal<@72 range
+xsd:decimal<@73 range
+copia:AffordanceValue<@74 range
+xsd:string<@75 range
+xsd:string<@76 range
+xsd:string<@77 range
+xsd:string<@78 range
+@3<@79 range
+@4<@80 range
+@5<@81 range
+@6<@82 range
+@7<@83 range
+xsd:string<@84 range
+xsd:string<@85 range
+@15<@86 range
+xsd:date<@87 range
+xsd:string<@88 range
+@8<@89 range
+xsd:dateTime<@90 range
+xsd:boolean<@91 range
+xsd:string<@92 range
+@13<@93 range
+xsd:date<@94 range
+@1<@95 range
+xsd:decimal<@96 range
+xsd:string<@97 range
+xsd:string<@98 range
+xsd:date<@99 range
+xsd:integer<@100 range
+xsd:string<@101 range
+xsd:string<@102 range
+xsd:integer<@103 range
+xsd:string<@104 range
+xsd:string<@105 range
+xsd:string<@106 range
+@17<@107 range
+xsd:integer<@108 range
+xsd:string<@109 range
+@11<@110 range
+@15<@111 range
+@20<@112 range
+@21<@113 range
+@12<@114 range
+xsd:string<@115 range
+xsd:string<@116 range
+xsd:string<@117 range
+xsd:string<@118 range
+xsd:date<@119 range
+@15<@120 range
+xsd:boolean<@121 range
+@1<@122 range
+copia:LookScoreValue<@123 range
+xsd:string<@124 range
+copia:LookScoreValue<@125 range
+xsd:boolean<@126 range
+xsd:string<@127 range
+xsd:string<@128 range
+@13<@129 range
+xsd:boolean<@130 range
+xsd:string<@131 range
+copia:LookScoreValue<@132 range
+xsd:boolean<@133 range
+xsd:dateTime<@134 range
+xsd:string<@135 range
+copia:OriginValue<@136 range
+xsd:string<@137 range
+xsd:string<@138 range
+xsd:string<@139 range
+xsd:string<@140 range
+@13<@141 range
+xsd:string<@142 range
+xsd:string<@143 range
+xsd:string<@144 range
+@16<@145 range
+xsd:boolean<@146 range
+xsd:string<@147 range
+xsd:string<@148 range
+xsd:string<@149 range
+xsd:string<@150 range
+xsd:string<@151 range
+xsd:string<@152 range
+xsd:string<@153 range
+xsd:decimal<@154 range
+xsd:string<@155 range
+xsd:string<@156 range
+xsd:string<@157 range
+xsd:dateTime<@158 range
+xsd:dateTime<@159 range
+xsd:string<@160 range
+xsd:string<@161 range
+xsd:string<@162 range
+xsd:string<@163 range
+xsd:string<@164 range
+xsd:string<@165 range
+xsd:string<@166 range
+xsd:string<@167 range
+xsd:string<@168 range
+xsd:string<@169 range
+xsd:string<@170 range
+xsd:string<@171 range
+xsd:string<@172 range
+xsd:string<@173 range
+xsd:string<@174 range
+xsd:string<@175 range
+xsd:integer<@176 range
+xsd:string<@177 range
+xsd:string<@178 range
+xsd:string<@179 range
+xsd:string<@180 range
+xsd:dateTime<@181 range
+xsd:string<@182 range
+xsd:string<@183 range
+xsd:integer<@184 range
+xsd:string<@185 range
+@13<@186 range
+xsd:string<@187 range
+xsd:string<@188 range
+@23<@189 range
+@16<@190 range
+xsd:string<@191 range
+xsd:string<@192 range
+@14<@193 range
+xsd:integer<@194 range
+xsd:string<@195 range
+xsd:string<@196 range
+xsd:string<@197 range
+@36<@198 range
+xsd:date<@199 range
+xsd:string<@200 range
+xsd:dateTime<@201 range
+xsd:dateTime<@202 range
+xsd:string<@203 range
+@25<@204 range
+xsd:string<@205 range
+@32<@206 range
+xsd:string<@207 range
+xsd:boolean<@208 range
+xsd:string<@209 range
+xsd:string<@210 range
+@32<@211 range
+@36<@212 range
+xsd:string<@213 range
+xsd:string<@214 range
+xsd:string<@215 range
+@41<@216 range
+@34<@217 range
+xsd:string<@218 range
+@41<@219 range
+xsd:string<@220 range
+@38<@221 range
+xsd:integer<@222 range
+xsd:string<@223 range
+@41<@224 range
+xsd:integer<@225 range
+xsd:string<@226 range
+xsd:string<@227 range
+xsd:boolean<@228 range
+xsd:integer<@229 range
+xsd:string<@230 range
+xsd:integer<@231 range
+xsd:string<@232 range
+xsd:integer<@233 range
+xsd:string<@234 range
+xsd:integer<@235 range
+xsd:string<@236 range
+@41<@237 range
+xsd:integer<@238 range
+@36<@239 range
+xsd:string<@240 range
+xsd:string<@241 range
+xsd:integer<@242 range
+xsd:string<@243 range
+xsd:string<@244 range
+xsd:integer<@245 range
+xsd:string<@246 range
+xsd:string<@247 range
+@36<@248 range
+xsd:dateTime<@249 range
+xsd:string<@250 range
+@43<@251 range
+xsd:dateTime<@252 range
+xsd:string<@253 range
+xsd:string<@254 range
+xsd:string<@256 range
+xsd:string<@257 range
+@47<@258 range
+@48<@259 range
+xsd:string<@260 range
+xsd:dateTime<@261 range
+@43<@262 range
+xsd:string<@263 range
+xsd:string<@264 range
+xsd:string<@265 range
+xsd:string<@266 range
+xsd:string<@267 range
+@48<@268 range
+xsd:string<@269 range
+xsd:string<@270 range
+xsd:boolean<@271 range
+xsd:string<@272 range
+xsd:integer<@273 range
+xsd:string<@274 range
+xsd:anyURI<@275 range
+xsd:string<@279 range
+xsd:string<@280 range
+@55<@281 range
+@53<@282 range
+xsd:integer<@283 range
+xsd:string<@284 range
+xsd:integer<@285 range
+@54<@286 range
+xsd:integer<@287 range
+xsd:string<@288 range
+xsd:string<@289 range
+xsd:string<@290 range
+xsd:string<@291 range
+xsd:string<@292 range
+xsd:string<@293 range
+xsd:string<@294 range
+xsd:string<@295 range
+xsd:string<@296 range
+xsd:string<@297 range
+xsd:string<@298 range
+@58<@299 range
+@55<@300 range
+xsd:string<@301 range
+xsd:dateTime<@302 range
+xsd:string<@303 range
+xsd:dateTime<@304 range
+@59<@305 range
+@55<@306 range
+@32<@307 range
+xsd:string<@308 range
+xsd:string<@309 range
+xsd:string<@310 range
+xsd:string<@311 range
+xsd:string<@312 range
+xsd:string<@313 range
+xsd:string<@314 range
+xsd:string<@315 range
+xsd:string<@316 range
+xsd:string<@317 range
+xsd:string<@318 range
+xsd:string<@319 range
+xsd:string<@320 range
+xsd:decimal<@321 range
+xsd:string<@322 range
+xsd:string<@323 range
+@61<@324 range
+@55<@325 range
+xsd:string<@326 range
+xsd:integer<@327 range
+@62<@328 range
+xsd:string<@329 range
+xsd:string<@330 range
+xsd:string<@331 range
+@62<@332 range
+xsd:string<@333 range
+xsd:string<@334 range
+xsd:string<@335 range
+ravel:TextOriginValue<@336 range
+xsd:dateTime<@337 range
+xsd:string<@338 range
+xsd:string<@339 range
+xsd:string<@340 range
+soul:CategoryValue<@341 range
+soul:ConfidenceValue<@342 range
+xsd:date<@343 range
+xsd:string<@344 range
+xsd:string<@345 range
+xsd:string<@346 range
+soul:ExplorationStatusValue<@347 range
+xsd:string<@348 range
+xsd:string<@349 range
+xsd:string<@350 range
+xsd:string<@351 range
+xsd:string<@352 range
+xsd:string<@353 range
+xsd:string<@354 range
+xsd:string<@356 range
+xsd:string<@357 range
+xsd:string<@358 range
+xsd:string<@359 range
+xsd:string<@360 range
+xsd:string<@361 range
+soul:SkillInvocabilityValue<@362 range
+xsd:integer<@363 range
+xsd:string<@364 range
+xsd:string<@365 range
+xsd:string<@366 range
+xsd:string<@367 range
+@0<@454 member
+@0<@385 member
+@0<@435 member
+@0<@382 member
+@0<@423 member
+@0<@432 member
+@0<@438 member
+@0<@416 member
+@3<@412 member
+@3<@405 member
+@3<@414 member
+@3<@390 member
+@3<@389 member
+@4<@418 member
+@4<@379 member
+@4<@451 member
+@5<@444 member
+@5<@449 member
+@5<@419 member
+@5<@391 member
+@5<@402 member
+@5<@388 member
+@5<@372 member
+@5<@429 member
+@5<@409 member
+@5<@407 member
+@5<@393 member
+@5<@441 member
+@5<@387 member
+@5<@413 member
+@5<@373 member
+@5<@369 member
+@5<@399 member
+@5<@377 member
+@5<@415 member
+@5<@411 member
+@5<@392 member
+@5<@447 member
+@5<@400 member
+@5<@404 member
+@5<@431 member
+@5<@424 member
+@6<@426 member
+@6<@442 member
+@6<@376 member
+@6<@453 member
+@7<@417 member
+@7<@440 member
+@7<@452 member
+@7<@420 member
+@16<@396 member
+@16<@380 member
+@16<@446 member
+@16<@410 member
+@16<@395 member
+@16<@374 member
+@16<@421 member
+@16<@448 member
+@16<@445 member
+@16<@434 member
+@16<@378 member
+@16<@384 member
+@16<@436 member
+@16<@428 member
+@16<@368 member
+@16<@425 member
+@16<@386 member
+@16<@437 member
+@16<@403 member
+@16<@408 member
+@16<@383 member
+@16<@427 member
+@16<@406 member
+@16<@381 member
+@16<@422 member
+@16<@450 member
+@16<@394 member
+@16<@433 member
+@16<@401 member
+@16<@439 member
+@23<@398 member
+@23<@370 member
+@23<@443 member
+@23<@397 member
+@23<@430 member
+@23<@375 member
+@23<@371 member
