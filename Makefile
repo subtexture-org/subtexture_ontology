@@ -1,6 +1,7 @@
 .PHONY: build lite check
 build:
 	uv run scripts/build_unified.py
+	uv run scripts/build_spine.py
 lite:
 	uv run scripts/build_unified.py --strip-annotations --out dist/lite
 check:

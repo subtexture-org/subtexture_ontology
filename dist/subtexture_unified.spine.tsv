@@ -1,0 +1,1703 @@
+# ontology: subtexture_unified
+# source: git-lex 0.17.0 git-lex-kit-base@8033723
+# source: fm 0.1.0 git-lex-kit-base@8033723
+# source: md 0.2 git-lex-kit-base@8033723
+# source: git 0.3.0 git-lex-kit-base@8033723
+# source: git2 0.3.0 git-lex-kit-base@8033723
+# source: soul 0.13.0 git-lex-kit-soul@9c39ae0
+# source: copia 0.34.0 git-lex-kit-copia@252be77
+# source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
+# source: pan 0.3.4 git-lex-kit-pan@caeefd1
+@base <https://repolex.ai/>
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#>
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+@prefix git2: <https://repolex.ai/ontology/git-lex/git2/>
+@prefix git: <https://repolex.ai/ontology/git-lex/git/>
+@prefix md: <https://repolex.ai/ontology/git-lex/md/>
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+@prefix git-lex: <https://repolex.ai/ontology/git-lex/>
+@prefix copia: <https://repolex.ai/ontology/copia/>
+@prefix ravel: <https://repolex.ai/ontology/ravel/>
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+@prefix soul: <https://repolex.ai/ontology/soul/>
+@prefix pan: <https://repolex.ai/ontology/pan/>
+@prefix owl: <http://www.w3.org/2002/07/owl#>
+
+?s	?p	?o
+<ontology/copia>	owl:imports	<ontology/soul/>
+<ontology/copia>	owl:versionInfo	"0.34.0"
+<ontology/copia>	rdf:type	owl:Ontology
+<ontology/copia>	rdfs:label	"Copia Kit Ontology"
+<ontology/git-lex/>	owl:versionInfo	"0.17.0"
+<ontology/git-lex/>	rdf:type	owl:Ontology
+<ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
+<ontology/pan>	owl:versionInfo	"0.3.4"
+<ontology/pan>	rdf:type	owl:Ontology
+<ontology/pan>	rdfs:label	"Pan media store ontology"
+<ontology/ravel>	owl:versionInfo	"0.2.0"
+<ontology/ravel>	rdf:type	owl:Ontology
+<ontology/ravel>	rdfs:label	"Ravel ontology"
+<ontology/soul>	owl:versionInfo	"0.13.0"
+<ontology/soul>	rdf:type	owl:Ontology
+<ontology/soul>	rdfs:label	"Soul Kit Ontology"
+copia:Action	rdf:type	owl:Class
+copia:Action	rdfs:label	"Action"
+copia:Action	rdfs:subClassOf	git-lex:Thing
+copia:AffordanceValue	rdf:type	rdfs:Datatype
+copia:Being	git-lex:foldered	"true"^^xsd:boolean
+copia:Being	rdf:type	owl:Class
+copia:Being	rdfs:label	"Being"
+copia:Being	rdfs:subClassOf	copia:Depictable
+copia:Being	rdfs:subClassOf	git-lex:Thing
+copia:Brief	git-lex:foldered	"true"^^xsd:boolean
+copia:Brief	rdf:type	owl:Class
+copia:Brief	rdfs:label	"Brief"
+copia:Brief	rdfs:subClassOf	git-lex:Thing
+copia:CameraAngle	rdf:type	owl:Class
+copia:CameraAngle	rdfs:label	"Camera Angle"
+copia:CameraDistance	rdf:type	owl:Class
+copia:CameraDistance	rdfs:label	"Camera Distance"
+copia:CameraFocus	rdf:type	owl:Class
+copia:CameraFocus	rdfs:label	"Camera Focus"
+copia:CameraFraming	rdf:type	owl:Class
+copia:CameraFraming	rdfs:label	"Camera Framing"
+copia:CameraLens	rdf:type	owl:Class
+copia:CameraLens	rdfs:label	"Camera Lens"
+copia:Depictable	rdf:type	owl:Class
+copia:Depictable	rdfs:label	"Depictable"
+copia:Dream	git-lex:foldered	"true"^^xsd:boolean
+copia:Dream	rdf:type	owl:Class
+copia:Dream	rdfs:label	"Dream"
+copia:Dream	rdfs:subClassOf	git-lex:Thing
+copia:FamiliarLookNote	git-lex:foldered	"true"^^xsd:boolean
+copia:FamiliarLookNote	rdf:type	owl:Class
+copia:FamiliarLookNote	rdfs:label	"FamiliarLookNote"
+copia:FamiliarLookNote	rdfs:subClassOf	git-lex:Thing
+copia:Group	rdf:type	owl:Class
+copia:Group	rdfs:label	"Group"
+copia:Group	rdfs:subClassOf	git-lex:Thing
+copia:Item	git-lex:foldered	"true"^^xsd:boolean
+copia:Item	rdf:type	owl:Class
+copia:Item	rdfs:label	"Item"
+copia:Item	rdfs:subClassOf	copia:Depictable
+copia:Item	rdfs:subClassOf	git-lex:Thing
+copia:LookScoreValue	owl:onDatatype	xsd:integer
+copia:LookScoreValue	rdf:type	rdfs:Datatype
+copia:LookScoreValue	rdfs:label	"look score value"
+copia:Moment	rdf:type	owl:Class
+copia:Moment	rdfs:label	"Moment"
+copia:Moment	rdfs:subClassOf	git-lex:Thing
+copia:OriginValue	rdf:type	rdfs:Datatype
+copia:Outfit	git-lex:foldered	"true"^^xsd:boolean
+copia:Outfit	rdf:type	owl:Class
+copia:Outfit	rdfs:label	"Outfit"
+copia:Outfit	rdfs:subClassOf	copia:Depictable
+copia:Outfit	rdfs:subClassOf	git-lex:Thing
+copia:Place	git-lex:foldered	"true"^^xsd:boolean
+copia:Place	rdf:type	owl:Class
+copia:Place	rdfs:label	"Place"
+copia:Place	rdfs:subClassOf	copia:Depictable
+copia:Place	rdfs:subClassOf	git-lex:Thing
+copia:Pose	rdf:type	owl:Class
+copia:Pose	rdfs:label	"Pose"
+copia:Pose	rdfs:subClassOf	git-lex:Thing
+copia:Sam3Region	rdf:type	owl:Class
+copia:Sam3Region	rdfs:label	"Sam3Region"
+copia:Sam3Region	rdfs:subClassOf	git-lex:Thing
+copia:Scenario	git-lex:foldered	"true"^^xsd:boolean
+copia:Scenario	rdf:type	owl:Class
+copia:Scenario	rdfs:label	"Scenario"
+copia:Scenario	rdfs:subClassOf	git-lex:Thing
+copia:ScenarioTake	git-lex:foldered	"true"^^xsd:boolean
+copia:ScenarioTake	rdf:type	owl:Class
+copia:ScenarioTake	rdfs:label	"ScenarioTake"
+copia:ScenarioTake	rdfs:subClassOf	git-lex:Thing
+copia:Sequence	git-lex:foldered	"true"^^xsd:boolean
+copia:Sequence	rdf:type	owl:Class
+copia:Sequence	rdfs:label	"Sequence"
+copia:Sequence	rdfs:subClassOf	copia:Group
+copia:Sequence	rdfs:subClassOf	git-lex:Thing
+copia:Sequence	rdfs:subClassOf	rdf:Seq
+copia:Set	git-lex:foldered	"true"^^xsd:boolean
+copia:Set	rdf:type	owl:Class
+copia:Set	rdfs:label	"Set"
+copia:Set	rdfs:subClassOf	copia:Group
+copia:Set	rdfs:subClassOf	git-lex:Thing
+copia:Shotlist	git-lex:foldered	"true"^^xsd:boolean
+copia:Shotlist	rdf:type	owl:Class
+copia:Shotlist	rdfs:label	"Shotlist"
+copia:Shotlist	rdfs:subClassOf	git-lex:Thing
+copia:SubjectView	rdf:type	owl:Class
+copia:SubjectView	rdfs:label	"Subject View"
+copia:Texture	git-lex:foldered	"true"^^xsd:boolean
+copia:Texture	rdf:type	owl:Class
+copia:Texture	rdfs:label	"Texture"
+copia:Texture	rdfs:subClassOf	git-lex:Thing
+copia:action	rdf:type	owl:ObjectProperty
+copia:action	rdfs:domain	copia:Moment
+copia:action	rdfs:label	"action"
+copia:action	rdfs:range	copia:Action
+copia:aestheticAppeal	rdf:type	owl:DatatypeProperty
+copia:aestheticAppeal	rdfs:domain	copia:Moment
+copia:aestheticAppeal	rdfs:label	"aesthetic appeal"
+copia:aestheticAppeal	rdfs:range	xsd:decimal
+copia:aestheticTechnical	rdf:type	owl:DatatypeProperty
+copia:aestheticTechnical	rdfs:domain	copia:Moment
+copia:aestheticTechnical	rdfs:label	"aesthetic technical"
+copia:aestheticTechnical	rdfs:range	xsd:decimal
+copia:affordance	rdf:type	owl:DatatypeProperty
+copia:affordance	rdfs:domain	copia:Item
+copia:affordance	rdfs:label	"affordance"
+copia:affordance	rdfs:range	copia:AffordanceValue
+copia:arabesque	copia:shortDescription	"balanced on one leg, the other extended straight back and high, the body a long graceful diagonal line"
+copia:arabesque	rdf:type	copia:Pose
+copia:arabesque	rdfs:label	"arabesque"
+copia:back	rdf:type	copia:CameraFocus
+copia:back	rdfs:label	"back"
+copia:back-quarter-view	rdf:type	copia:SubjectView
+copia:back-quarter-view	rdfs:label	"three-quarter back view"
+copia:back-view	rdf:type	copia:SubjectView
+copia:back-view	rdfs:label	"back view"
+copia:background	rdf:type	copia:CameraFocus
+copia:background	rdfs:label	"the background"
+copia:being	rdf:type	copia:CameraFocus
+copia:being	rdfs:label	"the subject"
+copia:beingDepictedBy	rdf:type	owl:DatatypeProperty
+copia:beingDepictedBy	rdfs:domain	copia:Being
+copia:beingDepictedBy	rdfs:label	"being depicted by"
+copia:beingDepictedBy	rdfs:range	xsd:string
+copia:beingDescription	rdf:type	owl:DatatypeProperty
+copia:beingDescription	rdfs:domain	copia:Being
+copia:beingDescription	rdfs:label	"being description"
+copia:beingDescription	rdfs:range	xsd:string
+copia:beingId	rdf:type	owl:DatatypeProperty
+copia:beingId	rdfs:domain	copia:Being
+copia:beingId	rdfs:label	"beingId"
+copia:beingId	rdfs:range	xsd:string
+copia:beingName	rdf:type	owl:DatatypeProperty
+copia:beingName	rdfs:domain	copia:Being
+copia:beingName	rdfs:label	"being name"
+copia:beingName	rdfs:range	xsd:string
+copia:bent-over-desk	copia:shortDescription	"torso inclined forward over a low surface, one forearm resting on it, head and shoulders angled down toward the hands"
+copia:bent-over-desk	rdf:type	copia:Pose
+copia:bent-over-desk	rdfs:label	"bent-over-desk"
+copia:bottom-view	rdf:type	copia:SubjectView
+copia:bottom-view	rdfs:label	"seen from below"
+copia:cameraAngle	rdf:type	owl:ObjectProperty
+copia:cameraAngle	rdfs:domain	copia:Moment
+copia:cameraAngle	rdfs:label	"camera angle"
+copia:cameraAngle	rdfs:range	copia:CameraAngle
+copia:cameraDistance	rdf:type	owl:ObjectProperty
+copia:cameraDistance	rdfs:domain	copia:Moment
+copia:cameraDistance	rdfs:label	"camera distance"
+copia:cameraDistance	rdfs:range	copia:CameraDistance
+copia:cameraFocus	copia:ordering	"bag"
+copia:cameraFocus	rdf:type	owl:ObjectProperty
+copia:cameraFocus	rdfs:domain	copia:Moment
+copia:cameraFocus	rdfs:label	"camera focus"
+copia:cameraFocus	rdfs:range	copia:CameraFocus
+copia:cameraFraming	rdf:type	owl:ObjectProperty
+copia:cameraFraming	rdfs:domain	copia:Moment
+copia:cameraFraming	rdfs:label	"camera framing"
+copia:cameraFraming	rdfs:range	copia:CameraFraming
+copia:cameraLens	rdf:type	owl:ObjectProperty
+copia:cameraLens	rdfs:domain	copia:Moment
+copia:cameraLens	rdfs:label	"camera lens"
+copia:cameraLens	rdfs:range	copia:CameraLens
+copia:caption	rdf:type	owl:DatatypeProperty
+copia:caption	rdfs:domain	copia:Moment
+copia:caption	rdfs:label	"caption"
+copia:caption	rdfs:range	xsd:string
+copia:centered	rdf:type	copia:CameraFraming
+copia:centered	rdfs:label	"centered"
+copia:chest	rdf:type	copia:CameraFocus
+copia:chest	rdfs:label	"chest"
+copia:chevronString	rdf:type	owl:DatatypeProperty
+copia:chevronString	rdfs:domain	copia:Moment
+copia:chevronString	rdfs:label	"chevron string"
+copia:chevronString	rdfs:range	xsd:string
+copia:childs-pose	copia:shortDescription	"folded small over bent knees, torso low along the thighs, arms extended long ahead on the floor"
+copia:childs-pose	rdf:type	copia:Pose
+copia:childs-pose	rdfs:label	"childs-pose"
+copia:close-up	rdf:type	copia:CameraDistance
+copia:close-up	rdfs:label	"close-up"
+copia:connectsToPlaceId	rdf:type	owl:ObjectProperty
+copia:connectsToPlaceId	rdfs:domain	copia:Place
+copia:connectsToPlaceId	rdfs:label	"connects to place id"
+copia:connectsToPlaceId	rdfs:range	copia:Place
+copia:contrapposto	copia:shortDescription	"weight on one leg, hips and shoulders gently counter-tilted in opposition, a relaxed asymmetric balance"
+copia:contrapposto	rdf:type	copia:Pose
+copia:contrapposto	rdfs:label	"contrapposto"
+copia:crossed-legs	copia:shortDescription	"upright with the legs crossed at the ankles or knees, a slim closed lower line"
+copia:crossed-legs	rdf:type	copia:Pose
+copia:crossed-legs	rdfs:label	"crossed-legs"
+copia:dancing	copia:suggestsPose	copia:arabesque
+copia:dancing	copia:suggestsPose	copia:leg-extension
+copia:dancing	copia:suggestsPose	copia:split
+copia:dancing	copia:suggestsPose	copia:straddle
+copia:dancing	rdf:type	copia:Action
+copia:dancing	rdfs:label	"dancing"
+copia:dateNoticed	rdf:type	owl:DatatypeProperty
+copia:dateNoticed	rdfs:domain	copia:Texture
+copia:dateNoticed	rdfs:label	"date noticed"
+copia:dateNoticed	rdfs:range	xsd:date
+copia:depictedBy	rdf:type	owl:DatatypeProperty
+copia:depictedBy	rdfs:domain	copia:Place
+copia:depictedBy	rdfs:label	"depicted by"
+copia:depictedBy	rdfs:range	xsd:string
+copia:depictsId	copia:ordering	"bag"
+copia:depictsId	rdf:type	owl:ObjectProperty
+copia:depictsId	rdfs:domain	copia:Moment
+copia:depictsId	rdfs:label	"depicts id"
+copia:depictsId	rdfs:range	copia:Depictable
+copia:diamond-legs	copia:shortDescription	"knees turned out and heels together, the legs forming a diamond negative space"
+copia:diamond-legs	rdf:type	copia:Pose
+copia:diamond-legs	rdfs:label	"diamond-legs"
+copia:dive-streamline	copia:shortDescription	"body a single straight diagonal line, both arms extended together past the head, legs long and joined"
+copia:dive-streamline	rdf:type	copia:Pose
+copia:dive-streamline	rdfs:label	"dive-streamline"
+copia:doing-yoga	copia:suggestsPose	copia:childs-pose
+copia:doing-yoga	copia:suggestsPose	copia:down-dog
+copia:doing-yoga	copia:suggestsPose	copia:leg-extension
+copia:doing-yoga	copia:suggestsPose	copia:split
+copia:doing-yoga	copia:suggestsPose	copia:straddle
+copia:doing-yoga	copia:suggestsPose	copia:tree-pose
+copia:doing-yoga	copia:suggestsPose	copia:warrior-2
+copia:doing-yoga	rdf:type	copia:Action
+copia:doing-yoga	rdfs:label	"doing yoga"
+copia:down-dog	copia:shortDescription	"an inverted V, hips the high point, hands and feet grounded, spine and arms a long line, head low between the arms"
+copia:down-dog	rdf:type	copia:Pose
+copia:down-dog	rdfs:label	"down-dog"
+copia:dreamComposedAt	rdf:type	owl:DatatypeProperty
+copia:dreamComposedAt	rdfs:domain	copia:Dream
+copia:dreamComposedAt	rdfs:label	"composed at"
+copia:dreamComposedAt	rdfs:range	xsd:dateTime
+copia:dreamConsumed	rdf:type	owl:DatatypeProperty
+copia:dreamConsumed	rdfs:domain	copia:Dream
+copia:dreamConsumed	rdfs:label	"consumed"
+copia:dreamConsumed	rdfs:range	xsd:boolean
+copia:dreamId	rdf:type	owl:DatatypeProperty
+copia:dreamId	rdfs:domain	copia:Dream
+copia:dreamId	rdfs:label	"dreamId"
+copia:dreamId	rdfs:range	xsd:string
+copia:dreamMomentId	rdf:type	owl:ObjectProperty
+copia:dreamMomentId	rdfs:domain	copia:Dream
+copia:dreamMomentId	rdfs:label	"dream moment id"
+copia:dreamMomentId	rdfs:range	copia:Moment
+copia:ears	rdf:type	copia:CameraFocus
+copia:ears	rdfs:label	"ears"
+copia:earthDay	rdf:type	owl:DatatypeProperty
+copia:earthDay	rdfs:domain	copia:Moment
+copia:earthDay	rdfs:label	"earth day"
+copia:earthDay	rdfs:range	xsd:date
+copia:environment	rdf:type	copia:CameraFocus
+copia:environment	rdfs:label	"the surrounding environment"
+copia:equippedByBeingId	rdf:type	owl:ObjectProperty
+copia:equippedByBeingId	rdfs:domain	copia:Item
+copia:equippedByBeingId	rdfs:label	"equipped by being id"
+copia:equippedByBeingId	rdfs:range	copia:Being
+copia:ernieImageAesScore	rdf:type	owl:DatatypeProperty
+copia:ernieImageAesScore	rdfs:domain	copia:Moment
+copia:ernieImageAesScore	rdfs:label	"ernie-image-aes score"
+copia:ernieImageAesScore	rdfs:range	xsd:decimal
+copia:extreme-high-angle	rdf:type	copia:CameraAngle
+copia:extreme-high-angle	rdfs:label	"extreme high angle"
+copia:extreme-low-angle	rdf:type	copia:CameraAngle
+copia:extreme-low-angle	rdfs:label	"extreme low angle"
+copia:eyes	rdf:type	copia:CameraFocus
+copia:eyes	rdfs:label	"eyes"
+copia:face	rdf:type	copia:CameraFocus
+copia:face	rdfs:label	"face"
+copia:familiar	rdf:type	owl:DatatypeProperty
+copia:familiar	rdfs:domain	copia:Moment
+copia:familiar	rdfs:label	"familiar"
+copia:familiar	rdfs:range	xsd:string
+copia:familiarLookNoteId	rdf:type	owl:DatatypeProperty
+copia:familiarLookNoteId	rdfs:domain	copia:FamiliarLookNote
+copia:familiarLookNoteId	rdfs:label	"familiarLookNoteId"
+copia:familiarLookNoteId	rdfs:range	xsd:string
+copia:feet	rdf:type	copia:CameraFocus
+copia:feet	rdfs:label	"feet"
+copia:fetal	copia:shortDescription	"body curled small on its side, knees pulled to the chest, spine rounded forward"
+copia:fetal	rdf:type	copia:Pose
+copia:fetal	rdfs:label	"fetal"
+copia:firstVisited	rdf:type	owl:DatatypeProperty
+copia:firstVisited	rdfs:domain	copia:Place
+copia:firstVisited	rdfs:label	"first visited"
+copia:firstVisited	rdfs:range	xsd:date
+copia:floating-supine	copia:shortDescription	"body horizontal and face-up at the surface, limbs relaxed and spread loosely, spine long and easy"
+copia:floating-supine	rdf:type	copia:Pose
+copia:floating-supine	rdfs:label	"floating-supine"
+copia:freestyle-reach	copia:shortDescription	"body horizontal and prone in water, one arm extended long ahead, the other swept back along the side, legs trailing straight"
+copia:freestyle-reach	rdf:type	copia:Pose
+copia:freestyle-reach	rdfs:label	"freestyle-reach"
+copia:fromSoulDay	rdf:type	owl:DatatypeProperty
+copia:fromSoulDay	rdfs:domain	copia:Dream
+copia:fromSoulDay	rdfs:label	"from soul day"
+copia:fromSoulDay	rdfs:range	xsd:integer
+copia:front-quarter-view	rdf:type	copia:SubjectView
+copia:front-quarter-view	rdfs:label	"three-quarter front view"
+copia:front-view	rdf:type	copia:SubjectView
+copia:front-view	rdfs:label	"front view"
+copia:full-figure	rdf:type	copia:CameraFocus
+copia:full-figure	rdfs:label	"full figure"
+copia:genLoras	copia:ordering	"seq"
+copia:genLoras	rdf:type	owl:DatatypeProperty
+copia:genLoras	rdfs:domain	copia:Moment
+copia:genLoras	rdfs:label	"gen loras"
+copia:genLoras	rdfs:range	xsd:string
+copia:genModel	rdf:type	owl:DatatypeProperty
+copia:genModel	rdfs:domain	copia:Moment
+copia:genModel	rdfs:label	"gen model"
+copia:genModel	rdfs:range	xsd:string
+copia:genSteps	rdf:type	owl:DatatypeProperty
+copia:genSteps	rdfs:domain	copia:Moment
+copia:genSteps	rdfs:label	"gen steps"
+copia:genSteps	rdfs:range	xsd:integer
+copia:gitBranch	rdf:type	owl:DatatypeProperty
+copia:gitBranch	rdfs:domain	copia:Moment
+copia:gitBranch	rdfs:label	"git branch"
+copia:gitBranch	rdfs:range	xsd:string
+copia:group	rdf:type	copia:CameraFocus
+copia:group	rdfs:label	"the group together"
+copia:groupDepictedBy	rdf:type	owl:DatatypeProperty
+copia:groupDepictedBy	rdfs:domain	copia:Group
+copia:groupDepictedBy	rdfs:label	"group depicted by"
+copia:groupDepictedBy	rdfs:range	xsd:string
+copia:groupTitle	rdf:type	owl:DatatypeProperty
+copia:groupTitle	rdfs:domain	copia:Group
+copia:groupTitle	rdfs:label	"group title"
+copia:groupTitle	rdfs:range	xsd:string
+copia:h-stance	copia:shortDescription	"feet planted apart and parallel, weight even between them, a square symmetric base"
+copia:h-stance	rdf:type	copia:Pose
+copia:h-stance	rdfs:label	"h-stance"
+copia:hair	rdf:type	copia:CameraFocus
+copia:hair	rdfs:label	"hair"
+copia:hand-on-page	copia:shortDescription	"upright at a surface, one hand poised low and forward at the surface, the other steadying, shoulders square"
+copia:hand-on-page	rdf:type	copia:Pose
+copia:hand-on-page	rdfs:label	"hand-on-page"
+copia:hands	rdf:type	copia:CameraFocus
+copia:hands	rdfs:label	"hands"
+copia:hasRegionId	copia:ordering	"bag"
+copia:hasRegionId	rdf:type	owl:ObjectProperty
+copia:hasRegionId	rdfs:domain	copia:Moment
+copia:hasRegionId	rdfs:label	"has region id"
+copia:hasRegionId	rdfs:range	copia:Sam3Region
+copia:height	rdf:type	owl:DatatypeProperty
+copia:height	rdfs:domain	copia:Moment
+copia:height	rdfs:label	"height"
+copia:height	rdfs:range	xsd:integer
+copia:high-angle	rdf:type	copia:CameraAngle
+copia:high-angle	rdfs:label	"high angle"
+copia:hip-pop	copia:shortDescription	"weight thrown onto one leg, the hip pushed sharply out to that side, a strong lateral lean"
+copia:hip-pop	rdf:type	copia:Pose
+copia:hip-pop	rdfs:label	"hip-pop"
+copia:hips	rdf:type	copia:CameraFocus
+copia:hips	rdfs:label	"hips"
+copia:human	rdf:type	owl:DatatypeProperty
+copia:human	rdfs:domain	copia:Moment
+copia:human	rdfs:label	"human"
+copia:human	rdfs:range	xsd:string
+copia:inGroupId	copia:ordering	"bag"
+copia:inGroupId	rdf:type	owl:ObjectProperty
+copia:inGroupId	rdfs:domain	copia:Moment
+copia:inGroupId	rdfs:label	"in group id"
+copia:inGroupId	rdfs:range	copia:Group
+copia:inPlaceId	rdf:type	owl:ObjectProperty
+copia:inPlaceId	rdfs:domain	copia:Item
+copia:inPlaceId	rdfs:label	"in place id"
+copia:inPlaceId	rdfs:range	copia:Place
+copia:inSequenceId	copia:ordering	"bag"
+copia:inSequenceId	rdf:type	owl:ObjectProperty
+copia:inSequenceId	rdfs:domain	copia:Moment
+copia:inSequenceId	rdfs:label	"in sequence id"
+copia:inSequenceId	rdfs:range	copia:Sequence
+copia:inSequenceId	rdfs:subPropertyOf	copia:inGroupId
+copia:inSetId	copia:ordering	"bag"
+copia:inSetId	rdf:type	owl:ObjectProperty
+copia:inSetId	rdfs:domain	copia:Moment
+copia:inSetId	rdfs:label	"in set id"
+copia:inSetId	rdfs:range	copia:Set
+copia:inSetId	rdfs:subPropertyOf	copia:inGroupId
+copia:includesItemId	rdf:type	owl:ObjectProperty
+copia:includesItemId	rdfs:domain	copia:Outfit
+copia:includesItemId	rdfs:label	"includes item id"
+copia:includesItemId	rdfs:range	copia:Item
+copia:indian-style	copia:shortDescription	"low to the ground, legs folded and crossed at the shins, knees out wide, spine upright"
+copia:indian-style	rdf:type	copia:Pose
+copia:indian-style	rdfs:label	"indian-style"
+copia:itemDepictedBy	rdf:type	owl:DatatypeProperty
+copia:itemDepictedBy	rdfs:domain	copia:Item
+copia:itemDepictedBy	rdfs:label	"item depicted by"
+copia:itemDepictedBy	rdfs:range	xsd:string
+copia:itemDescription	rdf:type	owl:DatatypeProperty
+copia:itemDescription	rdfs:domain	copia:Item
+copia:itemDescription	rdfs:label	"item description"
+copia:itemDescription	rdfs:range	xsd:string
+copia:itemId	rdf:type	owl:DatatypeProperty
+copia:itemId	rdfs:domain	copia:Item
+copia:itemId	rdfs:label	"itemId"
+copia:itemId	rdfs:range	xsd:string
+copia:itemName	rdf:type	owl:DatatypeProperty
+copia:itemName	rdfs:domain	copia:Item
+copia:itemName	rdfs:label	"item name"
+copia:itemName	rdfs:range	xsd:string
+copia:items	rdf:type	copia:CameraFocus
+copia:items	rdfs:label	"the items in the scene"
+copia:lastVisited	rdf:type	owl:DatatypeProperty
+copia:lastVisited	rdfs:domain	copia:Place
+copia:lastVisited	rdfs:label	"last visited"
+copia:lastVisited	rdfs:range	xsd:date
+copia:leg-extension	copia:shortDescription	"one leg lifted straight and high, the supporting leg grounded and long"
+copia:leg-extension	rdf:type	copia:Pose
+copia:leg-extension	rdfs:label	"leg-extension"
+copia:legs	rdf:type	copia:CameraFocus
+copia:legs	rdfs:label	"legs"
+copia:level	rdf:type	copia:CameraAngle
+copia:level	rdfs:label	"eye level"
+copia:lips	rdf:type	copia:CameraFocus
+copia:lips	rdfs:label	"lips"
+copia:locatedInPlaceId	rdf:type	owl:ObjectProperty
+copia:locatedInPlaceId	rdfs:domain	copia:Being
+copia:locatedInPlaceId	rdfs:label	"located in place id"
+copia:locatedInPlaceId	rdfs:range	copia:Place
+copia:lookAnatomyReject	rdf:type	owl:DatatypeProperty
+copia:lookAnatomyReject	rdfs:domain	copia:FamiliarLookNote
+copia:lookAnatomyReject	rdfs:label	"look: anatomy reject"
+copia:lookAnatomyReject	rdfs:range	xsd:boolean
+copia:lookBeingId	rdf:type	owl:ObjectProperty
+copia:lookBeingId	rdfs:domain	copia:FamiliarLookNote
+copia:lookBeingId	rdfs:label	"look being id"
+copia:lookBeingId	rdfs:range	copia:Being
+copia:lookBeingMatchScore	rdf:type	owl:DatatypeProperty
+copia:lookBeingMatchScore	rdfs:domain	copia:FamiliarLookNote
+copia:lookBeingMatchScore	rdfs:label	"look: being match score"
+copia:lookBeingMatchScore	rdfs:range	copia:LookScoreValue
+copia:lookDescription	rdf:type	owl:DatatypeProperty
+copia:lookDescription	rdfs:domain	copia:FamiliarLookNote
+copia:lookDescription	rdfs:label	"look description"
+copia:lookDescription	rdfs:range	xsd:string
+copia:lookEmotiveScore	rdf:type	owl:DatatypeProperty
+copia:lookEmotiveScore	rdfs:domain	copia:FamiliarLookNote
+copia:lookEmotiveScore	rdfs:label	"look: emotive score"
+copia:lookEmotiveScore	rdfs:range	copia:LookScoreValue
+copia:lookFeelsLikeBeing	rdf:type	owl:DatatypeProperty
+copia:lookFeelsLikeBeing	rdfs:domain	copia:FamiliarLookNote
+copia:lookFeelsLikeBeing	rdfs:label	"look: feels like the being"
+copia:lookFeelsLikeBeing	rdfs:range	xsd:boolean
+copia:lookFilePath	rdf:type	owl:DatatypeProperty
+copia:lookFilePath	rdfs:domain	copia:FamiliarLookNote
+copia:lookFilePath	rdfs:label	"look file path"
+copia:lookFilePath	rdfs:range	xsd:string
+copia:lookImageId	rdf:type	owl:DatatypeProperty
+copia:lookImageId	rdfs:domain	copia:FamiliarLookNote
+copia:lookImageId	rdfs:label	"look image id"
+copia:lookImageId	rdfs:range	xsd:string
+copia:lookMomentId	rdf:type	owl:ObjectProperty
+copia:lookMomentId	rdfs:domain	copia:FamiliarLookNote
+copia:lookMomentId	rdfs:label	"look moment id"
+copia:lookMomentId	rdfs:range	copia:Moment
+copia:lookStandout	rdf:type	owl:DatatypeProperty
+copia:lookStandout	rdfs:domain	copia:FamiliarLookNote
+copia:lookStandout	rdfs:label	"look: standout"
+copia:lookStandout	rdfs:range	xsd:boolean
+copia:lookSubstrate	rdf:type	owl:DatatypeProperty
+copia:lookSubstrate	rdfs:domain	copia:FamiliarLookNote
+copia:lookSubstrate	rdfs:label	"look substrate"
+copia:lookSubstrate	rdfs:range	xsd:string
+copia:lookTechnicalScore	rdf:type	owl:DatatypeProperty
+copia:lookTechnicalScore	rdfs:domain	copia:FamiliarLookNote
+copia:lookTechnicalScore	rdfs:label	"look: technical score"
+copia:lookTechnicalScore	rdfs:range	copia:LookScoreValue
+copia:lookTechnicallySound	rdf:type	owl:DatatypeProperty
+copia:lookTechnicallySound	rdfs:domain	copia:FamiliarLookNote
+copia:lookTechnicallySound	rdfs:label	"look: technically sound"
+copia:lookTechnicallySound	rdfs:range	xsd:boolean
+copia:lookTimestamp	rdf:type	owl:DatatypeProperty
+copia:lookTimestamp	rdfs:domain	copia:FamiliarLookNote
+copia:lookTimestamp	rdfs:label	"look timestamp"
+copia:lookTimestamp	rdfs:range	xsd:dateTime
+copia:low-angle	rdf:type	copia:CameraAngle
+copia:low-angle	rdfs:label	"low angle"
+copia:lower-body	rdf:type	copia:CameraFocus
+copia:lower-body	rdfs:label	"lower body"
+copia:lying	copia:suggestsPose	copia:fetal
+copia:lying	copia:suggestsPose	copia:prone
+copia:lying	copia:suggestsPose	copia:spoon
+copia:lying	copia:suggestsPose	copia:supine
+copia:lying	rdf:type	copia:Action
+copia:lying	rdfs:label	"lying"
+copia:macro-lens	rdf:type	copia:CameraLens
+copia:macro-lens	rdfs:label	"macro lens"
+copia:medium	rdf:type	copia:CameraDistance
+copia:medium	rdfs:label	"medium shot"
+copia:momentId	rdf:type	owl:DatatypeProperty
+copia:momentId	rdfs:domain	copia:Moment
+copia:momentId	rdfs:label	"momentId"
+copia:momentId	rdfs:range	xsd:string
+copia:neck	rdf:type	copia:CameraFocus
+copia:neck	rdfs:label	"neck"
+copia:normal-lens	rdf:type	copia:CameraLens
+copia:normal-lens	rdfs:label	"normal lens"
+copia:open-body	copia:shortDescription	"chest and shoulders squared flat to the front, arms held away from the torso, body wide and unguarded"
+copia:open-body	rdf:type	copia:Pose
+copia:open-body	rdfs:label	"open-body"
+copia:ordering	rdf:type	owl:AnnotationProperty
+copia:ordering	rdfs:label	"ordering"
+copia:ordering	rdfs:range	xsd:string
+copia:origin	rdf:type	owl:DatatypeProperty
+copia:origin	rdfs:domain	copia:Moment
+copia:origin	rdfs:label	"origin"
+copia:origin	rdfs:range	copia:OriginValue
+copia:outfitDepictedBy	rdf:type	owl:DatatypeProperty
+copia:outfitDepictedBy	rdfs:domain	copia:Outfit
+copia:outfitDepictedBy	rdfs:label	"outfit depicted by"
+copia:outfitDepictedBy	rdfs:range	xsd:string
+copia:outfitDescription	rdf:type	owl:DatatypeProperty
+copia:outfitDescription	rdfs:domain	copia:Outfit
+copia:outfitDescription	rdfs:label	"outfit description"
+copia:outfitDescription	rdfs:range	xsd:string
+copia:outfitId	rdf:type	owl:DatatypeProperty
+copia:outfitId	rdfs:domain	copia:Outfit
+copia:outfitId	rdfs:label	"outfitId"
+copia:outfitId	rdfs:range	xsd:string
+copia:outfitName	rdf:type	owl:DatatypeProperty
+copia:outfitName	rdfs:domain	copia:Outfit
+copia:outfitName	rdfs:label	"outfit name"
+copia:outfitName	rdfs:range	xsd:string
+copia:over-the-shoulder	copia:shortDescription	"torso turned away, the head rotated back over one shoulder toward the viewer"
+copia:over-the-shoulder	rdf:type	copia:Pose
+copia:over-the-shoulder	rdfs:label	"over-the-shoulder"
+copia:pixelSourceMomentId	rdf:type	owl:ObjectProperty
+copia:pixelSourceMomentId	rdfs:domain	copia:Moment
+copia:pixelSourceMomentId	rdfs:label	"pixel source moment id"
+copia:pixelSourceMomentId	rdfs:range	copia:Moment
+copia:placeDescription	rdf:type	owl:DatatypeProperty
+copia:placeDescription	rdfs:domain	copia:Place
+copia:placeDescription	rdfs:label	"place description"
+copia:placeDescription	rdfs:range	xsd:string
+copia:placeId	rdf:type	owl:DatatypeProperty
+copia:placeId	rdfs:domain	copia:Place
+copia:placeId	rdfs:label	"placeId"
+copia:placeId	rdfs:range	xsd:string
+copia:placeName	rdf:type	owl:DatatypeProperty
+copia:placeName	rdfs:domain	copia:Place
+copia:placeName	rdfs:label	"place name"
+copia:placeName	rdfs:range	xsd:string
+copia:pose	rdf:type	owl:ObjectProperty
+copia:pose	rdfs:domain	copia:Moment
+copia:pose	rdfs:label	"pose"
+copia:pose	rdfs:range	copia:Pose
+copia:posing	copia:suggestsPose	copia:contrapposto
+copia:posing	copia:suggestsPose	copia:crossed-legs
+copia:posing	copia:suggestsPose	copia:diamond-legs
+copia:posing	copia:suggestsPose	copia:h-stance
+copia:posing	copia:suggestsPose	copia:hip-pop
+copia:posing	copia:suggestsPose	copia:open-body
+copia:posing	copia:suggestsPose	copia:over-the-shoulder
+copia:posing	copia:suggestsPose	copia:s-curve
+copia:posing	copia:suggestsPose	copia:t-stance
+copia:posing	rdf:type	copia:Action
+copia:posing	rdfs:label	"posing"
+copia:private	rdf:type	owl:DatatypeProperty
+copia:private	rdfs:domain	copia:Moment
+copia:private	rdfs:label	"private"
+copia:private	rdfs:range	xsd:boolean
+copia:profile	rdf:type	copia:CameraFocus
+copia:profile	rdfs:label	"profile"
+copia:promptFragment	rdf:type	owl:DatatypeProperty
+copia:promptFragment	rdfs:domain	copia:Moment
+copia:promptFragment	rdfs:label	"prompt fragment"
+copia:promptFragment	rdfs:range	xsd:string
+copia:promptModel	rdf:type	owl:DatatypeProperty
+copia:promptModel	rdfs:domain	copia:Moment
+copia:promptModel	rdfs:label	"prompt model"
+copia:promptModel	rdfs:range	xsd:string
+copia:prone	copia:shortDescription	"body horizontal and face-down, extended flat, limbs long along the ground"
+copia:prone	rdf:type	copia:Pose
+copia:prone	rdfs:label	"prone"
+copia:qwen35vl9bCaption	rdf:type	owl:DatatypeProperty
+copia:qwen35vl9bCaption	rdfs:domain	copia:Moment
+copia:qwen35vl9bCaption	rdfs:label	"qwen-vl-9b caption"
+copia:qwen35vl9bCaption	rdfs:range	xsd:string
+copia:qwenvl8bCaption	rdf:type	owl:DatatypeProperty
+copia:qwenvl8bCaption	rdfs:domain	copia:Moment
+copia:qwenvl8bCaption	rdfs:label	"qwen-vl-8b caption"
+copia:qwenvl8bCaption	rdfs:range	xsd:string
+copia:regionBbox	rdf:type	owl:DatatypeProperty
+copia:regionBbox	rdfs:domain	copia:Sam3Region
+copia:regionBbox	rdfs:label	"region bbox"
+copia:regionBbox	rdfs:range	xsd:string
+copia:regionDescriptor	rdf:type	owl:DatatypeProperty
+copia:regionDescriptor	rdfs:domain	copia:Sam3Region
+copia:regionDescriptor	rdfs:label	"region descriptor"
+copia:regionDescriptor	rdfs:range	xsd:string
+copia:regionPolygon	rdf:type	owl:DatatypeProperty
+copia:regionPolygon	rdfs:domain	copia:Sam3Region
+copia:regionPolygon	rdfs:label	"region polygon"
+copia:regionPolygon	rdfs:range	xsd:string
+copia:regionScore	rdf:type	owl:DatatypeProperty
+copia:regionScore	rdfs:domain	copia:Sam3Region
+copia:regionScore	rdfs:label	"region score"
+copia:regionScore	rdfs:range	xsd:decimal
+copia:renderPrompt	rdf:type	owl:DatatypeProperty
+copia:renderPrompt	rdfs:domain	copia:Moment
+copia:renderPrompt	rdfs:label	"render prompt"
+copia:renderPrompt	rdfs:range	xsd:string
+copia:renderRequest	rdf:type	owl:DatatypeProperty
+copia:renderRequest	rdfs:domain	copia:Moment
+copia:renderRequest	rdfs:label	"render request"
+copia:renderRequest	rdfs:range	xsd:string
+copia:renderRule	rdf:type	owl:DatatypeProperty
+copia:renderRule	rdfs:domain	copia:Depictable
+copia:renderRule	rdfs:label	"render rule"
+copia:renderRule	rdfs:range	xsd:string
+copia:renderTimestamp	rdf:type	owl:DatatypeProperty
+copia:renderTimestamp	rdfs:domain	copia:Moment
+copia:renderTimestamp	rdfs:label	"render timestamp"
+copia:renderTimestamp	rdfs:range	xsd:dateTime
+copia:rule-of-thirds	rdf:type	copia:CameraFraming
+copia:rule-of-thirds	rdfs:label	"rule of thirds"
+copia:s-curve	copia:shortDescription	"spine and weight flowing in a sinuous S, hips and shoulders counter-shifted"
+copia:s-curve	rdf:type	copia:Pose
+copia:s-curve	rdfs:label	"s-curve"
+copia:sam3ExtractedAt	rdf:type	owl:DatatypeProperty
+copia:sam3ExtractedAt	rdfs:domain	copia:Moment
+copia:sam3ExtractedAt	rdfs:label	"sam3 extracted at"
+copia:sam3ExtractedAt	rdfs:range	xsd:dateTime
+copia:scenarioConcept	rdf:type	owl:DatatypeProperty
+copia:scenarioConcept	rdfs:domain	copia:Scenario
+copia:scenarioConcept	rdfs:label	"concept"
+copia:scenarioConcept	rdfs:range	xsd:string
+copia:sceneAction	rdf:type	owl:DatatypeProperty
+copia:sceneAction	rdfs:domain	copia:Moment
+copia:sceneAction	rdfs:label	"scene action"
+copia:sceneAction	rdfs:range	xsd:string
+copia:sceneCamera	rdf:type	owl:DatatypeProperty
+copia:sceneCamera	rdfs:domain	copia:Moment
+copia:sceneCamera	rdfs:label	"scene camera"
+copia:sceneCamera	rdfs:range	xsd:string
+copia:sceneEnergy	rdf:type	owl:DatatypeProperty
+copia:sceneEnergy	rdfs:domain	copia:Moment
+copia:sceneEnergy	rdfs:label	"scene energy"
+copia:sceneEnergy	rdfs:range	xsd:string
+copia:sceneExpression	rdf:type	owl:DatatypeProperty
+copia:sceneExpression	rdfs:label	"scene expression"
+copia:sceneExpression	rdfs:range	xsd:string
+copia:sceneFraming	rdf:type	owl:DatatypeProperty
+copia:sceneFraming	rdfs:domain	copia:Moment
+copia:sceneFraming	rdfs:label	"scene framing"
+copia:sceneFraming	rdfs:range	xsd:string
+copia:sceneGaze	rdf:type	owl:DatatypeProperty
+copia:sceneGaze	rdfs:label	"scene gaze"
+copia:sceneGaze	rdfs:range	xsd:string
+copia:sceneLighting	rdf:type	owl:DatatypeProperty
+copia:sceneLighting	rdfs:label	"scene lighting"
+copia:sceneLighting	rdfs:range	xsd:string
+copia:sceneLocation	rdf:type	owl:DatatypeProperty
+copia:sceneLocation	rdfs:label	"scene location"
+copia:sceneLocation	rdfs:range	xsd:string
+copia:sceneMedium	rdf:type	owl:DatatypeProperty
+copia:sceneMedium	rdfs:domain	copia:Moment
+copia:sceneMedium	rdfs:label	"scene medium"
+copia:sceneMedium	rdfs:range	xsd:string
+copia:sceneMood	rdf:type	owl:DatatypeProperty
+copia:sceneMood	rdfs:label	"scene mood"
+copia:sceneMood	rdfs:range	xsd:string
+copia:sceneNarrative	rdf:type	owl:DatatypeProperty
+copia:sceneNarrative	rdfs:domain	copia:Moment
+copia:sceneNarrative	rdfs:label	"scene narrative"
+copia:sceneNarrative	rdfs:range	xsd:string
+copia:sceneObjects	copia:ordering	"bag"
+copia:sceneObjects	rdf:type	owl:DatatypeProperty
+copia:sceneObjects	rdfs:label	"scene objects"
+copia:sceneObjects	rdfs:range	xsd:string
+copia:scenePosture	rdf:type	owl:DatatypeProperty
+copia:scenePosture	rdfs:label	"scene posture"
+copia:scenePosture	rdfs:range	xsd:string
+copia:sceneStyle	rdf:type	owl:DatatypeProperty
+copia:sceneStyle	rdfs:label	"scene style"
+copia:sceneStyle	rdfs:range	xsd:string
+copia:seated	copia:shortDescription	"upright on a surface, hips bent ninety degrees, knees forward, back tall and straight"
+copia:seated	rdf:type	copia:Pose
+copia:seated	rdfs:label	"seated"
+copia:seed	rdf:type	owl:DatatypeProperty
+copia:seed	rdfs:domain	copia:Moment
+copia:seed	rdfs:label	"seed"
+copia:seed	rdfs:range	xsd:string
+copia:sequence	rdf:type	owl:DatatypeProperty
+copia:sequence	rdfs:domain	copia:Moment
+copia:sequence	rdfs:label	"sequence"
+copia:sequence	rdfs:range	xsd:integer
+copia:sequenceId	rdf:type	owl:DatatypeProperty
+copia:sequenceId	rdfs:domain	copia:Sequence
+copia:sequenceId	rdfs:label	"sequenceId"
+copia:sequenceId	rdfs:range	xsd:string
+copia:sessionId	rdf:type	owl:DatatypeProperty
+copia:sessionId	rdfs:domain	copia:Moment
+copia:sessionId	rdfs:label	"session id"
+copia:sessionId	rdfs:range	xsd:string
+copia:setDescription	rdf:type	owl:DatatypeProperty
+copia:setDescription	rdfs:domain	copia:Set
+copia:setDescription	rdfs:label	"set description"
+copia:setDescription	rdfs:range	xsd:string
+copia:setId	rdf:type	owl:DatatypeProperty
+copia:setId	rdfs:domain	copia:Set
+copia:setId	rdfs:label	"setId"
+copia:setId	rdfs:range	xsd:string
+copia:sharedAt	rdf:type	owl:DatatypeProperty
+copia:sharedAt	rdfs:domain	copia:Moment
+copia:sharedAt	rdfs:label	"shared at"
+copia:sharedAt	rdfs:range	xsd:dateTime
+copia:sharedBy	rdf:type	owl:DatatypeProperty
+copia:sharedBy	rdfs:domain	copia:Moment
+copia:sharedBy	rdfs:label	"shared by"
+copia:sharedBy	rdfs:range	xsd:string
+copia:shortDescription	rdf:type	owl:DatatypeProperty
+copia:shortDescription	rdfs:label	"short description"
+copia:shortDescription	rdfs:range	xsd:string
+copia:shoulders	rdf:type	copia:CameraFocus
+copia:shoulders	rdfs:label	"shoulders"
+copia:side-view	rdf:type	copia:SubjectView
+copia:side-view	rdfs:label	"side view"
+copia:silhouette	rdf:type	copia:CameraFocus
+copia:silhouette	rdfs:label	"silhouette"
+copia:sitting	copia:suggestsPose	copia:indian-style
+copia:sitting	copia:suggestsPose	copia:seated
+copia:sitting	copia:suggestsPose	copia:w-sit
+copia:sitting	rdf:type	copia:Action
+copia:sitting	rdfs:label	"sitting"
+copia:soulDay	rdf:type	owl:DatatypeProperty
+copia:soulDay	rdfs:domain	copia:Moment
+copia:soulDay	rdfs:label	"soul day"
+copia:soulDay	rdfs:range	xsd:integer
+copia:sourceLines	rdf:type	owl:DatatypeProperty
+copia:sourceLines	rdfs:domain	copia:Moment
+copia:sourceLines	rdfs:label	"source lines"
+copia:sourceLines	rdfs:range	xsd:string
+copia:sourceMomentId	copia:ordering	"bag"
+copia:sourceMomentId	rdf:type	owl:ObjectProperty
+copia:sourceMomentId	rdfs:domain	copia:Moment
+copia:sourceMomentId	rdfs:label	"source moment id"
+copia:sourceMomentId	rdfs:range	copia:Moment
+copia:sourceUuids	rdf:type	owl:DatatypeProperty
+copia:sourceUuids	rdfs:domain	copia:Moment
+copia:sourceUuids	rdfs:label	"source uuids"
+copia:sourceUuids	rdfs:range	xsd:string
+copia:spark	rdf:type	owl:DatatypeProperty
+copia:spark	rdfs:domain	copia:Texture
+copia:spark	rdfs:label	"spark"
+copia:spark	rdfs:range	xsd:string
+copia:split	copia:shortDescription	"legs fully extended in opposite directions, a straight 180-degree line along the ground"
+copia:split	rdf:type	copia:Pose
+copia:split	rdfs:label	"split"
+copia:spoon	copia:shortDescription	"body horizontal on its side, a long gentle curve, knees drawn up"
+copia:spoon	rdf:type	copia:Pose
+copia:spoon	rdfs:label	"spoon"
+copia:standing	copia:suggestsPose	copia:contrapposto
+copia:standing	copia:suggestsPose	copia:crossed-legs
+copia:standing	copia:suggestsPose	copia:h-stance
+copia:standing	copia:suggestsPose	copia:hip-pop
+copia:standing	copia:suggestsPose	copia:open-body
+copia:standing	copia:suggestsPose	copia:t-stance
+copia:standing	rdf:type	copia:Action
+copia:standing	rdfs:label	"standing"
+copia:straddle	copia:shortDescription	"legs extended wide apart in a broad open V, hips low"
+copia:straddle	rdf:type	copia:Pose
+copia:straddle	rdfs:label	"straddle"
+copia:subjectView	rdf:type	owl:ObjectProperty
+copia:subjectView	rdfs:domain	copia:Moment
+copia:subjectView	rdfs:label	"subject view"
+copia:subjectView	rdfs:range	copia:SubjectView
+copia:suggestsPose	rdf:type	owl:ObjectProperty
+copia:suggestsPose	rdfs:domain	copia:Action
+copia:suggestsPose	rdfs:label	"suggests pose"
+copia:suggestsPose	rdfs:range	copia:Pose
+copia:supine	copia:shortDescription	"body horizontal and face-up, back flat, chest and hips open, limbs relaxed"
+copia:supine	rdf:type	copia:Pose
+copia:supine	rdfs:label	"supine"
+copia:swimming	copia:suggestsPose	copia:dive-streamline
+copia:swimming	copia:suggestsPose	copia:floating-supine
+copia:swimming	copia:suggestsPose	copia:freestyle-reach
+copia:swimming	copia:suggestsPose	copia:treading
+copia:swimming	rdf:type	copia:Action
+copia:swimming	rdfs:label	"swimming"
+copia:t-stance	copia:shortDescription	"one foot placed perpendicular ahead of the other forming a T, weight forward, a poised line"
+copia:t-stance	rdf:type	copia:Pose
+copia:t-stance	rdfs:label	"t-stance"
+copia:telephoto-lens	rdf:type	copia:CameraLens
+copia:telephoto-lens	rdfs:label	"telephoto lens"
+copia:textureId	rdf:type	owl:DatatypeProperty
+copia:textureId	rdfs:domain	copia:Texture
+copia:textureId	rdfs:label	"textureId"
+copia:textureId	rdfs:range	xsd:string
+copia:textureKind	rdf:type	owl:DatatypeProperty
+copia:textureKind	rdfs:domain	copia:Texture
+copia:textureKind	rdfs:label	"kind"
+copia:textureKind	rdfs:range	xsd:string
+copia:thighs	rdf:type	copia:CameraFocus
+copia:thighs	rdfs:label	"thighs"
+copia:tight-crop	rdf:type	copia:CameraFraming
+copia:tight-crop	rdfs:label	"tight crop"
+copia:top-view	rdf:type	copia:SubjectView
+copia:top-view	rdfs:label	"seen from the top"
+copia:torso	rdf:type	copia:CameraFocus
+copia:torso	rdfs:label	"torso"
+copia:treading	copia:shortDescription	"body vertical and upright in water, knees bent and circling, arms low and sculling at the sides"
+copia:treading	rdf:type	copia:Pose
+copia:treading	rdfs:label	"treading"
+copia:tree-pose	copia:shortDescription	"balanced on one straight leg, the other foot pressed to the inner thigh forming a triangle, arms together overhead"
+copia:tree-pose	rdf:type	copia:Pose
+copia:tree-pose	rdfs:label	"tree-pose"
+copia:upper-body	rdf:type	copia:CameraFocus
+copia:upper-body	rdfs:label	"upper body"
+copia:w-sit	copia:shortDescription	"low to the ground, knees forward and together, feet splayed out to either side forming a W"
+copia:w-sit	rdf:type	copia:Pose
+copia:w-sit	rdfs:label	"w-sit"
+copia:waist	rdf:type	copia:CameraFocus
+copia:waist	rdfs:label	"waist"
+copia:warrior-2	copia:shortDescription	"a wide lunge, front knee bent square, back leg long, arms extended straight in opposite directions at shoulder height"
+copia:warrior-2	rdf:type	copia:Pose
+copia:warrior-2	rdfs:label	"warrior-2"
+copia:wearsOutfitId	rdf:type	owl:ObjectProperty
+copia:wearsOutfitId	rdfs:domain	copia:Being
+copia:wearsOutfitId	rdfs:label	"wears outfit id"
+copia:wearsOutfitId	rdfs:range	copia:Outfit
+copia:wide	rdf:type	copia:CameraDistance
+copia:wide	rdfs:label	"wide shot"
+copia:wide-angle-lens	rdf:type	copia:CameraLens
+copia:wide-angle-lens	rdfs:label	"wide-angle lens"
+copia:wide-frame	rdf:type	copia:CameraFraming
+copia:wide-frame	rdfs:label	"wide frame"
+copia:width	rdf:type	owl:DatatypeProperty
+copia:width	rdfs:domain	copia:Moment
+copia:width	rdfs:label	"width"
+copia:width	rdfs:range	xsd:integer
+copia:writing	copia:suggestsPose	copia:bent-over-desk
+copia:writing	copia:suggestsPose	copia:hand-on-page
+copia:writing	copia:suggestsPose	copia:seated
+copia:writing	rdf:type	copia:Action
+copia:writing	rdfs:label	"writing"
+git-lex:File	rdf:type	owl:Class
+git-lex:File	rdfs:label	"File"
+git-lex:LexHistoryGraph	rdf:type	owl:Class
+git-lex:LexHistoryGraph	rdfs:label	"LexHistoryGraph"
+git-lex:LexHistoryGraph	rdfs:subClassOf	git-lex:NamedGraph
+git-lex:NamedGraph	rdf:type	owl:Class
+git-lex:NamedGraph	rdfs:label	"NamedGraph"
+git-lex:NamedGraph	rdfs:subClassOf	sd:NamedGraph
+git-lex:Note	git-lex:foldered	"true"^^xsd:boolean
+git-lex:Note	rdf:type	owl:Class
+git-lex:Note	rdfs:label	"Note"
+git-lex:Note	rdfs:subClassOf	git-lex:Thing
+git-lex:Repo	rdf:type	owl:Class
+git-lex:Repo	rdfs:label	"Repo"
+git-lex:Repo	rdfs:subClassOf	git2:Repository
+git-lex:Skill	git-lex:foldered	"true"^^xsd:boolean
+git-lex:Skill	rdf:type	owl:Class
+git-lex:Skill	rdfs:label	"Skill"
+git-lex:Skill	rdfs:subClassOf	git-lex:Thing
+git-lex:SpoEvent	rdf:type	owl:Class
+git-lex:SpoEvent	rdfs:label	"SpoEvent"
+git-lex:Thing	rdf:type	owl:Class
+git-lex:Thing	rdfs:label	"Thing"
+git-lex:abstract	rdf:type	owl:DatatypeProperty
+git-lex:abstract	rdfs:domain	git-lex:Thing
+git-lex:abstract	rdfs:label	"abstract"
+git-lex:abstract	rdfs:range	xsd:string
+git-lex:agentEmail	rdf:type	owl:DatatypeProperty
+git-lex:agentEmail	rdfs:domain	git-lex:Repo
+git-lex:agentEmail	rdfs:label	"agentEmail"
+git-lex:agentEmail	rdfs:range	xsd:string
+git-lex:agentName	rdf:type	owl:DatatypeProperty
+git-lex:agentName	rdfs:domain	git-lex:Repo
+git-lex:agentName	rdfs:label	"agentName"
+git-lex:agentName	rdfs:range	xsd:string
+git-lex:assertedIn	rdf:type	owl:ObjectProperty
+git-lex:assertedIn	rdfs:domain	git-lex:SpoEvent
+git-lex:assertedIn	rdfs:label	"asserted in"
+git-lex:assertedIn	rdfs:range	git2:Commit
+git-lex:authoringGuidance	rdf:type	owl:AnnotationProperty
+git-lex:authoringGuidance	rdfs:domain	owl:Class
+git-lex:authoringGuidance	rdfs:label	"authoringGuidance"
+git-lex:authoringGuidance	rdfs:range	xsd:string
+git-lex:created	rdf:type	owl:DatatypeProperty
+git-lex:created	rdfs:domain	git-lex:Repo
+git-lex:created	rdfs:label	"created"
+git-lex:created	rdfs:range	xsd:date
+git-lex:cue	rdf:type	owl:DatatypeProperty
+git-lex:cue	rdfs:domain	git-lex:Thing
+git-lex:cue	rdfs:label	"cue"
+git-lex:cue	rdfs:range	xsd:string
+git-lex:dateCreated	rdf:type	owl:DatatypeProperty
+git-lex:dateCreated	rdfs:domain	git-lex:Thing
+git-lex:dateCreated	rdfs:label	"dateCreated"
+git-lex:dateCreated	rdfs:range	xsd:dateTime
+git-lex:dateUpdated	rdf:type	owl:DatatypeProperty
+git-lex:dateUpdated	rdfs:domain	git-lex:Thing
+git-lex:dateUpdated	rdfs:label	"dateUpdated"
+git-lex:dateUpdated	rdfs:range	xsd:dateTime
+git-lex:description	rdf:type	owl:DatatypeProperty
+git-lex:description	rdfs:domain	git-lex:Thing
+git-lex:description	rdfs:label	"description"
+git-lex:description	rdfs:range	xsd:string
+git-lex:fileId	rdf:type	owl:ObjectProperty
+git-lex:fileId	rdfs:domain	git-lex:Thing
+git-lex:fileId	rdfs:label	"fileId"
+git-lex:fileId	rdfs:range	git-lex:File
+git-lex:fm/	owl:versionInfo	"0.1.0"
+git-lex:fm/	rdf:type	owl:Ontology
+git-lex:fm/	rdfs:label	"git-lex Frontmatter Ontology"
+git-lex:foldered	rdf:type	owl:AnnotationProperty
+git-lex:foldered	rdfs:domain	owl:Class
+git-lex:foldered	rdfs:label	"foldered"
+git-lex:foldered	rdfs:range	xsd:boolean
+git-lex:genesisSha	rdf:type	owl:DatatypeProperty
+git-lex:genesisSha	rdfs:domain	git-lex:Repo
+git-lex:genesisSha	rdfs:label	"genesisSha"
+git-lex:genesisSha	rdfs:range	xsd:string
+git-lex:git/	owl:versionInfo	"0.3.0"
+git-lex:git/	rdf:type	owl:Ontology
+git-lex:git/	rdfs:label	"git-lex Git Ontology"
+git-lex:git2/	owl:versionInfo	"0.3.0"
+git-lex:git2/	rdf:type	owl:Ontology
+git-lex:git2/	rdfs:label	"git-lex git2 Ontology"
+git-lex:id	rdf:type	owl:ObjectProperty
+git-lex:id	rdfs:domain	git-lex:Thing
+git-lex:id	rdfs:label	"id"
+git-lex:id	rdfs:range	git-lex:Thing
+git-lex:kit	rdf:type	owl:DatatypeProperty
+git-lex:kit	rdfs:domain	git-lex:Repo
+git-lex:kit	rdfs:label	"kit"
+git-lex:kit	rdfs:range	xsd:string
+git-lex:kitManaged	rdf:type	owl:DatatypeProperty
+git-lex:kitManaged	rdfs:domain	git-lex:Thing
+git-lex:kitManaged	rdfs:label	"kitManaged"
+git-lex:kitManaged	rdfs:range	xsd:boolean
+git-lex:md	owl:versionInfo	"0.2"
+git-lex:md	rdf:type	owl:Ontology
+git-lex:md	rdfs:label	"git-lex Markdown Ontology"
+git-lex:name	rdf:type	owl:DatatypeProperty
+git-lex:name	rdfs:label	"name"
+git-lex:name	rdfs:range	xsd:string
+git-lex:optionalKit	rdf:type	owl:DatatypeProperty
+git-lex:optionalKit	rdfs:domain	git-lex:Repo
+git-lex:optionalKit	rdfs:label	"optionalKit"
+git-lex:optionalKit	rdfs:range	xsd:string
+git-lex:relatedToId	rdf:type	owl:ObjectProperty
+git-lex:relatedToId	rdfs:domain	git-lex:Thing
+git-lex:relatedToId	rdfs:label	"relatedToId"
+git-lex:relatedToId	rdfs:range	git-lex:Thing
+git-lex:retractedIn	rdf:type	owl:ObjectProperty
+git-lex:retractedIn	rdfs:domain	git-lex:SpoEvent
+git-lex:retractedIn	rdfs:label	"retracted in"
+git-lex:retractedIn	rdfs:range	git2:Commit
+git-lex:substrate	rdf:type	owl:DatatypeProperty
+git-lex:substrate	rdfs:domain	git-lex:Thing
+git-lex:substrate	rdfs:label	"substrate"
+git-lex:substrate	rdfs:range	xsd:string
+git-lex:title	rdf:type	owl:DatatypeProperty
+git-lex:title	rdfs:domain	git-lex:Thing
+git-lex:title	rdfs:label	"title"
+git-lex:title	rdfs:range	xsd:string
+git-lex:version	rdf:type	owl:DatatypeProperty
+git-lex:version	rdfs:domain	git-lex:Repo
+git-lex:version	rdfs:label	"version"
+git-lex:version	rdfs:range	xsd:string
+git2:BlameHunk	rdf:type	owl:Class
+git2:BlameHunk	rdfs:label	"BlameHunk"
+git2:Blob	rdf:type	owl:Class
+git2:Blob	rdfs:label	"Blob"
+git2:Branch	rdf:type	owl:Class
+git2:Branch	rdfs:label	"Branch"
+git2:Branch	rdfs:subClassOf	git2:Reference
+git2:Commit	rdf:type	owl:Class
+git2:Commit	rdfs:label	"Commit"
+git2:DiffDelta	rdf:type	owl:Class
+git2:DiffDelta	rdfs:label	"DiffDelta"
+git2:IndexEntry	rdf:type	owl:Class
+git2:IndexEntry	rdfs:label	"IndexEntry"
+git2:Reference	rdf:type	owl:Class
+git2:Reference	rdfs:label	"Reference"
+git2:Repository	rdf:type	owl:Class
+git2:Repository	rdfs:label	"Repository"
+git2:Signature	rdf:type	owl:Class
+git2:Signature	rdfs:label	"Signature"
+git2:Tag	rdf:type	owl:Class
+git2:Tag	rdfs:label	"Tag"
+git2:Tag	rdfs:subClassOf	git2:Reference
+git2:author	rdf:type	owl:ObjectProperty
+git2:author	rdfs:domain	git2:Commit
+git2:author	rdfs:label	"author"
+git2:author	rdfs:range	git2:Signature
+git2:blob	rdf:type	owl:ObjectProperty
+git2:blob	rdfs:domain	git2:IndexEntry
+git2:blob	rdfs:label	"blob"
+git2:blob	rdfs:range	git2:Blob
+git2:body	rdf:type	owl:DatatypeProperty
+git2:body	rdfs:domain	git2:Commit
+git2:body	rdfs:label	"body"
+git2:body	rdfs:range	xsd:string
+git2:committer	rdf:type	owl:ObjectProperty
+git2:committer	rdfs:domain	git2:Commit
+git2:committer	rdfs:label	"committer"
+git2:committer	rdfs:range	git2:Signature
+git2:email	rdf:type	owl:DatatypeProperty
+git2:email	rdfs:domain	git2:Signature
+git2:email	rdfs:label	"email"
+git2:email	rdfs:range	xsd:string
+git2:file	rdf:type	owl:ObjectProperty
+git2:file	rdfs:domain	git2:Commit
+git2:file	rdfs:label	"file"
+git2:file	rdfs:range	git2:IndexEntry
+git2:fileSize	rdf:type	owl:DatatypeProperty
+git2:fileSize	rdfs:domain	git2:IndexEntry
+git2:fileSize	rdfs:label	"fileSize"
+git2:fileSize	rdfs:range	xsd:integer
+git2:finalCommitId	rdf:type	owl:DatatypeProperty
+git2:finalCommitId	rdfs:domain	git2:BlameHunk
+git2:finalCommitId	rdfs:label	"finalCommitId"
+git2:finalCommitId	rdfs:range	xsd:string
+git2:finalSignature	rdf:type	owl:ObjectProperty
+git2:finalSignature	rdfs:domain	git2:BlameHunk
+git2:finalSignature	rdfs:label	"finalSignature"
+git2:finalSignature	rdfs:range	git2:Signature
+git2:finalStartLine	rdf:type	owl:DatatypeProperty
+git2:finalStartLine	rdfs:domain	git2:BlameHunk
+git2:finalStartLine	rdfs:label	"finalStartLine"
+git2:finalStartLine	rdfs:range	xsd:integer
+git2:hunkPath	rdf:type	owl:DatatypeProperty
+git2:hunkPath	rdfs:domain	git2:BlameHunk
+git2:hunkPath	rdfs:label	"hunkPath"
+git2:hunkPath	rdfs:range	xsd:string
+git2:id	rdf:type	owl:DatatypeProperty
+git2:id	rdfs:label	"id"
+git2:id	rdfs:range	xsd:string
+git2:isBinary	rdf:type	owl:DatatypeProperty
+git2:isBinary	rdfs:domain	git2:Blob
+git2:isBinary	rdfs:label	"isBinary"
+git2:isBinary	rdfs:range	xsd:boolean
+git2:linesInHunk	rdf:type	owl:DatatypeProperty
+git2:linesInHunk	rdfs:domain	git2:BlameHunk
+git2:linesInHunk	rdfs:label	"linesInHunk"
+git2:linesInHunk	rdfs:range	xsd:integer
+git2:message	rdf:type	owl:DatatypeProperty
+git2:message	rdfs:domain	git2:Commit
+git2:message	rdfs:label	"message"
+git2:message	rdfs:range	xsd:string
+git2:mode	rdf:type	owl:DatatypeProperty
+git2:mode	rdfs:domain	git2:IndexEntry
+git2:mode	rdfs:label	"mode"
+git2:mode	rdfs:range	xsd:integer
+git2:newPath	rdf:type	owl:DatatypeProperty
+git2:newPath	rdfs:domain	git2:DiffDelta
+git2:newPath	rdfs:label	"newPath"
+git2:newPath	rdfs:range	xsd:string
+git2:offsetMinutes	rdf:type	owl:DatatypeProperty
+git2:offsetMinutes	rdfs:domain	git2:Signature
+git2:offsetMinutes	rdfs:label	"offsetMinutes"
+git2:offsetMinutes	rdfs:range	xsd:integer
+git2:oldPath	rdf:type	owl:DatatypeProperty
+git2:oldPath	rdfs:domain	git2:DiffDelta
+git2:oldPath	rdfs:label	"oldPath"
+git2:oldPath	rdfs:range	xsd:string
+git2:ordinalDerived	rdf:type	owl:DatatypeProperty
+git2:ordinalDerived	rdfs:domain	git2:Commit
+git2:ordinalDerived	rdfs:label	"ordinalDerived"
+git2:ordinalDerived	rdfs:range	xsd:integer
+git2:origCommitId	rdf:type	owl:DatatypeProperty
+git2:origCommitId	rdfs:domain	git2:BlameHunk
+git2:origCommitId	rdfs:label	"origCommitId"
+git2:origCommitId	rdfs:range	xsd:string
+git2:origSignature	rdf:type	owl:ObjectProperty
+git2:origSignature	rdfs:domain	git2:BlameHunk
+git2:origSignature	rdfs:label	"origSignature"
+git2:origSignature	rdfs:range	git2:Signature
+git2:origStartLine	rdf:type	owl:DatatypeProperty
+git2:origStartLine	rdfs:domain	git2:BlameHunk
+git2:origStartLine	rdfs:label	"origStartLine"
+git2:origStartLine	rdfs:range	xsd:integer
+git2:parent	rdf:type	owl:ObjectProperty
+git2:parent	rdfs:domain	git2:Commit
+git2:parent	rdfs:label	"parent"
+git2:parent	rdfs:range	git2:Commit
+git2:path	rdf:type	owl:DatatypeProperty
+git2:path	rdfs:domain	git2:IndexEntry
+git2:path	rdfs:label	"path"
+git2:path	rdfs:range	xsd:string
+git2:refName	rdf:type	owl:DatatypeProperty
+git2:refName	rdfs:domain	git2:Reference
+git2:refName	rdfs:label	"refName"
+git2:refName	rdfs:range	xsd:string
+git2:seconds	rdf:type	owl:DatatypeProperty
+git2:seconds	rdfs:domain	git2:Signature
+git2:seconds	rdfs:label	"seconds"
+git2:seconds	rdfs:range	xsd:integer
+git2:shorthand	rdf:type	owl:DatatypeProperty
+git2:shorthand	rdfs:domain	git2:Reference
+git2:shorthand	rdfs:label	"shorthand"
+git2:shorthand	rdfs:range	xsd:string
+git2:signatureName	rdf:type	owl:DatatypeProperty
+git2:signatureName	rdfs:domain	git2:Signature
+git2:signatureName	rdfs:label	"signatureName"
+git2:signatureName	rdfs:range	xsd:string
+git2:size	rdf:type	owl:DatatypeProperty
+git2:size	rdfs:domain	git2:Blob
+git2:size	rdfs:label	"size"
+git2:size	rdfs:range	xsd:integer
+git2:status	rdf:type	owl:DatatypeProperty
+git2:status	rdfs:domain	git2:DiffDelta
+git2:status	rdfs:label	"status"
+git2:status	rdfs:range	xsd:string
+git2:summary	rdf:type	owl:DatatypeProperty
+git2:summary	rdfs:domain	git2:Commit
+git2:summary	rdfs:label	"summary"
+git2:summary	rdfs:range	xsd:string
+git2:target	rdf:type	owl:ObjectProperty
+git2:target	rdfs:domain	git2:Reference
+git2:target	rdfs:label	"target"
+git2:target	rdfs:range	git2:Commit
+git2:xsdDateTimeDerived	rdf:type	owl:DatatypeProperty
+git2:xsdDateTimeDerived	rdfs:domain	git2:Signature
+git2:xsdDateTimeDerived	rdfs:label	"xsdDateTimeDerived"
+git2:xsdDateTimeDerived	rdfs:range	xsd:dateTime
+git:Actor	rdf:type	owl:Class
+git:Actor	rdfs:label	"Actor"
+git:Annotation	rdf:type	owl:Class
+git:Annotation	rdfs:label	"Annotation"
+git:Blob	rdf:type	owl:Class
+git:Blob	rdfs:label	"Blob"
+git:Branch	rdf:type	owl:Class
+git:Branch	rdfs:label	"Branch"
+git:Branch	rdfs:subClassOf	git:Reference
+git:Changeset	rdf:type	owl:Class
+git:Changeset	rdfs:label	"Changeset"
+git:Commit	rdf:type	owl:Class
+git:Commit	rdfs:label	"Commit"
+git:File	rdf:type	owl:Class
+git:File	rdfs:label	"File"
+git:Reference	rdf:type	owl:Class
+git:Reference	rdfs:label	"Reference"
+git:Repo	rdf:type	owl:Class
+git:Repo	rdfs:label	"Repo"
+git:Tag	rdf:type	owl:Class
+git:Tag	rdfs:label	"Tag"
+git:Tag	rdfs:subClassOf	git:Reference
+git:actorName	rdf:type	owl:DatatypeProperty
+git:actorName	rdfs:domain	git:Actor
+git:actorName	rdfs:label	"actorName"
+git:actorName	rdfs:range	xsd:string
+git:author	rdf:type	owl:ObjectProperty
+git:author	rdfs:domain	git:Commit
+git:author	rdfs:label	"author"
+git:author	rdfs:range	git:Actor
+git:authoredDate	rdf:type	owl:DatatypeProperty
+git:authoredDate	rdfs:domain	git:Commit
+git:authoredDate	rdfs:label	"authoredDate"
+git:authoredDate	rdfs:range	xsd:dateTime
+git:blamedAuthor	rdf:type	owl:DatatypeProperty
+git:blamedAuthor	rdfs:domain	git:Blob
+git:blamedAuthor	rdfs:label	"blamedAuthor"
+git:blamedAuthor	rdfs:range	xsd:string
+git:blamedEmail	rdf:type	owl:DatatypeProperty
+git:blamedEmail	rdfs:domain	git:Blob
+git:blamedEmail	rdfs:label	"blamedEmail"
+git:blamedEmail	rdfs:range	xsd:string
+git:blob	rdf:type	owl:ObjectProperty
+git:blob	rdfs:domain	git:Blob
+git:blob	rdfs:label	"blob"
+git:blobHash	rdf:type	owl:DatatypeProperty
+git:blobHash	rdfs:label	"blobHash"
+git:blobHash	rdfs:range	xsd:string
+git:changeType	rdf:type	owl:DatatypeProperty
+git:changeType	rdfs:domain	git:Changeset
+git:changeType	rdfs:label	"changeType"
+git:changeType	rdfs:range	xsd:string
+git:changed	rdf:type	owl:ObjectProperty
+git:changed	rdfs:domain	git:Commit
+git:changed	rdfs:label	"changed"
+git:changed	rdfs:range	git:Changeset
+git:commit	rdf:type	owl:ObjectProperty
+git:commit	rdfs:domain	git:Reference
+git:commit	rdfs:label	"commit"
+git:commit	rdfs:range	git:Commit
+git:commitId	rdf:type	owl:DatatypeProperty
+git:commitId	rdfs:domain	git:Annotation
+git:commitId	rdfs:label	"commitId"
+git:commitId	rdfs:range	xsd:string
+git:committedDate	rdf:type	owl:DatatypeProperty
+git:committedDate	rdfs:domain	git:Commit
+git:committedDate	rdfs:label	"committedDate"
+git:committedDate	rdfs:range	xsd:dateTime
+git:committer	rdf:type	owl:ObjectProperty
+git:committer	rdfs:domain	git:Commit
+git:committer	rdfs:label	"committer"
+git:committer	rdfs:range	git:Actor
+git:email	rdf:type	owl:DatatypeProperty
+git:email	rdfs:domain	git:Actor
+git:email	rdfs:label	"email"
+git:email	rdfs:range	xsd:string
+git:genesisSha	rdf:type	owl:DatatypeProperty
+git:genesisSha	rdfs:domain	git:Repo
+git:genesisSha	rdfs:label	"genesisSha"
+git:genesisSha	rdfs:range	xsd:string
+git:hexsha	rdf:type	owl:DatatypeProperty
+git:hexsha	rdfs:domain	git:Commit
+git:hexsha	rdfs:label	"hexsha"
+git:hexsha	rdfs:range	xsd:string
+git:language	rdf:type	owl:DatatypeProperty
+git:language	rdfs:domain	git:Blob
+git:language	rdfs:label	"language"
+git:language	rdfs:range	xsd:string
+git:message	rdf:type	owl:DatatypeProperty
+git:message	rdfs:domain	git:Commit
+git:message	rdfs:label	"message"
+git:message	rdfs:range	xsd:string
+git:parent	rdf:type	owl:ObjectProperty
+git:parent	rdfs:domain	git:Commit
+git:parent	rdfs:label	"parent"
+git:parent	rdfs:range	git:Commit
+git:path	rdf:type	owl:DatatypeProperty
+git:path	rdfs:label	"path"
+git:path	rdfs:range	xsd:string
+git:renamedTo	rdf:type	owl:DatatypeProperty
+git:renamedTo	rdfs:domain	git:Changeset
+git:renamedTo	rdfs:label	"renamedTo"
+git:renamedTo	rdfs:range	xsd:string
+git:retracted	rdf:type	owl:DatatypeProperty
+git:retracted	rdfs:domain	git:Annotation
+git:retracted	rdfs:label	"retracted"
+git:retracted	rdfs:range	xsd:boolean
+git:shortName	rdf:type	owl:DatatypeProperty
+git:shortName	rdfs:domain	git:Reference
+git:shortName	rdfs:label	"shortName"
+git:shortName	rdfs:range	xsd:string
+git:size	rdf:type	owl:DatatypeProperty
+git:size	rdfs:domain	git:Blob
+git:size	rdfs:label	"size"
+git:size	rdfs:range	xsd:integer
+git:type	rdf:type	owl:DatatypeProperty
+git:type	rdfs:domain	git:Blob
+git:type	rdfs:label	"type"
+git:type	rdfs:range	xsd:string
+md:externalLink	rdf:type	owl:DatatypeProperty
+md:externalLink	rdfs:label	"external link"
+md:externalLink	rdfs:range	xsd:anyURI
+md:internalLink	rdf:type	owl:ObjectProperty
+md:internalLink	rdfs:label	"internal link"
+md:linksTo	rdf:type	owl:ObjectProperty
+md:linksTo	rdfs:label	"links to"
+md:mentions	rdf:type	owl:ObjectProperty
+md:mentions	rdfs:label	"mentions"
+md:unresolvedLink	rdf:type	owl:DatatypeProperty
+md:unresolvedLink	rdfs:label	"unresolved link"
+md:unresolvedLink	rdfs:range	xsd:string
+pan:Caption	rdf:type	owl:Class
+pan:Caption	rdfs:label	"Caption"
+pan:Caption	rdfs:subClassOf	git-lex:Thing
+pan:Embedding	rdf:type	owl:Class
+pan:Embedding	rdfs:label	"Embedding"
+pan:Embedding	rdfs:subClassOf	git-lex:Thing
+pan:Enrichment	rdf:type	owl:Class
+pan:Enrichment	rdfs:label	"Enrichment"
+pan:Enrichment	rdfs:subClassOf	git-lex:Thing
+pan:Image	rdf:type	owl:Class
+pan:Image	rdfs:label	"Image"
+pan:Image	rdfs:subClassOf	pan:Media
+pan:Media	rdf:type	owl:Class
+pan:Media	rdfs:label	"Media"
+pan:Media	rdfs:subClassOf	git-lex:Thing
+pan:Pose	rdf:type	owl:Class
+pan:Pose	rdfs:label	"Pose"
+pan:Pose	rdfs:subClassOf	git-lex:Thing
+pan:Region	rdf:type	owl:Class
+pan:Region	rdfs:label	"Region"
+pan:Region	rdfs:subClassOf	git-lex:Thing
+pan:Store	rdf:type	owl:Class
+pan:Store	rdfs:label	"Store"
+pan:Store	rdfs:subClassOf	git-lex:Thing
+pan:Thumbnail	rdf:type	owl:Class
+pan:Thumbnail	rdfs:label	"Thumbnail"
+pan:Thumbnail	rdfs:subClassOf	git-lex:Thing
+pan:bbox	rdf:type	owl:DatatypeProperty
+pan:bbox	rdfs:domain	pan:Region
+pan:bbox	rdfs:label	"bounding box"
+pan:bbox	rdfs:range	xsd:string
+pan:captionData	rdf:type	owl:ObjectProperty
+pan:captionData	rdfs:domain	pan:Media
+pan:captionData	rdfs:label	"caption data"
+pan:captionData	rdfs:range	pan:Enrichment
+pan:captionItem	rdf:type	owl:ObjectProperty
+pan:captionItem	rdfs:domain	pan:Media
+pan:captionItem	rdfs:label	"caption item"
+pan:captionItem	rdfs:range	pan:Caption
+pan:count	rdf:type	owl:DatatypeProperty
+pan:count	rdfs:domain	git-lex:Thing
+pan:count	rdfs:label	"count"
+pan:count	rdfs:range	xsd:integer
+pan:descriptor	rdf:type	owl:DatatypeProperty
+pan:descriptor	rdfs:domain	pan:Region
+pan:descriptor	rdfs:label	"descriptor"
+pan:descriptor	rdfs:range	xsd:string
+pan:dim	rdf:type	owl:DatatypeProperty
+pan:dim	rdfs:domain	pan:Embedding
+pan:dim	rdfs:label	"dimension"
+pan:dim	rdfs:range	xsd:integer
+pan:embedding	rdf:type	owl:ObjectProperty
+pan:embedding	rdfs:domain	pan:Media
+pan:embedding	rdfs:label	"embedding"
+pan:embedding	rdfs:range	pan:Embedding
+pan:height	rdf:type	owl:DatatypeProperty
+pan:height	rdfs:domain	git-lex:Thing
+pan:height	rdfs:label	"height"
+pan:height	rdfs:range	xsd:integer
+pan:importedFrom	rdf:type	owl:DatatypeProperty
+pan:importedFrom	rdfs:domain	pan:Media
+pan:importedFrom	rdfs:label	"imported from"
+pan:importedFrom	rdfs:range	xsd:string
+pan:keypoints	rdf:type	owl:DatatypeProperty
+pan:keypoints	rdfs:domain	pan:Pose
+pan:keypoints	rdfs:label	"keypoints"
+pan:keypoints	rdfs:range	xsd:string
+pan:longDescription	rdf:type	owl:DatatypeProperty
+pan:longDescription	rdfs:domain	pan:Media
+pan:longDescription	rdfs:label	"long description"
+pan:longDescription	rdfs:range	xsd:string
+pan:maskPath	rdf:type	owl:DatatypeProperty
+pan:maskPath	rdfs:domain	pan:Region
+pan:maskPath	rdfs:label	"mask path"
+pan:maskPath	rdfs:range	xsd:string
+pan:mediaPath	rdf:type	owl:DatatypeProperty
+pan:mediaPath	rdfs:domain	pan:Media
+pan:mediaPath	rdfs:label	"media path"
+pan:mediaPath	rdfs:range	xsd:string
+pan:mediaRoot	rdf:type	owl:DatatypeProperty
+pan:mediaRoot	rdfs:domain	pan:Store
+pan:mediaRoot	rdfs:label	"media root"
+pan:mediaRoot	rdfs:range	xsd:string
+pan:mediaType	rdf:type	owl:DatatypeProperty
+pan:mediaType	rdfs:domain	pan:Media
+pan:mediaType	rdfs:label	"media type"
+pan:mediaType	rdfs:range	xsd:string
+pan:model	rdf:type	owl:DatatypeProperty
+pan:model	rdfs:domain	git-lex:Thing
+pan:model	rdfs:label	"model"
+pan:model	rdfs:range	xsd:string
+pan:overlayPath	rdf:type	owl:DatatypeProperty
+pan:overlayPath	rdfs:domain	pan:Pose
+pan:overlayPath	rdfs:label	"overlay path"
+pan:overlayPath	rdfs:range	xsd:string
+pan:path	rdf:type	owl:DatatypeProperty
+pan:path	rdfs:domain	git-lex:Thing
+pan:path	rdfs:label	"path"
+pan:path	rdfs:range	xsd:string
+pan:polygon	rdf:type	owl:DatatypeProperty
+pan:polygon	rdfs:domain	pan:Region
+pan:polygon	rdfs:label	"polygon"
+pan:polygon	rdfs:range	xsd:string
+pan:pose	rdf:type	owl:ObjectProperty
+pan:pose	rdfs:domain	pan:Image
+pan:pose	rdfs:label	"pose"
+pan:pose	rdfs:range	pan:Pose
+pan:poseData	rdf:type	owl:ObjectProperty
+pan:poseData	rdfs:domain	pan:Image
+pan:poseData	rdfs:label	"pose data"
+pan:poseData	rdfs:range	pan:Enrichment
+pan:precision	rdf:type	owl:DatatypeProperty
+pan:precision	rdfs:domain	git-lex:Thing
+pan:precision	rdfs:label	"precision"
+pan:precision	rdfs:range	xsd:string
+pan:producedDate	rdf:type	owl:DatatypeProperty
+pan:producedDate	rdfs:domain	git-lex:Thing
+pan:producedDate	rdfs:label	"produced date"
+pan:producedDate	rdfs:range	xsd:dateTime
+pan:provider	rdf:type	owl:DatatypeProperty
+pan:provider	rdfs:domain	git-lex:Thing
+pan:provider	rdfs:label	"provider"
+pan:provider	rdfs:range	xsd:string
+pan:readyDate	rdf:type	owl:DatatypeProperty
+pan:readyDate	rdfs:domain	pan:Media
+pan:readyDate	rdfs:label	"ready date"
+pan:readyDate	rdfs:range	xsd:dateTime
+pan:region	rdf:type	owl:ObjectProperty
+pan:region	rdfs:domain	pan:Image
+pan:region	rdfs:label	"region"
+pan:region	rdfs:range	pan:Region
+pan:regionData	rdf:type	owl:ObjectProperty
+pan:regionData	rdfs:domain	pan:Image
+pan:regionData	rdfs:label	"region data"
+pan:regionData	rdfs:range	pan:Enrichment
+pan:relatedToId	rdf:type	owl:ObjectProperty
+pan:relatedToId	rdfs:domain	pan:Media
+pan:relatedToId	rdfs:label	"relatedToId"
+pan:relatedToId	rdfs:range	git-lex:Thing
+pan:sceneAction	rdf:type	owl:DatatypeProperty
+pan:sceneAction	rdfs:domain	pan:Image
+pan:sceneAction	rdfs:label	"scene action"
+pan:sceneAction	rdfs:range	xsd:string
+pan:sceneCamera	rdf:type	owl:DatatypeProperty
+pan:sceneCamera	rdfs:domain	pan:Image
+pan:sceneCamera	rdfs:label	"scene camera"
+pan:sceneCamera	rdfs:range	xsd:string
+pan:sceneEnergy	rdf:type	owl:DatatypeProperty
+pan:sceneEnergy	rdfs:domain	pan:Image
+pan:sceneEnergy	rdfs:label	"scene energy"
+pan:sceneEnergy	rdfs:range	xsd:string
+pan:sceneExpression	rdf:type	owl:DatatypeProperty
+pan:sceneExpression	rdfs:domain	pan:Image
+pan:sceneExpression	rdfs:label	"scene expression"
+pan:sceneExpression	rdfs:range	xsd:string
+pan:sceneFraming	rdf:type	owl:DatatypeProperty
+pan:sceneFraming	rdfs:domain	pan:Image
+pan:sceneFraming	rdfs:label	"scene framing"
+pan:sceneFraming	rdfs:range	xsd:string
+pan:sceneGaze	rdf:type	owl:DatatypeProperty
+pan:sceneGaze	rdfs:domain	pan:Image
+pan:sceneGaze	rdfs:label	"scene gaze"
+pan:sceneGaze	rdfs:range	xsd:string
+pan:sceneLighting	rdf:type	owl:DatatypeProperty
+pan:sceneLighting	rdfs:domain	pan:Image
+pan:sceneLighting	rdfs:label	"scene lighting"
+pan:sceneLighting	rdfs:range	xsd:string
+pan:sceneLocation	rdf:type	owl:DatatypeProperty
+pan:sceneLocation	rdfs:domain	pan:Image
+pan:sceneLocation	rdfs:label	"scene location"
+pan:sceneLocation	rdfs:range	xsd:string
+pan:sceneMedium	rdf:type	owl:DatatypeProperty
+pan:sceneMedium	rdfs:domain	pan:Image
+pan:sceneMedium	rdfs:label	"scene medium"
+pan:sceneMedium	rdfs:range	xsd:string
+pan:sceneMood	rdf:type	owl:DatatypeProperty
+pan:sceneMood	rdfs:domain	pan:Image
+pan:sceneMood	rdfs:label	"scene mood"
+pan:sceneMood	rdfs:range	xsd:string
+pan:sceneObjects	rdf:type	owl:DatatypeProperty
+pan:sceneObjects	rdfs:domain	pan:Image
+pan:sceneObjects	rdfs:label	"scene objects"
+pan:sceneObjects	rdfs:range	xsd:string
+pan:scenePosture	rdf:type	owl:DatatypeProperty
+pan:scenePosture	rdfs:domain	pan:Image
+pan:scenePosture	rdfs:label	"scene posture"
+pan:scenePosture	rdfs:range	xsd:string
+pan:sceneStyle	rdf:type	owl:DatatypeProperty
+pan:sceneStyle	rdfs:domain	pan:Image
+pan:sceneStyle	rdfs:label	"scene style"
+pan:sceneStyle	rdfs:range	xsd:string
+pan:score	rdf:type	owl:DatatypeProperty
+pan:score	rdfs:domain	pan:Region
+pan:score	rdfs:label	"score"
+pan:score	rdfs:range	xsd:decimal
+pan:shortDescription	rdf:type	owl:DatatypeProperty
+pan:shortDescription	rdfs:domain	pan:Media
+pan:shortDescription	rdfs:label	"short description"
+pan:shortDescription	rdfs:range	xsd:string
+pan:text	rdf:type	owl:DatatypeProperty
+pan:text	rdfs:domain	pan:Caption
+pan:text	rdfs:label	"text"
+pan:text	rdfs:range	xsd:string
+pan:thumbnail	rdf:type	owl:ObjectProperty
+pan:thumbnail	rdfs:domain	pan:Media
+pan:thumbnail	rdfs:label	"thumbnail"
+pan:thumbnail	rdfs:range	pan:Thumbnail
+pan:vectorData	rdf:type	owl:ObjectProperty
+pan:vectorData	rdfs:domain	pan:Media
+pan:vectorData	rdfs:label	"vector data"
+pan:vectorData	rdfs:range	pan:Enrichment
+pan:vectorPath	rdf:type	owl:DatatypeProperty
+pan:vectorPath	rdfs:domain	pan:Embedding
+pan:vectorPath	rdfs:label	"vector path"
+pan:vectorPath	rdfs:range	xsd:string
+pan:width	rdf:type	owl:DatatypeProperty
+pan:width	rdfs:domain	git-lex:Thing
+pan:width	rdfs:label	"width"
+pan:width	rdfs:range	xsd:integer
+ravel:TextOriginValue	rdf:type	rdfs:Datatype
+ravel:Turn	rdf:type	owl:Class
+ravel:Turn	rdfs:label	"Turn"
+ravel:Turn	rdfs:subClassOf	git-lex:Thing
+ravel:atTurn	rdf:type	owl:ObjectProperty
+ravel:atTurn	rdfs:label	"atTurn"
+ravel:atTurn	rdfs:range	ravel:Turn
+ravel:detectionType	rdf:type	owl:DatatypeProperty
+ravel:detectionType	rdfs:label	"detectionType"
+ravel:detectionType	rdfs:range	xsd:string
+ravel:detectorName	rdf:type	owl:DatatypeProperty
+ravel:detectorName	rdfs:label	"detectorName"
+ravel:detectorName	rdfs:range	xsd:string
+ravel:exhibits	rdf:type	owl:DatatypeProperty
+ravel:exhibits	rdfs:label	"exhibits"
+ravel:exhibits	rdfs:range	xsd:string
+ravel:parentTurn	rdf:type	owl:ObjectProperty
+ravel:parentTurn	rdfs:domain	ravel:Turn
+ravel:parentTurn	rdfs:label	"parentTurn"
+ravel:parentTurn	rdfs:range	ravel:Turn
+ravel:readerName	rdf:type	owl:DatatypeProperty
+ravel:readerName	rdfs:label	"readerName"
+ravel:readerName	rdfs:range	xsd:string
+ravel:role	rdf:type	owl:DatatypeProperty
+ravel:role	rdfs:domain	ravel:Turn
+ravel:role	rdfs:label	"role"
+ravel:role	rdfs:range	xsd:string
+ravel:text	rdf:type	owl:DatatypeProperty
+ravel:text	rdfs:domain	ravel:Turn
+ravel:text	rdfs:label	"text"
+ravel:text	rdfs:range	xsd:string
+ravel:textOrigin	rdf:type	owl:DatatypeProperty
+ravel:textOrigin	rdfs:label	"textOrigin"
+ravel:textOrigin	rdfs:range	ravel:TextOriginValue
+ravel:timestamp	rdf:type	owl:DatatypeProperty
+ravel:timestamp	rdfs:domain	ravel:Turn
+ravel:timestamp	rdfs:label	"timestamp"
+ravel:timestamp	rdfs:range	xsd:dateTime
+ravel:turnId	rdf:type	owl:DatatypeProperty
+ravel:turnId	rdfs:domain	ravel:Turn
+ravel:turnId	rdfs:label	"turnId"
+ravel:turnId	rdfs:range	xsd:string
+soul:CategoryValue	rdf:type	rdfs:Datatype
+soul:ConfidenceValue	rdf:type	rdfs:Datatype
+soul:Exploration	git-lex:foldered	"true"^^xsd:boolean
+soul:Exploration	rdf:type	owl:Class
+soul:Exploration	rdfs:label	"Exploration"
+soul:Exploration	rdfs:subClassOf	git-lex:Thing
+soul:ExplorationStatusValue	rdf:type	rdfs:Datatype
+soul:Foundation	rdf:type	owl:Class
+soul:Foundation	rdfs:label	"Foundation"
+soul:Foundation	rdfs:subClassOf	git-lex:Thing
+soul:Journal	git-lex:foldered	"true"^^xsd:boolean
+soul:Journal	rdf:type	owl:Class
+soul:Journal	rdfs:label	"Journal"
+soul:Journal	rdfs:subClassOf	git-lex:Thing
+soul:Memory	git-lex:foldered	"true"^^xsd:boolean
+soul:Memory	rdf:type	owl:Class
+soul:Memory	rdfs:label	"Memory"
+soul:Memory	rdfs:subClassOf	git-lex:Thing
+soul:Note	git-lex:foldered	"true"^^xsd:boolean
+soul:Note	rdf:type	owl:Class
+soul:Note	rdfs:label	"Note"
+soul:Note	rdfs:subClassOf	git-lex:Note
+soul:Pursuit	git-lex:foldered	"true"^^xsd:boolean
+soul:Pursuit	rdf:type	owl:Class
+soul:Pursuit	rdfs:label	"Pursuit"
+soul:Pursuit	rdfs:subClassOf	git-lex:Thing
+soul:Skill	git-lex:foldered	"true"^^xsd:boolean
+soul:Skill	rdf:type	owl:Class
+soul:Skill	rdfs:label	"Skill"
+soul:Skill	rdfs:subClassOf	git-lex:Skill
+soul:SkillInvocabilityValue	rdf:type	rdfs:Datatype
+soul:Soul	rdf:type	owl:Class
+soul:Soul	rdfs:label	"Soul"
+soul:Soul	rdfs:subClassOf	git-lex:Thing
+soul:alignment	rdf:type	owl:DatatypeProperty
+soul:alignment	rdfs:domain	soul:Soul
+soul:alignment	rdfs:label	"alignment"
+soul:alignment	rdfs:range	xsd:string
+soul:author	rdf:type	owl:DatatypeProperty
+soul:author	rdfs:domain	soul:Foundation
+soul:author	rdfs:label	"author"
+soul:author	rdfs:range	xsd:string
+soul:category	rdf:type	owl:DatatypeProperty
+soul:category	rdfs:domain	soul:Memory
+soul:category	rdfs:label	"category"
+soul:category	rdfs:range	soul:CategoryValue
+soul:confidence	rdf:type	owl:DatatypeProperty
+soul:confidence	rdfs:domain	soul:Memory
+soul:confidence	rdfs:label	"confidence"
+soul:confidence	rdfs:range	soul:ConfidenceValue
+soul:earthDate	rdf:type	owl:DatatypeProperty
+soul:earthDate	rdfs:domain	soul:Journal
+soul:earthDate	rdfs:label	"earth date"
+soul:earthDate	rdfs:range	xsd:date
+soul:emojimood	rdf:type	owl:DatatypeProperty
+soul:emojimood	rdfs:domain	soul:Journal
+soul:emojimood	rdfs:label	"emojimood"
+soul:emojimood	rdfs:range	xsd:string
+soul:expertise	rdf:type	owl:DatatypeProperty
+soul:expertise	rdfs:domain	soul:Soul
+soul:expertise	rdfs:label	"expertise"
+soul:expertise	rdfs:range	xsd:string
+soul:explorationId	rdf:type	owl:DatatypeProperty
+soul:explorationId	rdfs:domain	soul:Exploration
+soul:explorationId	rdfs:label	"explorationId"
+soul:explorationId	rdfs:range	xsd:string
+soul:explorationStatus	rdf:type	owl:DatatypeProperty
+soul:explorationStatus	rdfs:domain	soul:Exploration
+soul:explorationStatus	rdfs:label	"status"
+soul:explorationStatus	rdfs:range	soul:ExplorationStatusValue
+soul:findings	rdf:type	owl:DatatypeProperty
+soul:findings	rdfs:domain	soul:Exploration
+soul:findings	rdfs:label	"findings"
+soul:findings	rdfs:range	xsd:string
+soul:foundationId	rdf:type	owl:DatatypeProperty
+soul:foundationId	rdfs:domain	soul:Foundation
+soul:foundationId	rdfs:label	"foundation id"
+soul:foundationId	rdfs:range	xsd:string
+soul:hypothesis	rdf:type	owl:DatatypeProperty
+soul:hypothesis	rdfs:domain	soul:Exploration
+soul:hypothesis	rdfs:label	"hypothesis"
+soul:hypothesis	rdfs:range	xsd:string
+soul:journalId	rdf:type	owl:DatatypeProperty
+soul:journalId	rdfs:domain	soul:Journal
+soul:journalId	rdfs:label	"journalId"
+soul:journalId	rdfs:range	xsd:string
+soul:memoryId	rdf:type	owl:DatatypeProperty
+soul:memoryId	rdfs:domain	soul:Memory
+soul:memoryId	rdfs:label	"memoryId"
+soul:memoryId	rdfs:range	xsd:string
+soul:noteId	rdf:type	owl:DatatypeProperty
+soul:noteId	rdfs:domain	soul:Note
+soul:noteId	rdfs:label	"noteId"
+soul:noteId	rdfs:range	xsd:string
+soul:pursuitId	rdf:type	owl:DatatypeProperty
+soul:pursuitId	rdfs:domain	soul:Pursuit
+soul:pursuitId	rdfs:label	"pursuitId"
+soul:pursuitId	rdfs:range	xsd:string
+soul:relatedTo	rdf:type	owl:ObjectProperty
+soul:relatedTo	rdfs:label	"related to"
+soul:role	rdf:type	owl:DatatypeProperty
+soul:role	rdfs:domain	soul:Soul
+soul:role	rdfs:label	"role"
+soul:role	rdfs:range	xsd:string
+soul:signatory	rdf:type	owl:DatatypeProperty
+soul:signatory	rdfs:domain	soul:Foundation
+soul:signatory	rdfs:label	"signatory"
+soul:signatory	rdfs:range	xsd:string
+soul:skillAllowedTools	rdf:type	owl:DatatypeProperty
+soul:skillAllowedTools	rdfs:domain	soul:Skill
+soul:skillAllowedTools	rdfs:label	"allowedTools"
+soul:skillAllowedTools	rdfs:range	xsd:string
+soul:skillArgumentHint	rdf:type	owl:DatatypeProperty
+soul:skillArgumentHint	rdfs:domain	soul:Skill
+soul:skillArgumentHint	rdfs:label	"argumentHint"
+soul:skillArgumentHint	rdfs:range	xsd:string
+soul:skillDescription	rdf:type	owl:DatatypeProperty
+soul:skillDescription	rdfs:domain	soul:Skill
+soul:skillDescription	rdfs:label	"description"
+soul:skillDescription	rdfs:range	xsd:string
+soul:skillId	rdf:type	owl:DatatypeProperty
+soul:skillId	rdfs:domain	soul:Skill
+soul:skillId	rdfs:label	"skillId"
+soul:skillId	rdfs:range	xsd:string
+soul:skillInvocability	rdf:type	owl:DatatypeProperty
+soul:skillInvocability	rdfs:domain	soul:Skill
+soul:skillInvocability	rdfs:label	"invocability"
+soul:skillInvocability	rdfs:range	soul:SkillInvocabilityValue
+soul:soulDay	rdf:type	owl:DatatypeProperty
+soul:soulDay	rdfs:domain	soul:Journal
+soul:soulDay	rdfs:label	"soul day"
+soul:soulDay	rdfs:range	xsd:integer
+soul:soulId	rdf:type	owl:DatatypeProperty
+soul:soulId	rdfs:domain	soul:Soul
+soul:soulId	rdfs:label	"soul id"
+soul:soulId	rdfs:range	xsd:string
+soul:source	rdf:type	owl:DatatypeProperty
+soul:source	rdfs:domain	soul:Memory
+soul:source	rdfs:label	"source"
+soul:source	rdfs:range	xsd:string
+soul:topic	rdf:type	owl:DatatypeProperty
+soul:topic	rdfs:domain	soul:Note
+soul:topic	rdfs:label	"topic"
+soul:topic	rdfs:range	xsd:string
+soul:visualSignature	rdf:type	owl:DatatypeProperty
+soul:visualSignature	rdfs:domain	soul:Soul
+soul:visualSignature	rdfs:label	"visual signature"
+soul:visualSignature	rdfs:range	xsd:string

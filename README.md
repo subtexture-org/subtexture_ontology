@@ -21,6 +21,11 @@ Outputs land in `dist/`:
   `children` (the subclass tree downward), and `edges` (class → property → class,
   from every object property with a class domain and range).
 
+- `subtexture_unified.spine.tsv` — the stripped vocabulary in git-lex's **spine**
+  shape (`git lex export-spine`): identity header, `@base`, used prefixes, then
+  one fact per line as SPARQL-TSV, sorted, blank-node restriction shells
+  excluded. Built for loading into an LLM context cache; no prose, only shape.
+
 ## Sources
 
 `scripts/sources.py` lists them. They are read from the **kit** repos under
