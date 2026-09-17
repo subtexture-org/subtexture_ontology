@@ -6,7 +6,7 @@
 # source: git 0.3.0 git-lex-kit-base@6fa142b
 # source: git2 0.3.0 git-lex-kit-base@6fa142b
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
-# source: copia 0.38.0 git-lex-kit-copia@490b6cc
+# source: copia 0.39.0 git-lex-kit-copia@4ca1cb9
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
 # source: pan 0.4.7 git-lex-kit-pan@3af666e
 @base <https://repolex.ai/>
@@ -27,7 +27,7 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.38.0"
+<ontology/copia>	owl:versionInfo	"0.39.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
 <ontology/git-lex/>	owl:versionInfo	"0.18.1"
@@ -120,8 +120,6 @@ copia:Shotlist	git-lex:foldered	"true"^^xsd:boolean
 copia:Shotlist	rdf:type	owl:Class
 copia:Shotlist	rdfs:label	"Shotlist"
 copia:Shotlist	rdfs:subClassOf	git-lex:Thing
-copia:SubjectView	rdf:type	owl:Class
-copia:SubjectView	rdfs:label	"Subject View"
 copia:Texture	git-lex:foldered	"true"^^xsd:boolean
 copia:Texture	rdf:type	owl:Class
 copia:Texture	rdfs:label	"Texture"
@@ -145,10 +143,6 @@ copia:affordance	rdfs:range	copia:AffordanceValue
 copia:arabesque	copia:shortDescription	"balanced on one leg, the other extended straight back and high, the body a long graceful diagonal line"
 copia:arabesque	rdf:type	copia:Pose
 copia:arabesque	rdfs:label	"arabesque"
-copia:back-quarter-view	rdf:type	copia:SubjectView
-copia:back-quarter-view	rdfs:label	"three-quarter back view"
-copia:back-view	rdf:type	copia:SubjectView
-copia:back-view	rdfs:label	"back view"
 copia:beingDepictedBy	rdf:type	owl:DatatypeProperty
 copia:beingDepictedBy	rdfs:domain	copia:Being
 copia:beingDepictedBy	rdfs:label	"being depicted by"
@@ -168,8 +162,6 @@ copia:beingName	rdfs:range	xsd:string
 copia:bent-over-desk	copia:shortDescription	"torso inclined forward over a low surface, one forearm resting on it, head and shoulders angled down toward the hands"
 copia:bent-over-desk	rdf:type	copia:Pose
 copia:bent-over-desk	rdfs:label	"bent-over-desk"
-copia:bottom-view	rdf:type	copia:SubjectView
-copia:bottom-view	rdfs:label	"seen from below"
 copia:caption	rdf:type	owl:DatatypeProperty
 copia:caption	rdfs:domain	copia:Moment
 copia:caption	rdfs:label	"caption"
@@ -281,10 +273,6 @@ copia:fromSoulDay	rdf:type	owl:DatatypeProperty
 copia:fromSoulDay	rdfs:domain	copia:Dream
 copia:fromSoulDay	rdfs:label	"from soul day"
 copia:fromSoulDay	rdfs:range	xsd:integer
-copia:front-quarter-view	rdf:type	copia:SubjectView
-copia:front-quarter-view	rdfs:label	"three-quarter front view"
-copia:front-view	rdf:type	copia:SubjectView
-copia:front-view	rdfs:label	"front view"
 copia:genLoras	copia:ordering	"seq"
 copia:genLoras	rdf:type	owl:DatatypeProperty
 copia:genLoras	rdfs:domain	copia:Moment
@@ -637,8 +625,6 @@ copia:sharedBy	rdfs:range	xsd:string
 copia:shortDescription	rdf:type	owl:DatatypeProperty
 copia:shortDescription	rdfs:label	"short description"
 copia:shortDescription	rdfs:range	xsd:string
-copia:side-view	rdf:type	copia:SubjectView
-copia:side-view	rdfs:label	"side view"
 copia:sitting	copia:suggestsPose	copia:indian-style
 copia:sitting	copia:suggestsPose	copia:seated
 copia:sitting	copia:suggestsPose	copia:w-sit
@@ -682,10 +668,6 @@ copia:standing	rdfs:label	"standing"
 copia:straddle	copia:shortDescription	"legs extended wide apart in a broad open V, hips low"
 copia:straddle	rdf:type	copia:Pose
 copia:straddle	rdfs:label	"straddle"
-copia:subjectView	rdf:type	owl:ObjectProperty
-copia:subjectView	rdfs:domain	copia:Moment
-copia:subjectView	rdfs:label	"subject view"
-copia:subjectView	rdfs:range	copia:SubjectView
 copia:suggestsPose	rdf:type	owl:ObjectProperty
 copia:suggestsPose	rdfs:domain	copia:Action
 copia:suggestsPose	rdfs:label	"suggests pose"
@@ -710,8 +692,6 @@ copia:textureKind	rdf:type	owl:DatatypeProperty
 copia:textureKind	rdfs:domain	copia:Texture
 copia:textureKind	rdfs:label	"kind"
 copia:textureKind	rdfs:range	xsd:string
-copia:top-view	rdf:type	copia:SubjectView
-copia:top-view	rdfs:label	"seen from the top"
 copia:treading	copia:shortDescription	"body vertical and upright in water, knees bent and circling, arms low and sculling at the sides"
 copia:treading	rdf:type	copia:Pose
 copia:treading	rdfs:label	"treading"

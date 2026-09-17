@@ -18,7 +18,7 @@
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
     owl:imports soul: ;
-    owl:versionInfo "0.38.0" .
+    owl:versionInfo "0.39.0" .
 
 copia:ScenarioTake a owl:Class ;
     rdfs:label "ScenarioTake" ;
@@ -91,12 +91,6 @@ copia:affordance a owl:DatatypeProperty ;
     rdfs:domain copia:Item ;
     rdfs:range copia:AffordanceValue .
 
-copia:back-quarter-view a copia:SubjectView ;
-    rdfs:label "three-quarter back view" .
-
-copia:back-view a copia:SubjectView ;
-    rdfs:label "back view" .
-
 copia:beingDepictedBy a owl:DatatypeProperty ;
     rdfs:label "being depicted by" ;
     rdfs:comment "URL or path to a render of this being." ;
@@ -114,9 +108,6 @@ copia:beingName a owl:DatatypeProperty ;
     rdfs:comment "Short handle." ;
     rdfs:domain copia:Being ;
     rdfs:range xsd:string .
-
-copia:bottom-view a copia:SubjectView ;
-    rdfs:label "seen from below" .
 
 copia:connectsToPlaceId a owl:ObjectProperty ;
     rdfs:label "connects to place id" ;
@@ -189,12 +180,6 @@ copia:firstVisited a owl:DatatypeProperty ;
     rdfs:comment "When the agent first arrived." ;
     rdfs:domain copia:Place ;
     rdfs:range xsd:date .
-
-copia:front-quarter-view a copia:SubjectView ;
-    rdfs:label "three-quarter front view" .
-
-copia:front-view a copia:SubjectView ;
-    rdfs:label "front view" .
 
 copia:genLoras a owl:DatatypeProperty ;
     rdfs:label "gen loras" ;
@@ -348,9 +333,6 @@ copia:shortDescription a owl:DatatypeProperty ;
             owl:unionOf ( copia:Pose copia:Action ) ] ;
     rdfs:range xsd:string .
 
-copia:side-view a copia:SubjectView ;
-    rdfs:label "side view" .
-
 copia:sitting a copia:Action ;
     rdfs:label "sitting" ;
     copia:suggestsPose copia:indian-style,
@@ -409,9 +391,6 @@ copia:textureKind a owl:DatatypeProperty ;
     rdfs:comment "What kind of texture this is. Open vocabulary, e.g. 'base' (the standing likeness), 'render', 'moment'." ;
     rdfs:domain copia:Texture ;
     rdfs:range xsd:string .
-
-copia:top-view a copia:SubjectView ;
-    rdfs:label "seen from the top" .
 
 copia:writing a copia:Action ;
     rdfs:label "writing" ;
@@ -1810,12 +1789,6 @@ copia:spoon a copia:Pose ;
     rdfs:label "spoon" ;
     copia:shortDescription "body horizontal on its side, a long gentle curve, knees drawn up" .
 
-copia:subjectView a owl:ObjectProperty ;
-    rdfs:label "subject view" ;
-    rdfs:comment "Which aspect of the subject faces the camera — one copia:SubjectView individual. Per-render." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:SubjectView .
-
 copia:supine a copia:Pose ;
     rdfs:label "supine" ;
     copia:shortDescription "body horizontal and face-up, back flat, chest and hips open, limbs relaxed" .
@@ -2709,10 +2682,6 @@ copia:Item a owl:Class ;
         git-lex:Thing ;
     git-lex:foldered true .
 
-copia:SubjectView a owl:Class ;
-    rdfs:label "Subject View" ;
-    rdfs:comment "Which aspect of the subject faces the camera. The subject-facing axis. One per shot." .
-
 git2:BlameHunk a owl:Class ;
     rdfs:label "BlameHunk" ;
     rdfs:comment "A contiguous run of lines attributed to one commit within a file's blame (git2::BlameHunk). Carries the original and final signatures for that hunk." .
@@ -2805,9 +2774,6 @@ copia:FamiliarLookNote a owl:Class ;
     rdfs:comment "The familiar's living note on one image she has deliberately viewed. Created at first look, updated at every later look. Frontmatter carries the current verdicts; the body holds the dated felt notes; git holds the history." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty copia:lookTechnicallySound ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
             owl:onProperty copia:lookFeelsLikeBeing ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
@@ -2848,6 +2814,9 @@ copia:FamiliarLookNote a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:lookBeingId ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookTechnicallySound ],
         git-lex:Thing ;
     git-lex:foldered true .
 
@@ -2975,9 +2944,6 @@ copia:Moment a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:sceneCamera ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:subjectView ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:action ],
