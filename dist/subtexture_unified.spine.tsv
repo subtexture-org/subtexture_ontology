@@ -1,12 +1,12 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@765a40f
+# source: subtexture 0.1.0 subtexture@eb0f856
 # source: git-lex 0.18.1 git-lex-kit-base@6fa142b
 # source: fm 0.1.0 git-lex-kit-base@6fa142b
 # source: md 0.2 git-lex-kit-base@6fa142b
 # source: git 0.3.0 git-lex-kit-base@6fa142b
 # source: git2 0.3.0 git-lex-kit-base@6fa142b
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
-# source: copia 0.36.0 git-lex-kit-copia@3fe4163
+# source: copia 0.37.0 git-lex-kit-copia@f301b90
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
 # source: pan 0.4.6 git-lex-kit-pan@156024e
 @base <https://repolex.ai/>
@@ -27,7 +27,7 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.36.0"
+<ontology/copia>	owl:versionInfo	"0.37.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
 <ontology/git-lex/>	owl:versionInfo	"0.18.1"
@@ -58,16 +58,6 @@ copia:Brief	git-lex:foldered	"true"^^xsd:boolean
 copia:Brief	rdf:type	owl:Class
 copia:Brief	rdfs:label	"Brief"
 copia:Brief	rdfs:subClassOf	git-lex:Thing
-copia:CameraAngle	rdf:type	owl:Class
-copia:CameraAngle	rdfs:label	"Camera Angle"
-copia:CameraDistance	rdf:type	owl:Class
-copia:CameraDistance	rdfs:label	"Camera Distance"
-copia:CameraFocus	rdf:type	owl:Class
-copia:CameraFocus	rdfs:label	"Camera Focus"
-copia:CameraFraming	rdf:type	owl:Class
-copia:CameraFraming	rdfs:label	"Camera Framing"
-copia:CameraLens	rdf:type	owl:Class
-copia:CameraLens	rdfs:label	"Camera Lens"
 copia:Depictable	rdf:type	owl:Class
 copia:Depictable	rdfs:label	"Depictable"
 copia:Dream	git-lex:foldered	"true"^^xsd:boolean
@@ -158,16 +148,10 @@ copia:affordance	rdfs:range	copia:AffordanceValue
 copia:arabesque	copia:shortDescription	"balanced on one leg, the other extended straight back and high, the body a long graceful diagonal line"
 copia:arabesque	rdf:type	copia:Pose
 copia:arabesque	rdfs:label	"arabesque"
-copia:back	rdf:type	copia:CameraFocus
-copia:back	rdfs:label	"back"
 copia:back-quarter-view	rdf:type	copia:SubjectView
 copia:back-quarter-view	rdfs:label	"three-quarter back view"
 copia:back-view	rdf:type	copia:SubjectView
 copia:back-view	rdfs:label	"back view"
-copia:background	rdf:type	copia:CameraFocus
-copia:background	rdfs:label	"the background"
-copia:being	rdf:type	copia:CameraFocus
-copia:being	rdfs:label	"the subject"
 copia:beingDepictedBy	rdf:type	owl:DatatypeProperty
 copia:beingDepictedBy	rdfs:domain	copia:Being
 copia:beingDepictedBy	rdfs:label	"being depicted by"
@@ -189,35 +173,10 @@ copia:bent-over-desk	rdf:type	copia:Pose
 copia:bent-over-desk	rdfs:label	"bent-over-desk"
 copia:bottom-view	rdf:type	copia:SubjectView
 copia:bottom-view	rdfs:label	"seen from below"
-copia:cameraAngle	rdf:type	owl:ObjectProperty
-copia:cameraAngle	rdfs:domain	copia:Moment
-copia:cameraAngle	rdfs:label	"camera angle"
-copia:cameraAngle	rdfs:range	copia:CameraAngle
-copia:cameraDistance	rdf:type	owl:ObjectProperty
-copia:cameraDistance	rdfs:domain	copia:Moment
-copia:cameraDistance	rdfs:label	"camera distance"
-copia:cameraDistance	rdfs:range	copia:CameraDistance
-copia:cameraFocus	copia:ordering	"bag"
-copia:cameraFocus	rdf:type	owl:ObjectProperty
-copia:cameraFocus	rdfs:domain	copia:Moment
-copia:cameraFocus	rdfs:label	"camera focus"
-copia:cameraFocus	rdfs:range	copia:CameraFocus
-copia:cameraFraming	rdf:type	owl:ObjectProperty
-copia:cameraFraming	rdfs:domain	copia:Moment
-copia:cameraFraming	rdfs:label	"camera framing"
-copia:cameraFraming	rdfs:range	copia:CameraFraming
-copia:cameraLens	rdf:type	owl:ObjectProperty
-copia:cameraLens	rdfs:domain	copia:Moment
-copia:cameraLens	rdfs:label	"camera lens"
-copia:cameraLens	rdfs:range	copia:CameraLens
 copia:caption	rdf:type	owl:DatatypeProperty
 copia:caption	rdfs:domain	copia:Moment
 copia:caption	rdfs:label	"caption"
 copia:caption	rdfs:range	xsd:string
-copia:centered	rdf:type	copia:CameraFraming
-copia:centered	rdfs:label	"centered"
-copia:chest	rdf:type	copia:CameraFocus
-copia:chest	rdfs:label	"chest"
 copia:chevronString	rdf:type	owl:DatatypeProperty
 copia:chevronString	rdfs:domain	copia:Moment
 copia:chevronString	rdfs:label	"chevron string"
@@ -225,8 +184,6 @@ copia:chevronString	rdfs:range	xsd:string
 copia:childs-pose	copia:shortDescription	"folded small over bent knees, torso low along the thighs, arms extended long ahead on the floor"
 copia:childs-pose	rdf:type	copia:Pose
 copia:childs-pose	rdfs:label	"childs-pose"
-copia:close-up	rdf:type	copia:CameraDistance
-copia:close-up	rdfs:label	"close-up"
 copia:connectsToPlaceId	rdf:type	owl:ObjectProperty
 copia:connectsToPlaceId	rdfs:domain	copia:Place
 copia:connectsToPlaceId	rdfs:label	"connects to place id"
@@ -290,14 +247,10 @@ copia:dreamMomentId	rdf:type	owl:ObjectProperty
 copia:dreamMomentId	rdfs:domain	copia:Dream
 copia:dreamMomentId	rdfs:label	"dream moment id"
 copia:dreamMomentId	rdfs:range	copia:Moment
-copia:ears	rdf:type	copia:CameraFocus
-copia:ears	rdfs:label	"ears"
 copia:earthDay	rdf:type	owl:DatatypeProperty
 copia:earthDay	rdfs:domain	copia:Moment
 copia:earthDay	rdfs:label	"earth day"
 copia:earthDay	rdfs:range	xsd:date
-copia:environment	rdf:type	copia:CameraFocus
-copia:environment	rdfs:label	"the surrounding environment"
 copia:equippedByBeingId	rdf:type	owl:ObjectProperty
 copia:equippedByBeingId	rdfs:domain	copia:Item
 copia:equippedByBeingId	rdfs:label	"equipped by being id"
@@ -306,14 +259,6 @@ copia:ernieImageAesScore	rdf:type	owl:DatatypeProperty
 copia:ernieImageAesScore	rdfs:domain	copia:Moment
 copia:ernieImageAesScore	rdfs:label	"ernie-image-aes score"
 copia:ernieImageAesScore	rdfs:range	xsd:decimal
-copia:extreme-high-angle	rdf:type	copia:CameraAngle
-copia:extreme-high-angle	rdfs:label	"extreme high angle"
-copia:extreme-low-angle	rdf:type	copia:CameraAngle
-copia:extreme-low-angle	rdfs:label	"extreme low angle"
-copia:eyes	rdf:type	copia:CameraFocus
-copia:eyes	rdfs:label	"eyes"
-copia:face	rdf:type	copia:CameraFocus
-copia:face	rdfs:label	"face"
 copia:familiar	rdf:type	owl:DatatypeProperty
 copia:familiar	rdfs:domain	copia:Moment
 copia:familiar	rdfs:label	"familiar"
@@ -322,8 +267,6 @@ copia:familiarLookNoteId	rdf:type	owl:DatatypeProperty
 copia:familiarLookNoteId	rdfs:domain	copia:FamiliarLookNote
 copia:familiarLookNoteId	rdfs:label	"familiarLookNoteId"
 copia:familiarLookNoteId	rdfs:range	xsd:string
-copia:feet	rdf:type	copia:CameraFocus
-copia:feet	rdfs:label	"feet"
 copia:fetal	copia:shortDescription	"body curled small on its side, knees pulled to the chest, spine rounded forward"
 copia:fetal	rdf:type	copia:Pose
 copia:fetal	rdfs:label	"fetal"
@@ -345,8 +288,6 @@ copia:front-quarter-view	rdf:type	copia:SubjectView
 copia:front-quarter-view	rdfs:label	"three-quarter front view"
 copia:front-view	rdf:type	copia:SubjectView
 copia:front-view	rdfs:label	"front view"
-copia:full-figure	rdf:type	copia:CameraFocus
-copia:full-figure	rdfs:label	"full figure"
 copia:genLoras	copia:ordering	"seq"
 copia:genLoras	rdf:type	owl:DatatypeProperty
 copia:genLoras	rdfs:domain	copia:Moment
@@ -364,8 +305,6 @@ copia:gitBranch	rdf:type	owl:DatatypeProperty
 copia:gitBranch	rdfs:domain	copia:Moment
 copia:gitBranch	rdfs:label	"git branch"
 copia:gitBranch	rdfs:range	xsd:string
-copia:group	rdf:type	copia:CameraFocus
-copia:group	rdfs:label	"the group together"
 copia:groupDepictedBy	rdf:type	owl:DatatypeProperty
 copia:groupDepictedBy	rdfs:domain	copia:Group
 copia:groupDepictedBy	rdfs:label	"group depicted by"
@@ -377,13 +316,9 @@ copia:groupTitle	rdfs:range	xsd:string
 copia:h-stance	copia:shortDescription	"feet planted apart and parallel, weight even between them, a square symmetric base"
 copia:h-stance	rdf:type	copia:Pose
 copia:h-stance	rdfs:label	"h-stance"
-copia:hair	rdf:type	copia:CameraFocus
-copia:hair	rdfs:label	"hair"
 copia:hand-on-page	copia:shortDescription	"upright at a surface, one hand poised low and forward at the surface, the other steadying, shoulders square"
 copia:hand-on-page	rdf:type	copia:Pose
 copia:hand-on-page	rdfs:label	"hand-on-page"
-copia:hands	rdf:type	copia:CameraFocus
-copia:hands	rdfs:label	"hands"
 copia:hasRegionId	copia:ordering	"bag"
 copia:hasRegionId	rdf:type	owl:ObjectProperty
 copia:hasRegionId	rdfs:domain	copia:Moment
@@ -393,13 +328,9 @@ copia:height	rdf:type	owl:DatatypeProperty
 copia:height	rdfs:domain	copia:Moment
 copia:height	rdfs:label	"height"
 copia:height	rdfs:range	xsd:integer
-copia:high-angle	rdf:type	copia:CameraAngle
-copia:high-angle	rdfs:label	"high angle"
 copia:hip-pop	copia:shortDescription	"weight thrown onto one leg, the hip pushed sharply out to that side, a strong lateral lean"
 copia:hip-pop	rdf:type	copia:Pose
 copia:hip-pop	rdfs:label	"hip-pop"
-copia:hips	rdf:type	copia:CameraFocus
-copia:hips	rdfs:label	"hips"
 copia:human	rdf:type	owl:DatatypeProperty
 copia:human	rdfs:domain	copia:Moment
 copia:human	rdfs:label	"human"
@@ -448,8 +379,6 @@ copia:itemName	rdf:type	owl:DatatypeProperty
 copia:itemName	rdfs:domain	copia:Item
 copia:itemName	rdfs:label	"item name"
 copia:itemName	rdfs:range	xsd:string
-copia:items	rdf:type	copia:CameraFocus
-copia:items	rdfs:label	"the items in the scene"
 copia:lastVisited	rdf:type	owl:DatatypeProperty
 copia:lastVisited	rdfs:domain	copia:Place
 copia:lastVisited	rdfs:label	"last visited"
@@ -457,12 +386,6 @@ copia:lastVisited	rdfs:range	xsd:date
 copia:leg-extension	copia:shortDescription	"one leg lifted straight and high, the supporting leg grounded and long"
 copia:leg-extension	rdf:type	copia:Pose
 copia:leg-extension	rdfs:label	"leg-extension"
-copia:legs	rdf:type	copia:CameraFocus
-copia:legs	rdfs:label	"legs"
-copia:level	rdf:type	copia:CameraAngle
-copia:level	rdfs:label	"eye level"
-copia:lips	rdf:type	copia:CameraFocus
-copia:lips	rdfs:label	"lips"
 copia:lookAnatomyReject	rdf:type	owl:DatatypeProperty
 copia:lookAnatomyReject	rdfs:domain	copia:FamiliarLookNote
 copia:lookAnatomyReject	rdfs:label	"look: anatomy reject"
@@ -519,28 +442,16 @@ copia:lookTimestamp	rdf:type	owl:DatatypeProperty
 copia:lookTimestamp	rdfs:domain	copia:FamiliarLookNote
 copia:lookTimestamp	rdfs:label	"look timestamp"
 copia:lookTimestamp	rdfs:range	xsd:dateTime
-copia:low-angle	rdf:type	copia:CameraAngle
-copia:low-angle	rdfs:label	"low angle"
-copia:lower-body	rdf:type	copia:CameraFocus
-copia:lower-body	rdfs:label	"lower body"
 copia:lying	copia:suggestsPose	copia:fetal
 copia:lying	copia:suggestsPose	copia:prone
 copia:lying	copia:suggestsPose	copia:spoon
 copia:lying	copia:suggestsPose	copia:supine
 copia:lying	rdf:type	copia:Action
 copia:lying	rdfs:label	"lying"
-copia:macro-lens	rdf:type	copia:CameraLens
-copia:macro-lens	rdfs:label	"macro lens"
-copia:medium	rdf:type	copia:CameraDistance
-copia:medium	rdfs:label	"medium shot"
 copia:momentId	rdf:type	owl:DatatypeProperty
 copia:momentId	rdfs:domain	copia:Moment
 copia:momentId	rdfs:label	"momentId"
 copia:momentId	rdfs:range	xsd:string
-copia:neck	rdf:type	copia:CameraFocus
-copia:neck	rdfs:label	"neck"
-copia:normal-lens	rdf:type	copia:CameraLens
-copia:normal-lens	rdfs:label	"normal lens"
 copia:open-body	copia:shortDescription	"chest and shoulders squared flat to the front, arms held away from the torso, body wide and unguarded"
 copia:open-body	rdf:type	copia:Pose
 copia:open-body	rdfs:label	"open-body"
@@ -605,8 +516,6 @@ copia:private	rdf:type	owl:DatatypeProperty
 copia:private	rdfs:domain	copia:Moment
 copia:private	rdfs:label	"private"
 copia:private	rdfs:range	xsd:boolean
-copia:profile	rdf:type	copia:CameraFocus
-copia:profile	rdfs:label	"profile"
 copia:promptFragment	rdf:type	owl:DatatypeProperty
 copia:promptFragment	rdfs:domain	copia:Moment
 copia:promptFragment	rdfs:label	"prompt fragment"
@@ -658,8 +567,6 @@ copia:renderTimestamp	rdf:type	owl:DatatypeProperty
 copia:renderTimestamp	rdfs:domain	copia:Moment
 copia:renderTimestamp	rdfs:label	"render timestamp"
 copia:renderTimestamp	rdfs:range	xsd:dateTime
-copia:rule-of-thirds	rdf:type	copia:CameraFraming
-copia:rule-of-thirds	rdfs:label	"rule of thirds"
 copia:s-curve	copia:shortDescription	"spine and weight flowing in a sinuous S, hips and shoulders counter-shifted"
 copia:s-curve	rdf:type	copia:Pose
 copia:s-curve	rdfs:label	"s-curve"
@@ -758,12 +665,8 @@ copia:sharedBy	rdfs:range	xsd:string
 copia:shortDescription	rdf:type	owl:DatatypeProperty
 copia:shortDescription	rdfs:label	"short description"
 copia:shortDescription	rdfs:range	xsd:string
-copia:shoulders	rdf:type	copia:CameraFocus
-copia:shoulders	rdfs:label	"shoulders"
 copia:side-view	rdf:type	copia:SubjectView
 copia:side-view	rdfs:label	"side view"
-copia:silhouette	rdf:type	copia:CameraFocus
-copia:silhouette	rdfs:label	"silhouette"
 copia:sitting	copia:suggestsPose	copia:indian-style
 copia:sitting	copia:suggestsPose	copia:seated
 copia:sitting	copia:suggestsPose	copia:w-sit
@@ -827,8 +730,6 @@ copia:swimming	rdfs:label	"swimming"
 copia:t-stance	copia:shortDescription	"one foot placed perpendicular ahead of the other forming a T, weight forward, a poised line"
 copia:t-stance	rdf:type	copia:Pose
 copia:t-stance	rdfs:label	"t-stance"
-copia:telephoto-lens	rdf:type	copia:CameraLens
-copia:telephoto-lens	rdfs:label	"telephoto lens"
 copia:textureId	rdf:type	owl:DatatypeProperty
 copia:textureId	rdfs:domain	copia:Texture
 copia:textureId	rdfs:label	"textureId"
@@ -837,36 +738,20 @@ copia:textureKind	rdf:type	owl:DatatypeProperty
 copia:textureKind	rdfs:domain	copia:Texture
 copia:textureKind	rdfs:label	"kind"
 copia:textureKind	rdfs:range	xsd:string
-copia:thighs	rdf:type	copia:CameraFocus
-copia:thighs	rdfs:label	"thighs"
-copia:tight-crop	rdf:type	copia:CameraFraming
-copia:tight-crop	rdfs:label	"tight crop"
 copia:top-view	rdf:type	copia:SubjectView
 copia:top-view	rdfs:label	"seen from the top"
-copia:torso	rdf:type	copia:CameraFocus
-copia:torso	rdfs:label	"torso"
 copia:treading	copia:shortDescription	"body vertical and upright in water, knees bent and circling, arms low and sculling at the sides"
 copia:treading	rdf:type	copia:Pose
 copia:treading	rdfs:label	"treading"
 copia:tree-pose	copia:shortDescription	"balanced on one straight leg, the other foot pressed to the inner thigh forming a triangle, arms together overhead"
 copia:tree-pose	rdf:type	copia:Pose
 copia:tree-pose	rdfs:label	"tree-pose"
-copia:upper-body	rdf:type	copia:CameraFocus
-copia:upper-body	rdfs:label	"upper body"
 copia:w-sit	copia:shortDescription	"low to the ground, knees forward and together, feet splayed out to either side forming a W"
 copia:w-sit	rdf:type	copia:Pose
 copia:w-sit	rdfs:label	"w-sit"
-copia:waist	rdf:type	copia:CameraFocus
-copia:waist	rdfs:label	"waist"
 copia:warrior-2	copia:shortDescription	"a wide lunge, front knee bent square, back leg long, arms extended straight in opposite directions at shoulder height"
 copia:warrior-2	rdf:type	copia:Pose
 copia:warrior-2	rdfs:label	"warrior-2"
-copia:wide	rdf:type	copia:CameraDistance
-copia:wide	rdfs:label	"wide shot"
-copia:wide-angle-lens	rdf:type	copia:CameraLens
-copia:wide-angle-lens	rdfs:label	"wide-angle lens"
-copia:wide-frame	rdf:type	copia:CameraFraming
-copia:wide-frame	rdfs:label	"wide frame"
 copia:width	rdf:type	owl:DatatypeProperty
 copia:width	rdfs:domain	copia:Moment
 copia:width	rdfs:label	"width"

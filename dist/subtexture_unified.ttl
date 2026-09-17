@@ -18,7 +18,7 @@
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
     owl:imports soul: ;
-    owl:versionInfo "0.36.0" .
+    owl:versionInfo "0.37.0" .
 
 copia:ScenarioTake a owl:Class ;
     rdfs:label "ScenarioTake" ;
@@ -91,20 +91,11 @@ copia:affordance a owl:DatatypeProperty ;
     rdfs:domain copia:Item ;
     rdfs:range copia:AffordanceValue .
 
-copia:back a copia:CameraFocus ;
-    rdfs:label "back" .
-
 copia:back-quarter-view a copia:SubjectView ;
     rdfs:label "three-quarter back view" .
 
 copia:back-view a copia:SubjectView ;
     rdfs:label "back view" .
-
-copia:background a copia:CameraFocus ;
-    rdfs:label "the background" .
-
-copia:being a copia:CameraFocus ;
-    rdfs:label "the subject" .
 
 copia:beingDepictedBy a owl:DatatypeProperty ;
     rdfs:label "being depicted by" ;
@@ -126,22 +117,6 @@ copia:beingName a owl:DatatypeProperty ;
 
 copia:bottom-view a copia:SubjectView ;
     rdfs:label "seen from below" .
-
-copia:cameraFocus a owl:ObjectProperty ;
-    rdfs:label "camera focus" ;
-    rdfs:comment "The focal subject(s) of the frame — what the composition is built around. One or more copia:CameraFocus individuals. A STRONG-BIAS steer: projected as the prompt's lead clause. Multi-valued (face+hands valid). Per-render." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:CameraFocus ;
-    copia:ordering "bag" .
-
-copia:centered a copia:CameraFraming ;
-    rdfs:label "centered" .
-
-copia:chest a copia:CameraFocus ;
-    rdfs:label "chest" .
-
-copia:close-up a copia:CameraDistance ;
-    rdfs:label "close-up" .
 
 copia:connectsToPlaceId a owl:ObjectProperty ;
     rdfs:label "connects to place id" ;
@@ -203,32 +178,11 @@ copia:dreamMomentId a owl:ObjectProperty ;
     rdfs:domain copia:Dream ;
     rdfs:range copia:Moment .
 
-copia:ears a copia:CameraFocus ;
-    rdfs:label "ears" .
-
-copia:environment a copia:CameraFocus ;
-    rdfs:label "the surrounding environment" .
-
 copia:equippedByBeingId a owl:ObjectProperty ;
     rdfs:label "equipped by being id" ;
     rdfs:comment "The Being that owns/carries this item by default. Joined by beingId." ;
     rdfs:domain copia:Item ;
     rdfs:range copia:Being .
-
-copia:extreme-high-angle a copia:CameraAngle ;
-    rdfs:label "extreme high angle" .
-
-copia:extreme-low-angle a copia:CameraAngle ;
-    rdfs:label "extreme low angle" .
-
-copia:eyes a copia:CameraFocus ;
-    rdfs:label "eyes" .
-
-copia:face a copia:CameraFocus ;
-    rdfs:label "face" .
-
-copia:feet a copia:CameraFocus ;
-    rdfs:label "feet" .
 
 copia:firstVisited a owl:DatatypeProperty ;
     rdfs:label "first visited" ;
@@ -242,18 +196,12 @@ copia:front-quarter-view a copia:SubjectView ;
 copia:front-view a copia:SubjectView ;
     rdfs:label "front view" .
 
-copia:full-figure a copia:CameraFocus ;
-    rdfs:label "full figure" .
-
 copia:genLoras a owl:DatatypeProperty ;
     rdfs:label "gen loras" ;
     rdfs:comment "The LoRA stack applied to this render, each as 'name:strength'. Multi-valued — one YAML list item per LoRA; do not repeat the key." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string ;
     copia:ordering "seq" .
-
-copia:group a copia:CameraFocus ;
-    rdfs:label "the group together" .
 
 copia:groupDepictedBy a owl:DatatypeProperty ;
     rdfs:label "group depicted by" ;
@@ -267,24 +215,12 @@ copia:groupTitle a owl:DatatypeProperty ;
     rdfs:domain copia:Group ;
     rdfs:range xsd:string .
 
-copia:hair a copia:CameraFocus ;
-    rdfs:label "hair" .
-
-copia:hands a copia:CameraFocus ;
-    rdfs:label "hands" .
-
 copia:hasRegionId a owl:ObjectProperty ;
     rdfs:label "has region id" ;
     rdfs:comment "A SAM3-segmented region of this Moment — PNG-derived pixel evidence. Multi-valued — one YAML list item per region; do not repeat the key. Joined by the region's id (Sam3Region:<descriptor>/<NN>). Distinct from copia:depictsId (the canon cast); writer-known split preserved at stamp time. Re-extracted in place when iris.segment evolves." ;
     rdfs:domain copia:Moment ;
     rdfs:range copia:Sam3Region ;
     copia:ordering "bag" .
-
-copia:high-angle a copia:CameraAngle ;
-    rdfs:label "high angle" .
-
-copia:hips a copia:CameraFocus ;
-    rdfs:label "hips" .
 
 copia:inPlaceId a owl:ObjectProperty ;
     rdfs:label "in place id" ;
@@ -332,29 +268,11 @@ copia:itemName a owl:DatatypeProperty ;
     rdfs:domain copia:Item ;
     rdfs:range xsd:string .
 
-copia:items a copia:CameraFocus ;
-    rdfs:label "the items in the scene" .
-
 copia:lastVisited a owl:DatatypeProperty ;
     rdfs:label "last visited" ;
     rdfs:comment "When the agent was last here." ;
     rdfs:domain copia:Place ;
     rdfs:range xsd:date .
-
-copia:legs a copia:CameraFocus ;
-    rdfs:label "legs" .
-
-copia:level a copia:CameraAngle ;
-    rdfs:label "eye level" .
-
-copia:lips a copia:CameraFocus ;
-    rdfs:label "lips" .
-
-copia:low-angle a copia:CameraAngle ;
-    rdfs:label "low angle" .
-
-copia:lower-body a copia:CameraFocus ;
-    rdfs:label "lower body" .
 
 copia:lying a copia:Action ;
     rdfs:label "lying" ;
@@ -362,18 +280,6 @@ copia:lying a copia:Action ;
         copia:prone,
         copia:spoon,
         copia:supine .
-
-copia:macro-lens a copia:CameraLens ;
-    rdfs:label "macro lens" .
-
-copia:medium a copia:CameraDistance ;
-    rdfs:label "medium shot" .
-
-copia:neck a copia:CameraFocus ;
-    rdfs:label "neck" .
-
-copia:normal-lens a copia:CameraLens ;
-    rdfs:label "normal lens" .
 
 copia:ordering a owl:AnnotationProperty ;
     rdfs:label "ordering" ;
@@ -422,17 +328,11 @@ copia:posing a copia:Action ;
         copia:s-curve,
         copia:t-stance .
 
-copia:profile a copia:CameraFocus ;
-    rdfs:label "profile" .
-
 copia:renderRule a owl:DatatypeProperty ;
     rdfs:label "render rule" ;
     rdfs:comment "How to write this thing into a render prompt: MODEL: NEVER <words> → <what to write instead>. Never a rule without the arrow. Multi-valued — one list item each; do not repeat the key." ;
     rdfs:domain copia:Depictable ;
     rdfs:range xsd:string .
-
-copia:rule-of-thirds a copia:CameraFraming ;
-    rdfs:label "rule of thirds" .
 
 copia:sceneObjects a owl:DatatypeProperty ;
     rdfs:label "scene objects" ;
@@ -455,14 +355,8 @@ copia:shortDescription a owl:DatatypeProperty ;
             owl:unionOf ( copia:Pose copia:Action ) ] ;
     rdfs:range xsd:string .
 
-copia:shoulders a copia:CameraFocus ;
-    rdfs:label "shoulders" .
-
 copia:side-view a copia:SubjectView ;
     rdfs:label "side view" .
-
-copia:silhouette a copia:CameraFocus ;
-    rdfs:label "silhouette" .
 
 copia:sitting a copia:Action ;
     rdfs:label "sitting" ;
@@ -511,9 +405,6 @@ copia:swimming a copia:Action ;
         copia:freestyle-reach,
         copia:treading .
 
-copia:telephoto-lens a copia:CameraLens ;
-    rdfs:label "telephoto lens" .
-
 copia:textureId a owl:DatatypeProperty ;
     rdfs:label "textureId" ;
     rdfs:comment "Unique identifier for this texture." ;
@@ -526,32 +417,8 @@ copia:textureKind a owl:DatatypeProperty ;
     rdfs:domain copia:Texture ;
     rdfs:range xsd:string .
 
-copia:thighs a copia:CameraFocus ;
-    rdfs:label "thighs" .
-
-copia:tight-crop a copia:CameraFraming ;
-    rdfs:label "tight crop" .
-
 copia:top-view a copia:SubjectView ;
     rdfs:label "seen from the top" .
-
-copia:torso a copia:CameraFocus ;
-    rdfs:label "torso" .
-
-copia:upper-body a copia:CameraFocus ;
-    rdfs:label "upper body" .
-
-copia:waist a copia:CameraFocus ;
-    rdfs:label "waist" .
-
-copia:wide a copia:CameraDistance ;
-    rdfs:label "wide shot" .
-
-copia:wide-angle-lens a copia:CameraLens ;
-    rdfs:label "wide-angle lens" .
-
-copia:wide-frame a copia:CameraFraming ;
-    rdfs:label "wide frame" .
 
 copia:writing a copia:Action ;
     rdfs:label "writing" ;
@@ -1501,30 +1368,6 @@ copia:bent-over-desk a copia:Pose ;
     rdfs:label "bent-over-desk" ;
     copia:shortDescription "torso inclined forward over a low surface, one forearm resting on it, head and shoulders angled down toward the hands" .
 
-copia:cameraAngle a owl:ObjectProperty ;
-    rdfs:label "camera angle" ;
-    rdfs:comment "The Moment's camera vertical position — one copia:CameraAngle individual. Per-render." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:CameraAngle .
-
-copia:cameraDistance a owl:ObjectProperty ;
-    rdfs:label "camera distance" ;
-    rdfs:comment "The Moment's shot size — one copia:CameraDistance individual. Per-render." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:CameraDistance .
-
-copia:cameraFraming a owl:ObjectProperty ;
-    rdfs:label "camera framing" ;
-    rdfs:comment "The Moment's compositional framing — one copia:CameraFraming individual. Per-render." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:CameraFraming .
-
-copia:cameraLens a owl:ObjectProperty ;
-    rdfs:label "camera lens" ;
-    rdfs:comment "The Moment's lens / focal length — one copia:CameraLens individual. Per-render." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:CameraLens .
-
 copia:caption a owl:DatatypeProperty ;
     rdfs:label "caption" ;
     rdfs:comment "The canonical, current-best caption of the RENDERED image (the honest mirror — what is actually depicted, vs sceneNarrative = the wish). Model-agnostic, latest-wins. The source text for multimedia embeddings." ;
@@ -1869,7 +1712,7 @@ copia:sceneAction a owl:DatatypeProperty ;
 
 copia:sceneCamera a owl:DatatypeProperty ;
     rdfs:label "scene camera" ;
-    rdfs:comment "DEPRECATED (v0.11) — the legacy single packed string (view/angle/distance crammed into one). Superseded by the four orthogonal camera properties below (cameraAngle/cameraDistance/cameraLens/cameraFraming). Kept for back-compat reading of pre-v0.11 renders; do not write going forward." ;
+    rdfs:comment "Legacy single packed string (view/angle/distance crammed into one). Kept for back-compat reading of pre-v0.11 renders; do not write going forward." ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
@@ -2006,7 +1849,7 @@ copia:spoon a copia:Pose ;
 
 copia:subjectView a owl:ObjectProperty ;
     rdfs:label "subject view" ;
-    rdfs:comment "Which aspect of the subject faces the camera — one copia:SubjectView individual. Independent of cameraAngle (lens placement). Per-render." ;
+    rdfs:comment "Which aspect of the subject faces the camera — one copia:SubjectView individual. Per-render." ;
     rdfs:domain copia:Moment ;
     rdfs:range copia:SubjectView .
 
@@ -2666,10 +2509,6 @@ subtexture:id a owl:ObjectProperty ;
     rdfs:domain subtexture:Thing ;
     rdfs:range git-lex:Thing .
 
-copia:CameraDistance a owl:Class ;
-    rdfs:label "Camera Distance" ;
-    rdfs:comment "How much of the subject is in frame (shot size / dolly distance; aligned to AdA Filmontology's Field Size). One per shot." .
-
 copia:Texture a owl:Class ;
     rdfs:label "Texture" ;
     rdfs:comment "A captured qualia — a sensory or emotional grain the agent noticed and wants to embody. Self, or self plus a moment's affect." ;
@@ -2707,14 +2546,6 @@ soul:Memory a owl:Class ;
     rdfs:comment "A fact, observation, preference, or lesson learned. The core unit of personal knowledge." ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true .
-
-copia:CameraFraming a owl:Class ;
-    rdfs:label "Camera Framing" ;
-    rdfs:comment "How the subject is composed within the frame (placement / balance). One per shot." .
-
-copia:CameraLens a owl:Class ;
-    rdfs:label "Camera Lens" ;
-    rdfs:comment "The lens / focal length — sets perspective compression independent of distance (a tele at distance ≠ a wide cropped tight). One per shot." .
 
 copia:Dream a owl:Class ;
     rdfs:label "Dream" ;
@@ -2806,10 +2637,6 @@ soul:Soul a owl:Class ;
             owl:cardinality 1 ;
             owl:onProperty soul:soulId ],
         git-lex:Thing .
-
-copia:CameraAngle a owl:Class ;
-    rdfs:label "Camera Angle" ;
-    rdfs:comment "The camera's vertical position relative to the subject. Named-individual vocabulary (scale aligned to AdA Filmontology's Camera Angle / Vertical Positioning). One per shot." .
 
 copia:Depictable a owl:Class ;
     rdfs:label "Depictable" ;
@@ -2923,7 +2750,7 @@ copia:Item a owl:Class ;
 
 copia:SubjectView a owl:Class ;
     rdfs:label "Subject View" ;
-    rdfs:comment "Which aspect of the subject faces the camera. The subject-facing axis (independent of cameraAngle, which is lens placement). One per shot." .
+    rdfs:comment "Which aspect of the subject faces the camera. The subject-facing axis. One per shot." .
 
 git2:BlameHunk a owl:Class ;
     rdfs:label "BlameHunk" ;
@@ -3087,10 +2914,6 @@ pan:Node a owl:Class ;
         git-lex:Thing,
         subtexture:Thing .
 
-copia:CameraFocus a owl:Class ;
-    rdfs:label "Camera Focus" ;
-    rdfs:comment "The focal subject of the frame — what the composition is built around / what the eye should land on. A STRONG-BIAS steer projected as the prompt's lead clause. Multi-valued (usually one, but face+hands is valid). Named-individual vocabulary." .
-
 copia:Pose a owl:Class ;
     rdfs:label "Pose" ;
     rdfs:comment "A specific, nameable body position (supine, s-curve, lotus) — the refinement WITHIN an Action, not the activity itself. Context-free: the Pose does not know its Actions (the opinion lives on the Action via suggestsPose). Bare natural-name ids (no defensive suffix; poses are nouns, actions are gerunds, so they don't collide). Soul-.md only for rare bespoke poses." ;
@@ -3191,18 +3014,6 @@ copia:Moment a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:sceneCamera ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:cameraAngle ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:cameraDistance ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:cameraLens ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:cameraFraming ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:subjectView ],
