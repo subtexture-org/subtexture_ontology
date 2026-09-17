@@ -1,5 +1,5 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@f084851
+# source: subtexture 0.1.0 subtexture@ef0db5f
 # source: git-lex 0.18.1 git-lex-kit-base@7b25e4c
 # source: fm 0.1.0 git-lex-kit-base@7b25e4c
 # source: md 0.2 git-lex-kit-base@7b25e4c
@@ -8,7 +8,7 @@
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
 # source: copia 0.36.0 git-lex-kit-copia@3fe4163
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
-# source: pan 0.4.5 git-lex-kit-pan@4077ce5
+# source: pan 0.4.5 git-lex-kit-pan@f7e7352
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
