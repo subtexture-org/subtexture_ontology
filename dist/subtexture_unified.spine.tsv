@@ -1,10 +1,10 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@7d07e54
-# source: git-lex 0.18.0 git-lex-kit-base@655f949
-# source: fm 0.1.0 git-lex-kit-base@655f949
-# source: md 0.2 git-lex-kit-base@655f949
-# source: git 0.3.0 git-lex-kit-base@655f949
-# source: git2 0.3.0 git-lex-kit-base@655f949
+# source: subtexture 0.1.0 subtexture@dbde36a
+# source: git-lex 0.18.1 git-lex-kit-base@7b25e4c
+# source: fm 0.1.0 git-lex-kit-base@7b25e4c
+# source: md 0.2 git-lex-kit-base@7b25e4c
+# source: git 0.3.0 git-lex-kit-base@7b25e4c
+# source: git2 0.3.0 git-lex-kit-base@7b25e4c
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
 # source: copia 0.36.0 git-lex-kit-copia@3fe4163
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
@@ -30,7 +30,7 @@
 <ontology/copia>	owl:versionInfo	"0.36.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
-<ontology/git-lex/>	owl:versionInfo	"0.18.0"
+<ontology/git-lex/>	owl:versionInfo	"0.18.1"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
 <ontology/pan>	owl:versionInfo	"0.4.4"
@@ -891,9 +891,6 @@ git-lex:Note	rdfs:subClassOf	git-lex:Thing
 git-lex:Repo	rdf:type	owl:Class
 git-lex:Repo	rdfs:label	"Repo"
 git-lex:Repo	rdfs:subClassOf	git2:Repository
-git-lex:Set	rdf:type	owl:Class
-git-lex:Set	rdfs:label	"Set"
-git-lex:Set	rdfs:subClassOf	git-lex:Thing
 git-lex:Skill	git-lex:foldered	"true"^^xsd:boolean
 git-lex:Skill	rdf:type	owl:Class
 git-lex:Skill	rdfs:label	"Skill"
@@ -977,10 +974,6 @@ git-lex:kitManaged	rdfs:range	xsd:boolean
 git-lex:md	owl:versionInfo	"0.2"
 git-lex:md	rdf:type	owl:Ontology
 git-lex:md	rdfs:label	"git-lex Markdown Ontology"
-git-lex:member	rdf:type	owl:ObjectProperty
-git-lex:member	rdfs:domain	git-lex:Set
-git-lex:member	rdfs:label	"member"
-git-lex:member	rdfs:range	git-lex:Thing
 git-lex:name	rdf:type	owl:DatatypeProperty
 git-lex:name	rdfs:label	"name"
 git-lex:name	rdfs:range	xsd:string
