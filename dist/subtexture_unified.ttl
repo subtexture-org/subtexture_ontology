@@ -18,7 +18,7 @@
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
     owl:imports soul: ;
-    owl:versionInfo "0.39.0" .
+    owl:versionInfo "0.40.0" .
 
 copia:ScenarioTake a owl:Class ;
     rdfs:label "ScenarioTake" ;
@@ -188,18 +188,6 @@ copia:genLoras a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     copia:ordering "seq" .
 
-copia:groupDepictedBy a owl:DatatypeProperty ;
-    rdfs:label "group depicted by" ;
-    rdfs:comment "URL or path to a cover/representative render for this group." ;
-    rdfs:domain copia:Group ;
-    rdfs:range xsd:string .
-
-copia:groupTitle a owl:DatatypeProperty ;
-    rdfs:label "group title" ;
-    rdfs:comment "Human-facing title of the group." ;
-    rdfs:domain copia:Group ;
-    rdfs:range xsd:string .
-
 copia:inPlaceId a owl:ObjectProperty ;
     rdfs:label "in place id" ;
     rdfs:comment "The Place this item sits in (for ambient props). Joined by placeId." ;
@@ -208,18 +196,16 @@ copia:inPlaceId a owl:ObjectProperty ;
 
 copia:inSequenceId a owl:ObjectProperty ;
     rdfs:label "in sequence id" ;
-    rdfs:comment "A Sequence (ordered Group) this Moment belongs to. Multi-valued — one YAML list item per Sequence; do not repeat the key. Joined by the sequence's id. Kind-specific narrowing of copia:inGroupId — use when the writer knows the target is a Sequence. Members SHOULD also declare copia:sequence for the ordinal position." ;
+    rdfs:comment "A Sequence this Moment belongs to. Multi-valued — one YAML list item per Sequence; do not repeat the key. Joined by the sequence's id. Members SHOULD also declare copia:sequence for the ordinal position." ;
     rdfs:domain copia:Moment ;
     rdfs:range copia:Sequence ;
-    rdfs:subPropertyOf copia:inGroupId ;
     copia:ordering "bag" .
 
 copia:inSetId a owl:ObjectProperty ;
     rdfs:label "in set id" ;
-    rdfs:comment "A Set (unordered Group) this Moment belongs to. Multi-valued — one YAML list item per Set; do not repeat the key. Joined by the set's id. Kind-specific narrowing of copia:inGroupId — use when the writer knows the target is a Set." ;
+    rdfs:comment "A Set this Moment belongs to. Multi-valued — one YAML list item per Set; do not repeat the key. Joined by the set's id." ;
     rdfs:domain copia:Moment ;
     rdfs:range copia:Set ;
-    rdfs:subPropertyOf copia:inGroupId ;
     copia:ordering "bag" .
 
 copia:includesItemId a owl:ObjectProperty ;
@@ -1284,11 +1270,6 @@ soul:visualSignature a owl:DatatypeProperty ;
     rdfs:comment "The foundational vocabulary for the Subtexture ecosystem, defining the universal concepts of Thing, Set, and Sequence." ;
     owl:versionInfo "0.1.0" .
 
-subtexture:Sequence a owl:Class ;
-    rdfs:label "Sequence" ;
-    rdfs:comment "An ordered collection of Things." ;
-    rdfs:subClassOf subtexture:Thing .
-
 copia:AffordanceValue a rdfs:Datatype ;
     owl:oneOf ( "wearable" "holdable" "prop" ) .
 
@@ -2165,6 +2146,11 @@ soul:soulId a owl:DatatypeProperty ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
+subtexture:Sequence a owl:Class ;
+    rdfs:label "Sequence" ;
+    rdfs:comment "An ordered collection of Things." ;
+    rdfs:subClassOf subtexture:Thing .
+
 subtexture:updatedDate a owl:DatatypeProperty ;
     rdfs:label "updatedDate" ;
     rdfs:comment "When this entity was last updated, ISO-8601 with offset." ;
@@ -2197,8 +2183,8 @@ copia:Sequence a owl:Class ;
             owl:cardinality 1 ;
             owl:onProperty copia:sequenceId ],
         rdf:Seq,
-        copia:Group,
-        git-lex:Thing ;
+        git-lex:Thing,
+        subtexture:Sequence ;
     git-lex:foldered true .
 
 copia:contrapposto a copia:Pose ;
@@ -2216,13 +2202,6 @@ copia:h-stance a copia:Pose ;
 copia:hip-pop a copia:Pose ;
     rdfs:label "hip-pop" ;
     copia:shortDescription "weight thrown onto one leg, the hip pushed sharply out to that side, a strong lateral lean" .
-
-copia:inGroupId a owl:ObjectProperty ;
-    rdfs:label "in group id" ;
-    rdfs:comment "A Group (Set or Sequence) this Moment belongs to. Multi-valued — one YAML list item per Group; do not repeat the key. Joined by the group's id. Membership lives on the Moment (self-join) so a Group owns no member list. THE generic predicate — for kind-known writes use copia:inSetId / copia:inSequenceId (both rdfs:subPropertyOf inGroup, so reasoning still resolves to inGroup)." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:Group ;
-    copia:ordering "bag" .
 
 copia:leg-extension a copia:Pose ;
     rdfs:label "leg-extension" ;
@@ -2373,7 +2352,6 @@ copia:Set a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty copia:setId ],
-        copia:Group,
         git-lex:Thing,
         subtexture:Set ;
     git-lex:foldered true .
@@ -2509,11 +2487,6 @@ copia:Dream a owl:Class ;
             owl:onProperty copia:fromSoulDay ],
         git-lex:Thing ;
     git-lex:foldered true .
-
-copia:Group a owl:Class ;
-    rdfs:label "Group" ;
-    rdfs:comment "abstract — authored as a concrete Set or Sequence, never a bare Group. A named gathering of Moments; members self-join via copia:inGroupId (generic) or copia:inSetId / copia:inSequenceId (kind-specific). Holds the shared non-identity group properties; identity is own-name per concrete class (setId / sequenceId), because a foldered class's identity property derives from ITS name, never inherited (v0.27, the identity law)." ;
-    rdfs:subClassOf git-lex:Thing .
 
 git2:IndexEntry a owl:Class ;
     rdfs:label "IndexEntry" ;

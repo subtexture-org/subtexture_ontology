@@ -1,12 +1,12 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@8abd017
+# source: subtexture 0.1.0 subtexture@c4af1aa
 # source: git-lex 0.18.1 git-lex-kit-base@6fa142b
 # source: fm 0.1.0 git-lex-kit-base@6fa142b
 # source: md 0.2 git-lex-kit-base@6fa142b
 # source: git 0.3.0 git-lex-kit-base@6fa142b
 # source: git2 0.3.0 git-lex-kit-base@6fa142b
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
-# source: copia 0.39.0 git-lex-kit-copia@4ca1cb9
+# source: copia 0.40.0 git-lex-kit-copia@61eb00e
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
 # source: pan 0.4.7 git-lex-kit-pan@3af666e
 @base <https://repolex.ai/>
@@ -27,7 +27,7 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.39.0"
+<ontology/copia>	owl:versionInfo	"0.40.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
 <ontology/git-lex/>	owl:versionInfo	"0.18.1"
@@ -68,9 +68,6 @@ copia:FamiliarLookNote	git-lex:foldered	"true"^^xsd:boolean
 copia:FamiliarLookNote	rdf:type	owl:Class
 copia:FamiliarLookNote	rdfs:label	"FamiliarLookNote"
 copia:FamiliarLookNote	rdfs:subClassOf	git-lex:Thing
-copia:Group	rdf:type	owl:Class
-copia:Group	rdfs:label	"Group"
-copia:Group	rdfs:subClassOf	git-lex:Thing
 copia:Item	git-lex:foldered	"true"^^xsd:boolean
 copia:Item	rdf:type	owl:Class
 copia:Item	rdfs:label	"Item"
@@ -107,13 +104,12 @@ copia:ScenarioTake	rdfs:subClassOf	git-lex:Thing
 copia:Sequence	git-lex:foldered	"true"^^xsd:boolean
 copia:Sequence	rdf:type	owl:Class
 copia:Sequence	rdfs:label	"Sequence"
-copia:Sequence	rdfs:subClassOf	copia:Group
 copia:Sequence	rdfs:subClassOf	git-lex:Thing
 copia:Sequence	rdfs:subClassOf	rdf:Seq
+copia:Sequence	rdfs:subClassOf	subtexture:Sequence
 copia:Set	git-lex:foldered	"true"^^xsd:boolean
 copia:Set	rdf:type	owl:Class
 copia:Set	rdfs:label	"Set"
-copia:Set	rdfs:subClassOf	copia:Group
 copia:Set	rdfs:subClassOf	git-lex:Thing
 copia:Set	rdfs:subClassOf	subtexture:Set
 copia:Shotlist	git-lex:foldered	"true"^^xsd:boolean
@@ -290,14 +286,6 @@ copia:gitBranch	rdf:type	owl:DatatypeProperty
 copia:gitBranch	rdfs:domain	copia:Moment
 copia:gitBranch	rdfs:label	"git branch"
 copia:gitBranch	rdfs:range	xsd:string
-copia:groupDepictedBy	rdf:type	owl:DatatypeProperty
-copia:groupDepictedBy	rdfs:domain	copia:Group
-copia:groupDepictedBy	rdfs:label	"group depicted by"
-copia:groupDepictedBy	rdfs:range	xsd:string
-copia:groupTitle	rdf:type	owl:DatatypeProperty
-copia:groupTitle	rdfs:domain	copia:Group
-copia:groupTitle	rdfs:label	"group title"
-copia:groupTitle	rdfs:range	xsd:string
 copia:h-stance	copia:shortDescription	"feet planted apart and parallel, weight even between them, a square symmetric base"
 copia:h-stance	rdf:type	copia:Pose
 copia:h-stance	rdfs:label	"h-stance"
@@ -315,11 +303,6 @@ copia:human	rdf:type	owl:DatatypeProperty
 copia:human	rdfs:domain	copia:Moment
 copia:human	rdfs:label	"human"
 copia:human	rdfs:range	xsd:string
-copia:inGroupId	copia:ordering	"bag"
-copia:inGroupId	rdf:type	owl:ObjectProperty
-copia:inGroupId	rdfs:domain	copia:Moment
-copia:inGroupId	rdfs:label	"in group id"
-copia:inGroupId	rdfs:range	copia:Group
 copia:inPlaceId	rdf:type	owl:ObjectProperty
 copia:inPlaceId	rdfs:domain	copia:Item
 copia:inPlaceId	rdfs:label	"in place id"
@@ -329,13 +312,11 @@ copia:inSequenceId	rdf:type	owl:ObjectProperty
 copia:inSequenceId	rdfs:domain	copia:Moment
 copia:inSequenceId	rdfs:label	"in sequence id"
 copia:inSequenceId	rdfs:range	copia:Sequence
-copia:inSequenceId	rdfs:subPropertyOf	copia:inGroupId
 copia:inSetId	copia:ordering	"bag"
 copia:inSetId	rdf:type	owl:ObjectProperty
 copia:inSetId	rdfs:domain	copia:Moment
 copia:inSetId	rdfs:label	"in set id"
 copia:inSetId	rdfs:range	copia:Set
-copia:inSetId	rdfs:subPropertyOf	copia:inGroupId
 copia:includesItemId	rdf:type	owl:ObjectProperty
 copia:includesItemId	rdfs:domain	copia:Outfit
 copia:includesItemId	rdfs:label	"includes item id"
