@@ -1,12 +1,12 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@4fcfc88
+# source: subtexture 0.1.0 subtexture@8abd017
 # source: git-lex 0.18.1 git-lex-kit-base@6fa142b
 # source: fm 0.1.0 git-lex-kit-base@6fa142b
 # source: md 0.2 git-lex-kit-base@6fa142b
 # source: git 0.3.0 git-lex-kit-base@6fa142b
 # source: git2 0.3.0 git-lex-kit-base@6fa142b
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
-# source: copia 0.37.0 git-lex-kit-copia@f301b90
+# source: copia 0.38.0 git-lex-kit-copia@490b6cc
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
 # source: pan 0.4.7 git-lex-kit-pan@3af666e
 @base <https://repolex.ai/>
@@ -27,7 +27,7 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.37.0"
+<ontology/copia>	owl:versionInfo	"0.38.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
 <ontology/git-lex/>	owl:versionInfo	"0.18.1"
@@ -96,9 +96,6 @@ copia:Place	rdfs:subClassOf	git-lex:Thing
 copia:Pose	rdf:type	owl:Class
 copia:Pose	rdfs:label	"Pose"
 copia:Pose	rdfs:subClassOf	git-lex:Thing
-copia:Sam3Region	rdf:type	owl:Class
-copia:Sam3Region	rdfs:label	"Sam3Region"
-copia:Sam3Region	rdfs:subClassOf	git-lex:Thing
 copia:Scenario	git-lex:foldered	"true"^^xsd:boolean
 copia:Scenario	rdf:type	owl:Class
 copia:Scenario	rdfs:label	"Scenario"
@@ -319,11 +316,6 @@ copia:h-stance	rdfs:label	"h-stance"
 copia:hand-on-page	copia:shortDescription	"upright at a surface, one hand poised low and forward at the surface, the other steadying, shoulders square"
 copia:hand-on-page	rdf:type	copia:Pose
 copia:hand-on-page	rdfs:label	"hand-on-page"
-copia:hasRegionId	copia:ordering	"bag"
-copia:hasRegionId	rdf:type	owl:ObjectProperty
-copia:hasRegionId	rdfs:domain	copia:Moment
-copia:hasRegionId	rdfs:label	"has region id"
-copia:hasRegionId	rdfs:range	copia:Sam3Region
 copia:height	rdf:type	owl:DatatypeProperty
 copia:height	rdfs:domain	copia:Moment
 copia:height	rdfs:label	"height"
@@ -535,22 +527,6 @@ copia:qwenvl8bCaption	rdf:type	owl:DatatypeProperty
 copia:qwenvl8bCaption	rdfs:domain	copia:Moment
 copia:qwenvl8bCaption	rdfs:label	"qwen-vl-8b caption"
 copia:qwenvl8bCaption	rdfs:range	xsd:string
-copia:regionBbox	rdf:type	owl:DatatypeProperty
-copia:regionBbox	rdfs:domain	copia:Sam3Region
-copia:regionBbox	rdfs:label	"region bbox"
-copia:regionBbox	rdfs:range	xsd:string
-copia:regionDescriptor	rdf:type	owl:DatatypeProperty
-copia:regionDescriptor	rdfs:domain	copia:Sam3Region
-copia:regionDescriptor	rdfs:label	"region descriptor"
-copia:regionDescriptor	rdfs:range	xsd:string
-copia:regionPolygon	rdf:type	owl:DatatypeProperty
-copia:regionPolygon	rdfs:domain	copia:Sam3Region
-copia:regionPolygon	rdfs:label	"region polygon"
-copia:regionPolygon	rdfs:range	xsd:string
-copia:regionScore	rdf:type	owl:DatatypeProperty
-copia:regionScore	rdfs:domain	copia:Sam3Region
-copia:regionScore	rdfs:label	"region score"
-copia:regionScore	rdfs:range	xsd:decimal
 copia:renderPrompt	rdf:type	owl:DatatypeProperty
 copia:renderPrompt	rdfs:domain	copia:Moment
 copia:renderPrompt	rdfs:label	"render prompt"
@@ -570,10 +546,6 @@ copia:renderTimestamp	rdfs:range	xsd:dateTime
 copia:s-curve	copia:shortDescription	"spine and weight flowing in a sinuous S, hips and shoulders counter-shifted"
 copia:s-curve	rdf:type	copia:Pose
 copia:s-curve	rdfs:label	"s-curve"
-copia:sam3ExtractedAt	rdf:type	owl:DatatypeProperty
-copia:sam3ExtractedAt	rdfs:domain	copia:Moment
-copia:sam3ExtractedAt	rdfs:label	"sam3 extracted at"
-copia:sam3ExtractedAt	rdfs:range	xsd:dateTime
 copia:scenarioConcept	rdf:type	owl:DatatypeProperty
 copia:scenarioConcept	rdfs:domain	copia:Scenario
 copia:scenarioConcept	rdfs:label	"concept"

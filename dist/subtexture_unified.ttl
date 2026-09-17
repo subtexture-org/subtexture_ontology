@@ -18,7 +18,7 @@
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
     owl:imports soul: ;
-    owl:versionInfo "0.37.0" .
+    owl:versionInfo "0.38.0" .
 
 copia:ScenarioTake a owl:Class ;
     rdfs:label "ScenarioTake" ;
@@ -145,7 +145,7 @@ copia:depictedBy a owl:DatatypeProperty ;
 
 copia:depictsId a owl:ObjectProperty ;
     rdfs:label "depicts id" ;
-    rdfs:comment "A canon Thing present in this Moment's frame — a Being, Item, Outfit, or Place. Multi-valued — one YAML list item per Thing; do not repeat the key. Joined by the target's id; the kind is read from the target's rdf:type. The flat presence/retrieval layer; authored binding (who wears what) lives in the soul corpus, not here. PNG-derived pixel regions live in copia:hasRegionId (a separate channel)." ;
+    rdfs:comment "A canon Thing present in this Moment's frame — a Being, Item, Outfit, or Place. Multi-valued — one YAML list item per Thing; do not repeat the key. Joined by the target's id; the kind is read from the target's rdf:type. The flat presence/retrieval layer; authored binding (who wears what) lives in the soul corpus, not here." ;
     rdfs:domain copia:Moment ;
     rdfs:range copia:Depictable ;
     copia:ordering "bag" .
@@ -214,13 +214,6 @@ copia:groupTitle a owl:DatatypeProperty ;
     rdfs:comment "Human-facing title of the group." ;
     rdfs:domain copia:Group ;
     rdfs:range xsd:string .
-
-copia:hasRegionId a owl:ObjectProperty ;
-    rdfs:label "has region id" ;
-    rdfs:comment "A SAM3-segmented region of this Moment — PNG-derived pixel evidence. Multi-valued — one YAML list item per region; do not repeat the key. Joined by the region's id (Sam3Region:<descriptor>/<NN>). Distinct from copia:depictsId (the canon cast); writer-known split preserved at stamp time. Re-extracted in place when iris.segment evolves." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:Sam3Region ;
-    copia:ordering "bag" .
 
 copia:inPlaceId a owl:ObjectProperty ;
     rdfs:label "in place id" ;
@@ -1646,30 +1639,6 @@ copia:qwenvl8bCaption a owl:DatatypeProperty ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
-copia:regionBbox a owl:DatatypeProperty ;
-    rdfs:label "region bbox" ;
-    rdfs:comment "Bounding box 'x0,y0,x1,y1' in pixels — the cheap locator + coarse crop." ;
-    rdfs:domain copia:Sam3Region ;
-    rdfs:range xsd:string .
-
-copia:regionDescriptor a owl:DatatypeProperty ;
-    rdfs:label "region descriptor" ;
-    rdfs:comment "The singular noun this region IS (rock, hand, sky) — the SAM3 text query that found it. SINGULAR always (rock, never rocks) so corpus queries don't reconcile plurals." ;
-    rdfs:domain copia:Sam3Region ;
-    rdfs:range xsd:string .
-
-copia:regionPolygon a owl:DatatypeProperty ;
-    rdfs:label "region polygon" ;
-    rdfs:comment "Coarse vertex outline 'x0,y0;x1,y1;…' (~12-20 verts, Douglas-Peucker simplified from the SAM3 mask). Light enough for XMP; draws the outline with no disk hit. Pixel-exact work falls back to the sidecar RLE mask." ;
-    rdfs:domain copia:Sam3Region ;
-    rdfs:range xsd:string .
-
-copia:regionScore a owl:DatatypeProperty ;
-    rdfs:label "region score" ;
-    rdfs:comment "SAM3 detection/grounding confidence (0–1)." ;
-    rdfs:domain copia:Sam3Region ;
-    rdfs:range xsd:decimal .
-
 copia:renderPrompt a owl:DatatypeProperty ;
     rdfs:label "render prompt" ;
     rdfs:comment "The full assembled prompt string sent to the diffusion backend for this render. Distinct from sceneNarrative (pre-render wish-prose) and promptFragment (UI append channel)." ;
@@ -1691,12 +1660,6 @@ copia:renderTimestamp a owl:DatatypeProperty ;
 copia:s-curve a copia:Pose ;
     rdfs:label "s-curve" ;
     copia:shortDescription "spine and weight flowing in a sinuous S, hips and shoulders counter-shifted" .
-
-copia:sam3ExtractedAt a owl:DatatypeProperty ;
-    rdfs:label "sam3 extracted at" ;
-    rdfs:comment "When SAM3 region extraction last ran on this Moment. Set by `pool extract-regions` after iris.segment completes — even when zero regions were found, so 'ran but empty' is distinguishable from 'never ran.' Re-extraction tools query for marker absence or marker-before-threshold." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range xsd:dateTime .
 
 copia:scenarioConcept a owl:DatatypeProperty ;
     rdfs:label "concept" ;
@@ -2579,23 +2542,6 @@ copia:Group a owl:Class ;
     rdfs:comment "abstract — authored as a concrete Set or Sequence, never a bare Group. A named gathering of Moments; members self-join via copia:inGroupId (generic) or copia:inSetId / copia:inSequenceId (kind-specific). Holds the shared non-identity group properties; identity is own-name per concrete class (setId / sequenceId), because a foldered class's identity property derives from ITS name, never inherited (v0.27, the identity law)." ;
     rdfs:subClassOf git-lex:Thing .
 
-copia:Sam3Region a owl:Class ;
-    rdfs:label "Sam3Region" ;
-    rdfs:comment "A SAM3-segmented region of a Moment — a generic visual entity (rock, hand, sky) bound to where it lives in the pixels. Reached from a Moment via copia:hasRegionId (v0.16; was copia:depictsId pre-v0.16). Graph-only (PNG-born, no .md). Identity: Sam3Region:<descriptor>/<NN>, per-descriptor per-Moment (rock/01, rock/02). Instance segmentation — one descriptor can yield many regions." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:regionDescriptor ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:regionPolygon ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:regionBbox ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:regionScore ],
-        git-lex:Thing .
-
 git2:IndexEntry a owl:Class ;
     rdfs:label "IndexEntry" ;
     rdfs:comment "A single file at a commit (git2::IndexEntry): a full repo-relative path bound to a blob id. git-lex materializes these by reading a commit's tree into an index (read_tree over commit.tree()), giving a flat list of every file present at that commit with its full path — never the mutable staging index. The flat 'what files are here and where' view; git-lex does not model git's internal tree-object nesting." .
@@ -2858,18 +2804,6 @@ copia:FamiliarLookNote a owl:Class ;
     rdfs:label "FamiliarLookNote" ;
     rdfs:comment "The familiar's living note on one image she has deliberately viewed. Created at first look, updated at every later look. Frontmatter carries the current verdicts; the body holds the dated felt notes; git holds the history." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty copia:familiarLookNoteId ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty copia:lookMomentId ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty copia:lookImageId ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:lookBeingId ],
-        [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:lookTechnicallySound ],
         [ a owl:Restriction ;
@@ -2902,6 +2836,18 @@ copia:FamiliarLookNote a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:lookAnatomyReject ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:familiarLookNoteId ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:lookMomentId ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty copia:lookImageId ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookBeingId ],
         git-lex:Thing ;
     git-lex:foldered true .
 
@@ -3101,9 +3047,6 @@ copia:Moment a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:height ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:sam3ExtractedAt ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:chevronString ],
