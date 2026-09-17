@@ -1,14 +1,14 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@ef0db5f
-# source: git-lex 0.18.1 git-lex-kit-base@7b25e4c
-# source: fm 0.1.0 git-lex-kit-base@7b25e4c
-# source: md 0.2 git-lex-kit-base@7b25e4c
-# source: git 0.3.0 git-lex-kit-base@7b25e4c
-# source: git2 0.3.0 git-lex-kit-base@7b25e4c
+# source: subtexture 0.1.0 subtexture@765a40f
+# source: git-lex 0.18.1 git-lex-kit-base@6fa142b
+# source: fm 0.1.0 git-lex-kit-base@6fa142b
+# source: md 0.2 git-lex-kit-base@6fa142b
+# source: git 0.3.0 git-lex-kit-base@6fa142b
+# source: git2 0.3.0 git-lex-kit-base@6fa142b
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
 # source: copia 0.36.0 git-lex-kit-copia@3fe4163
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
-# source: pan 0.4.5 git-lex-kit-pan@f7e7352
+# source: pan 0.4.6 git-lex-kit-pan@156024e
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -33,7 +33,7 @@
 <ontology/git-lex/>	owl:versionInfo	"0.18.1"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
-<ontology/pan>	owl:versionInfo	"0.4.5"
+<ontology/pan>	owl:versionInfo	"0.4.6"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
 <ontology/ravel>	owl:versionInfo	"0.2.0"
