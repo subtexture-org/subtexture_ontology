@@ -940,9 +940,19 @@ git-lex:version a owl:DatatypeProperty ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
     owl:versionInfo "0.4.7" .
 
+pan:AudioSet a owl:Class ;
+    rdfs:label "AudioSet" ;
+    rdfs:comment "Stub: an unordered set of Pan media holding only audio; not yet implemented — no pan:Audio media class exists yet and nothing writes one." ;
+    rdfs:subClassOf pan:MediaSet .
+
 pan:ImageSet a owl:Class ;
     rdfs:label "ImageSet" ;
     rdfs:comment "An unordered set of Pan media holding only pan:Image; its own file imagesets/<id>.xml on disk, from which the graph is rebuilt. Do not put an ordering on it." ;
+    rdfs:subClassOf pan:MediaSet .
+
+pan:VideoSet a owl:Class ;
+    rdfs:label "VideoSet" ;
+    rdfs:comment "Stub: an unordered set of Pan media holding only video; not yet implemented — no pan:Video media class exists yet and nothing writes one." ;
     rdfs:subClassOf pan:MediaSet .
 
 pan:captionData a owl:ObjectProperty ;
@@ -1946,21 +1956,6 @@ pan:Caption a owl:Class ;
             owl:onProperty pan:text ],
         pan:Node .
 
-pan:MediaSet a owl:Class ;
-    rdfs:label "MediaSet" ;
-    rdfs:comment "An unordered set of Pan media of any kind (image, audio, video) a person curates; own file on disk; no ordering." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:id ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:createdDate ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty pan:description ],
-        pan:Node,
-        subtexture:Set .
-
 pan:RatingValue a rdfs:Datatype ;
     owl:onDatatype xsd:integer ;
     owl:withRestrictions ( [ xsd:minInclusive 0 ] [ xsd:maxInclusive 5 ] ) .
@@ -2487,6 +2482,21 @@ pan:Depth a owl:Class ;
             owl:maxCardinality 1 ;
             owl:onProperty pan:height ],
         pan:Node .
+
+pan:MediaSet a owl:Class ;
+    rdfs:label "MediaSet" ;
+    rdfs:comment "An unordered set of Pan media of any kind (image, audio, video) a person curates; own file on disk; no ordering." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:id ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:createdDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:description ],
+        pan:Node,
+        subtexture:Set .
 
 pan:height a owl:DatatypeProperty ;
     rdfs:label "height" ;

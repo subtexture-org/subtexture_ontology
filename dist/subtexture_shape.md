@@ -89,6 +89,7 @@ no domain: atTurn→Turn detectionType detectorName exhibits readerName textOrig
 TextOriginValue = {authored | tool_result}
 
 ## pan 0.4.7
+AudioSet < MediaSet
 Caption < Node  text!
 Depth < Node  depthMapPath! depthMax!:decimal depthMin!:decimal
 Embedding < Node  dim!:integer vectorPath!
@@ -104,4 +105,5 @@ Region < Node  descriptor! bbox maskPath polygon score:decimal
 RegionData < Enrichment  count!:integer
 Store < Node  mediaRoot!
 Thumbnail < Node
+VideoSet < MediaSet
 RatingValue = {0..5}

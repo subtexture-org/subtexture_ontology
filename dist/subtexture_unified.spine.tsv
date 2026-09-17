@@ -1,5 +1,5 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@b87acae
+# source: subtexture 0.1.0 subtexture@4fcfc88
 # source: git-lex 0.18.1 git-lex-kit-base@6fa142b
 # source: fm 0.1.0 git-lex-kit-base@6fa142b
 # source: md 0.2 git-lex-kit-base@6fa142b
@@ -8,7 +8,7 @@
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
 # source: copia 0.37.0 git-lex-kit-copia@f301b90
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
-# source: pan 0.4.7 git-lex-kit-pan@92526f7
+# source: pan 0.4.7 git-lex-kit-pan@3af666e
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -1180,6 +1180,9 @@ md:mentions	rdfs:label	"mentions"
 md:unresolvedLink	rdf:type	owl:DatatypeProperty
 md:unresolvedLink	rdfs:label	"unresolved link"
 md:unresolvedLink	rdfs:range	xsd:string
+pan:AudioSet	rdf:type	owl:Class
+pan:AudioSet	rdfs:label	"AudioSet"
+pan:AudioSet	rdfs:subClassOf	pan:MediaSet
 pan:Caption	rdf:type	owl:Class
 pan:Caption	rdfs:label	"Caption"
 pan:Caption	rdfs:subClassOf	pan:Node
@@ -1229,6 +1232,9 @@ pan:Store	rdfs:subClassOf	pan:Node
 pan:Thumbnail	rdf:type	owl:Class
 pan:Thumbnail	rdfs:label	"Thumbnail"
 pan:Thumbnail	rdfs:subClassOf	pan:Node
+pan:VideoSet	rdf:type	owl:Class
+pan:VideoSet	rdfs:label	"VideoSet"
+pan:VideoSet	rdfs:subClassOf	pan:MediaSet
 pan:bbox	rdf:type	owl:DatatypeProperty
 pan:bbox	rdfs:domain	pan:Region
 pan:bbox	rdfs:label	"bounding box"
