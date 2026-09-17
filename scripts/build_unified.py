@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from sources import SOURCES, source_paths
 
 GL = Namespace("https://repolex.ai/ontology/git-lex/")
+ST = Namespace("https://repolex.ai/ontology/subtexture/")
 ANNOTATIONS = {RDFS.comment, GL.authoringGuidance}
 HERE = Path(__file__).resolve().parent.parent
 DIST = HERE / "dist"
@@ -75,9 +76,9 @@ def local(iri: str) -> str:
 
 
 def is_thing(g: Graph, c, seen=None) -> bool:
-    """True if c is git-lex:Thing or reaches it through any chain of rdfs:subClassOf."""
+    """True if c is subtexture:Thing, git-lex:Thing or reaches it through any chain of rdfs:subClassOf."""
     seen = seen or set()
-    if c == GL.Thing:
+    if c == GL.Thing or c == ST.Thing:
         return True
     for s in g.objects(c, RDFS.subClassOf):
         if isinstance(s, URIRef) and s not in seen:

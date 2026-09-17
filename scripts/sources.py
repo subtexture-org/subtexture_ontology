@@ -10,6 +10,7 @@ REPOS = Path.home() / "repos" / "repolex-ai"
 
 # (short name, kit repo, ttl path inside the kit repo)
 SOURCES = [
+    ("subtexture", "subtexture", "ontology/subtexture.ttl"),
     ("git-lex", "git-lex-kit-base", "ontology/git-lex/git-lex.ttl"),
     ("fm",      "git-lex-kit-base", "ontology/git-lex/fm/fm.ttl"),
     ("md",      "git-lex-kit-base", "ontology/git-lex/md/md.ttl"),

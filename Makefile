@@ -1,8 +1,11 @@
-.PHONY: build lite check
+.PHONY: build lite check site
 build:
 	uv run scripts/build_unified.py
 	uv run scripts/build_spine.py
 	uv run scripts/build_shape.py
+	uv run scripts/build_site.py
+site:
+	uv run scripts/build_site.py
 lite:
 	uv run scripts/build_unified.py --strip-annotations --out dist/lite
 check:

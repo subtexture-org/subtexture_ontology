@@ -1,15 +1,24 @@
 {
- "generated": "2026-09-09T07:00:53-07:00",
+ "generated": "2026-09-16T20:30:23-07:00",
  "generator": "subtexture_ontology/scripts/build_unified.py",
  "sources": [
+  {
+   "name": "subtexture",
+   "kit": "subtexture",
+   "path": "ontology/subtexture.ttl",
+   "ontology": "https://repolex.ai/ontology/subtexture",
+   "version": "0.1.0",
+   "commit": "7d07e54",
+   "triples": 44
+  },
   {
    "name": "git-lex",
    "kit": "git-lex-kit-base",
    "path": "ontology/git-lex/git-lex.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/",
-   "version": "0.17.0",
-   "commit": "8033723",
-   "triples": 181
+   "version": "0.18.0",
+   "commit": "655f949",
+   "triples": 190
   },
   {
    "name": "fm",
@@ -17,7 +26,7 @@
    "path": "ontology/git-lex/fm/fm.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/fm/",
    "version": "0.1.0",
-   "commit": "8033723",
+   "commit": "655f949",
    "triples": 4
   },
   {
@@ -26,7 +35,7 @@
    "path": "ontology/git-lex/md/md.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/md",
    "version": "0.2",
-   "commit": "8033723",
+   "commit": "655f949",
    "triples": 21
   },
   {
@@ -35,7 +44,7 @@
    "path": "ontology/git-lex/git/git.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/git/",
    "version": "0.3.0",
-   "commit": "8033723",
+   "commit": "655f949",
    "triples": 158
   },
   {
@@ -44,7 +53,7 @@
    "path": "ontology/git-lex/git2/git2.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/git2/",
    "version": "0.3.0",
-   "commit": "8033723",
+   "commit": "655f949",
    "triples": 205
   },
   {
@@ -53,7 +62,7 @@
    "path": "ontology/soul/soul.ttl",
    "ontology": "https://repolex.ai/ontology/soul",
    "version": "0.13.0",
-   "commit": "9c39ae0",
+   "commit": "f34ac2c",
    "triples": 253
   },
   {
@@ -61,9 +70,9 @@
    "kit": "git-lex-kit-copia",
    "path": "ontology/copia/copia.ttl",
    "ontology": "https://repolex.ai/ontology/copia",
-   "version": "0.34.0",
-   "commit": "252be77",
-   "triples": 1446
+   "version": "0.36.0",
+   "commit": "3fe4163",
+   "triples": 1437
   },
   {
    "name": "ravel",
@@ -79,12 +88,13 @@
    "kit": "git-lex-kit-pan",
    "path": "ontology/pan/pan.ttl",
    "ontology": "https://repolex.ai/ontology/pan",
-   "version": "0.3.4",
-   "commit": "caeefd1",
-   "triples": 420
+   "version": "0.4.4",
+   "commit": "a728e48",
+   "triples": 587
   }
  ],
  "prefixes": {
+  "subtexture": "https://repolex.ai/ontology/subtexture/",
   "git-lex": "https://repolex.ai/ontology/git-lex/",
   "git2": "https://repolex.ai/ontology/git-lex/git2/",
   "fm": "https://repolex.ai/ontology/git-lex/fm/",
@@ -96,10 +106,10 @@
   "pan": "https://repolex.ai/ontology/pan/"
  },
  "counts": {
-  "triples": 2751,
-  "classes": 71,
-  "properties": 300,
-  "edges": 54
+  "triples": 2962,
+  "classes": 79,
+  "properties": 312,
+  "edges": 53
  },
  "classes": {
   "copia:Action": {
@@ -134,7 +144,7 @@
    "kit": "copia",
    "name": "Being",
    "label": "Being",
-   "comment": "An agent or character. Located in a Place, may equip Items, may wear an Outfit by default.",
+   "comment": "An agent or character in the world. Carries visual and prose identity defaults.",
    "authoringGuidance": "",
    "subClassOf": [
     "copia:Depictable",
@@ -149,8 +159,6 @@
     }
    ],
    "properties": [
-    "copia:locatedInPlaceId",
-    "copia:wearsOutfitId",
     "copia:beingDepictedBy",
     "copia:beingDescription",
     "copia:beingId",
@@ -321,12 +329,12 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:fromSoulDay",
-     "minCardinality": 1
-    },
-    {
      "onProperty": "copia:dreamId",
      "cardinality": 1
+    },
+    {
+     "onProperty": "copia:fromSoulDay",
+     "minCardinality": 1
     }
    ],
    "properties": [
@@ -352,51 +360,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:lookBeingId",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookMomentId",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "copia:lookEmotiveScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookFeelsLikeBeing",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookTechnicallySound",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookStandout",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookDescription",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "copia:lookAnatomyReject",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:familiarLookNoteId",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "copia:lookImageId",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "copia:lookBeingMatchScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookTimestamp",
      "maxCardinality": 1
     },
     {
@@ -404,12 +368,56 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookSubstrate",
+     "onProperty": "copia:lookFeelsLikeBeing",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookDescription",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookEmotiveScore",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookStandout",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookBeingId",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookImageId",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "copia:lookTechnicallySound",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookTimestamp",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookBeingMatchScore",
      "maxCardinality": 1
     },
     {
      "onProperty": "copia:lookFilePath",
      "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookSubstrate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:familiarLookNoteId",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "copia:lookMomentId",
+     "cardinality": 1
     }
    ],
    "properties": [
@@ -458,8 +466,8 @@
    "comment": "A thing. Its look is its description; affordance says how it appears in a scene (wearable/holdable/prop).",
    "authoringGuidance": "",
    "subClassOf": [
-    "copia:Depictable",
-    "git-lex:Thing"
+    "git-lex:Thing",
+    "copia:Depictable"
    ],
    "foldered": true,
    "thing": true,
@@ -494,99 +502,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:renderRequest",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:aestheticTechnical",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:cameraLens",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:origin",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:earthDay",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneLocation",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneLighting",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:caption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneEnergy",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "copia:sceneNarrative",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:cameraDistance",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:qwenvl8bCaption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sharedAt",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:seed",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:gitBranch",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneStyle",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:human",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:cameraFraming",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneAction",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sourceLines",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneFraming",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:promptModel",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:genModel",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sequence",
+     "onProperty": "copia:sessionId",
      "maxCardinality": 1
     },
     {
@@ -594,19 +514,95 @@
      "maxCardinality": 1
     },
     {
+     "onProperty": "copia:genModel",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:cameraDistance",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:action",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneMedium",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:width",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneMood",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sharedAt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:aestheticTechnical",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sequence",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:earthDay",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:cameraFraming",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneCamera",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:momentId",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "copia:pixelSourceMomentId",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderTimestamp",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:qwenvl8bCaption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneAction",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneEnergy",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderPrompt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:caption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:subjectView",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:origin",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "copia:chevronString",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneExpression",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:genSteps",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:familiar",
      "maxCardinality": 1
     },
     {
@@ -618,35 +614,15 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:pose",
+     "onProperty": "copia:scenePosture",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:cameraAngle",
+     "onProperty": "copia:gitBranch",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:ernieImageAesScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:height",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sam3ExtractedAt",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:momentId",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "copia:width",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:renderPrompt",
+     "onProperty": "copia:sceneStyle",
      "maxCardinality": 1
     },
     {
@@ -654,39 +630,11 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:pixelSourceMomentId",
+     "onProperty": "copia:pose",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sceneMood",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:subjectView",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:renderTimestamp",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sessionId",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneMedium",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:qwen35vl9bCaption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:scenePosture",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneCamera",
+     "onProperty": "copia:human",
      "maxCardinality": 1
     },
     {
@@ -694,11 +642,71 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:action",
+     "onProperty": "copia:sceneFraming",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:familiar",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:ernieImageAesScore",
      "maxCardinality": 1
     },
     {
      "onProperty": "copia:soulDay",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneLocation",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:genSteps",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sam3ExtractedAt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:cameraLens",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:cameraAngle",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sourceLines",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:qwen35vl9bCaption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneLighting",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:promptModel",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneExpression",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:height",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:seed",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderRequest",
      "maxCardinality": 1
     }
    ],
@@ -768,8 +776,8 @@
    "comment": "A named, reusable bundle of Items (a 'look'/'loadout'). A convenience join — summon the set as one. A single garment needs no Outfit; it's just an Item(wearable).",
    "authoringGuidance": "\n## The look\nWhat this outfit IS — silhouette, fabric, how it moves and what it does when she does. Enough that someone who has never seen it can picture it.\n\n## Who wears it\nNot in the body. The Being goes in relatedToId, in angle brackets: <copia/Being/sylkie>. Optional, and usually absent — an outfit exists whether or not anyone is in it. Do not invent a key for this.\n\n## When it belongs\nThe hour, weather or mood this look is for, if it has one. A garment that only makes sense at the waterline should say so.\n",
    "subClassOf": [
-    "copia:Depictable",
-    "git-lex:Thing"
+    "git-lex:Thing",
+    "copia:Depictable"
    ],
    "foldered": true,
    "thing": true,
@@ -879,19 +887,19 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:regionScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:regionBbox",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "copia:regionPolygon",
      "maxCardinality": 1
     },
     {
      "onProperty": "copia:regionDescriptor",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:regionScore",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:regionBbox",
      "maxCardinality": 1
     }
    ],
@@ -941,11 +949,6 @@
    "restrictions": [
     {
      "onProperty": "git-lex:relatedToId",
-     "minQualifiedCardinality": 1,
-     "onClass": "copia:Being"
-    },
-    {
-     "onProperty": "git-lex:relatedToId",
      "qualifiedCardinality": 1,
      "onClass": "copia:Place"
     },
@@ -958,6 +961,11 @@
      "onProperty": "git-lex:relatedToId",
      "qualifiedCardinality": 1,
      "onClass": "copia:Scenario"
+    },
+    {
+     "onProperty": "git-lex:relatedToId",
+     "minQualifiedCardinality": 1,
+     "onClass": "copia:Being"
     }
    ],
    "properties": [],
@@ -996,8 +1004,9 @@
    "comment": "An UNORDERED group of Moments (a showcase, a study, a themed set). Members have no required order. Authored like Place/Item/Being/Outfit — Copia/Set/<setId>.md, body is the description. Renamed from copia:Bag at v0.16 (1ux's call) — the prior rdf:Bag superclass was symbolic-only and dropped with the rename.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing",
-    "copia:Group"
+    "copia:Group",
+    "subtexture:Set",
+    "git-lex:Thing"
    ],
    "foldered": true,
    "thing": true,
@@ -1164,6 +1173,24 @@
    ],
    "members": []
   },
+  "git-lex:Set": {
+   "iri": "https://repolex.ai/ontology/git-lex/Set",
+   "kit": "git-lex",
+   "name": "Set",
+   "label": "Set",
+   "comment": "An unordered collection of Things. Subclass it for a kit's own kind of set (pan:Photoset); do not put an ordering on it.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "git-lex:Thing"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [],
+   "properties": [
+    "git-lex:member"
+   ],
+   "members": []
+  },
   "git-lex:Skill": {
    "iri": "https://repolex.ai/ontology/git-lex/Skill",
    "kit": "git-lex",
@@ -1202,34 +1229,16 @@
    "kit": "git-lex",
    "name": "Thing",
    "label": "Thing",
-   "comment": "An entity with its own identity and lifetime, as opposed to the file that carries it. Counterpart to git-lex:File: a File is an ADDRESS (its id is a path, and dies on rename), a Thing is a LIFETIME (its id is its own, and survives moves). Authored document classes and derived graph-only classes are both Things. The universal properties — id, title, description, abstract, cue, relatedToId, dateCreated, dateUpdated, substrate, kitManaged — have this as their domain.",
+   "comment": "An entity with its own identity and lifetime, as opposed to the file that carries it. Counterpart to git-lex:File: a File is an ADDRESS (its id is a path, and dies on rename), a Thing is a LIFETIME (its id is its own, and survives moves). Authored document classes and derived graph-only classes are both Things. The universal properties — id, title, description, abstract, cue, relatedToId, createdDate, updatedDate, substrate, kitManaged — have this as their domain.",
    "authoringGuidance": "",
-   "subClassOf": [],
+   "subClassOf": [
+    "subtexture:Thing"
+   ],
    "foldered": false,
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "git-lex:dateUpdated",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:abstract",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:title",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:id",
-     "cardinality": 1
-    },
-    {
      "onProperty": "git-lex:substrate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:dateCreated",
      "maxCardinality": 1
     },
     {
@@ -1239,6 +1248,26 @@
     {
      "onProperty": "git-lex:description",
      "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "git-lex:abstract",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:updatedDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:createdDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:title",
+     "maxCardinality": 1
     }
    ],
    "properties": [
@@ -1246,21 +1275,13 @@
     "git-lex:id",
     "git-lex:relatedToId",
     "git-lex:abstract",
+    "git-lex:createdDate",
     "git-lex:cue",
-    "git-lex:dateCreated",
-    "git-lex:dateUpdated",
     "git-lex:description",
     "git-lex:kitManaged",
     "git-lex:substrate",
     "git-lex:title",
-    "pan:count",
-    "pan:height",
-    "pan:model",
-    "pan:path",
-    "pan:precision",
-    "pan:producedDate",
-    "pan:provider",
-    "pan:width"
+    "git-lex:updatedDate"
    ],
    "members": []
   },
@@ -1630,17 +1651,21 @@
    "comment": "One model's whole answer about an image, verbatim (pan:text). Several per image is normal — one per model, all kept. Re-captioning with the same model replaces that model's record.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "foldered": false,
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:text",
+     "onProperty": "git-lex:id",
      "cardinality": 1
     },
     {
      "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:text",
      "cardinality": 1
     },
     {
@@ -1661,17 +1686,21 @@
    "comment": "A vector embedding: which model, what dimension, where the vector file is. The vector itself is never a graph literal.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "foldered": false,
    "thing": true,
    "restrictions": [
     {
+     "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:dim",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:model",
+     "onProperty": "git-lex:id",
      "cardinality": 1
     },
     {
@@ -1694,24 +1723,24 @@
    "kit": "pan",
    "name": "Enrichment",
    "label": "Enrichment",
-   "comment": "A reference to one stage's output file for one media object: which model, where the file is, how many items, when produced. The image's own index of what exists for it.",
+   "comment": "A reference to one stage's output file for one media object: which model, where the file is, when produced, and (pan:item) the records it holds. The image's own index of what exists for it.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "foldered": false,
    "thing": true,
    "restrictions": [
     {
+     "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:count",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:model",
+     "onProperty": "git-lex:id",
      "cardinality": 1
     },
     {
@@ -1719,7 +1748,9 @@
      "cardinality": 1
     }
    ],
-   "properties": [],
+   "properties": [
+    "pan:item"
+   ],
    "members": []
   },
   "pan:Image": {
@@ -1736,9 +1767,7 @@
    "thing": true,
    "restrictions": [],
    "properties": [
-    "pan:pose",
     "pan:poseData",
-    "pan:region",
     "pan:regionData",
     "pan:sceneAction",
     "pan:sceneCamera",
@@ -1756,6 +1785,58 @@
    ],
    "members": []
   },
+  "pan:Instance": {
+   "iri": "https://repolex.ai/ontology/pan/Instance",
+   "kit": "pan",
+   "name": "Instance",
+   "label": "Instance",
+   "comment": "One pand deployment: its primary graph, an optional pan-ui cache graph, its storage root, its mode and its port. Written by pand at start; never authored.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "pan:Node"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [
+    {
+     "onProperty": "pan:localGraph",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:primaryGraph",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:fsRoot",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:listenPort",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:sourceFormat",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:instanceMode",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "git-lex:id",
+     "cardinality": 1
+    }
+   ],
+   "properties": [
+    "pan:fsRoot",
+    "pan:instanceMode",
+    "pan:listenPort",
+    "pan:localGraph",
+    "pan:primaryGraph",
+    "pan:sourceFormat"
+   ],
+   "members": []
+  },
   "pan:Media": {
    "iri": "https://repolex.ai/ontology/pan/Media",
    "kit": "pan",
@@ -1764,58 +1845,138 @@
    "comment": "A stored media object. Pan's facts and the producer's copia block ride in its XMP; everything it arrived with is kept. IRI <pan/Image/id>.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "foldered": false,
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:width",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "pan:thumbnail",
      "maxCardinality": 1
     },
     {
-     "onProperty": "git-lex:dateCreated",
+     "onProperty": "pan:mediaType",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:mediaPath",
+     "onProperty": "git-lex:id",
      "cardinality": 1
-    },
-    {
-     "onProperty": "pan:readyDate",
-     "maxCardinality": 1
     },
     {
      "onProperty": "pan:height",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:caption",
+     "onProperty": "pan:isRejected",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:mediaType",
+     "onProperty": "pan:rating",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:width",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:mediaPath",
      "cardinality": 1
+    },
+    {
+     "onProperty": "pan:sourceFile",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "git-lex:createdDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:isPicked",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:readyDate",
+     "maxCardinality": 1
     }
    ],
    "properties": [
     "pan:captionData",
-    "pan:captionItem",
-    "pan:embedding",
     "pan:relatedToId",
     "pan:thumbnail",
     "pan:vectorData",
-    "pan:importedFrom",
+    "pan:isPicked",
+    "pan:isRejected",
     "pan:longDescription",
     "pan:mediaPath",
     "pan:mediaType",
+    "pan:rating",
     "pan:readyDate",
-    "pan:shortDescription"
+    "pan:shortDescription",
+    "pan:sourceFile"
    ],
+   "members": []
+  },
+  "pan:Node": {
+   "iri": "https://repolex.ai/ontology/pan/Node",
+   "kit": "pan",
+   "name": "Node",
+   "label": "Node",
+   "comment": "Abstract root entity for the Pan media store; sits under subtexture:Thing.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "git-lex:Thing",
+    "subtexture:Thing"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [
+    {
+     "onProperty": "git-lex:id",
+     "cardinality": 1
+    }
+   ],
+   "properties": [
+    "pan:id",
+    "pan:createdDate",
+    "pan:description",
+    "pan:height",
+    "pan:model",
+    "pan:path",
+    "pan:precision",
+    "pan:producedDate",
+    "pan:provider",
+    "pan:width"
+   ],
+   "members": []
+  },
+  "pan:Photoset": {
+   "iri": "https://repolex.ai/ontology/pan/Photoset",
+   "kit": "pan",
+   "name": "Photoset",
+   "label": "Photoset",
+   "comment": "An unordered set of Pan media a person curates; its own file photosets/<id>.xml on disk, from which the graph is rebuilt. Do not put an ordering on it.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "pan:Node",
+    "subtexture:Set"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [
+    {
+     "onProperty": "git-lex:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "git-lex:createdDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "git-lex:description",
+     "maxCardinality": 1
+    }
+   ],
+   "properties": [],
    "members": []
   },
   "pan:Pose": {
@@ -1826,11 +1987,19 @@
    "comment": "One detected body pose: a skeleton of keypoints for one figure.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "foldered": false,
    "thing": true,
    "restrictions": [
+    {
+     "onProperty": "git-lex:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:overlayPath",
+     "maxCardinality": 1
+    },
     {
      "onProperty": "pan:keypoints",
      "cardinality": 1
@@ -1838,10 +2007,6 @@
     {
      "onProperty": "pan:model",
      "cardinality": 1
-    },
-    {
-     "onProperty": "pan:overlayPath",
-     "maxCardinality": 1
     },
     {
      "onProperty": "pan:producedDate",
@@ -1862,17 +2027,13 @@
    "comment": "One segmented region: an outline around one detected thing, with the model's own word for it in pan:descriptor.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "foldered": false,
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:descriptor",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:polygon",
+     "onProperty": "pan:maskPath",
      "maxCardinality": 1
     },
     {
@@ -1880,7 +2041,19 @@
      "cardinality": 1
     },
     {
+     "onProperty": "pan:bbox",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:polygon",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:descriptor",
      "cardinality": 1
     },
     {
@@ -1888,12 +2061,8 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:bbox",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:maskPath",
-     "maxCardinality": 1
+     "onProperty": "git-lex:id",
+     "cardinality": 1
     }
    ],
    "properties": [
@@ -1905,6 +2074,29 @@
    ],
    "members": []
   },
+  "pan:RegionData": {
+   "iri": "https://repolex.ai/ontology/pan/RegionData",
+   "kit": "pan",
+   "name": "RegionData",
+   "label": "Region data",
+   "comment": "The reference to one segmentation run's file of regions; the only reference that carries a count.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "pan:Enrichment"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [
+    {
+     "onProperty": "pan:count",
+     "cardinality": 1
+    }
+   ],
+   "properties": [
+    "pan:count"
+   ],
+   "members": []
+  },
   "pan:Store": {
    "iri": "https://repolex.ai/ontology/pan/Store",
    "kit": "pan",
@@ -1913,13 +2105,17 @@
    "comment": "One Pan store: the .pan directory of one soul or one bare store directory. Written by pand at open; never authored.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "foldered": false,
    "thing": true,
    "restrictions": [
     {
      "onProperty": "pan:mediaRoot",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "git-lex:id",
      "cardinality": 1
     }
    ],
@@ -1936,21 +2132,25 @@
    "comment": "A reduced-size rendition Pan generated from the media.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "foldered": false,
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:producedDate",
-     "cardinality": 1
-    },
-    {
      "onProperty": "pan:width",
      "cardinality": 1
     },
     {
+     "onProperty": "git-lex:id",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:path",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
@@ -2172,6 +2372,62 @@
     "soul:role",
     "soul:soulId",
     "soul:visualSignature"
+   ],
+   "members": []
+  },
+  "subtexture:Sequence": {
+   "iri": "https://repolex.ai/ontology/subtexture/Sequence",
+   "kit": "subtexture",
+   "name": "Sequence",
+   "label": "Sequence",
+   "comment": "An ordered collection of Things.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "subtexture:Thing"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [],
+   "properties": [],
+   "members": []
+  },
+  "subtexture:Set": {
+   "iri": "https://repolex.ai/ontology/subtexture/Set",
+   "kit": "subtexture",
+   "name": "Set",
+   "label": "Set",
+   "comment": "An unordered collection of Things.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "subtexture:Thing"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [],
+   "properties": [],
+   "members": []
+  },
+  "subtexture:Thing": {
+   "iri": "https://repolex.ai/ontology/subtexture/Thing",
+   "kit": "subtexture",
+   "name": "Thing",
+   "label": "Thing",
+   "comment": "The root entity with its own identity and lifetime, independent of any file or carrier. Sits below git-lex:Thing as the base entity for the Subtexture ecosystem.",
+   "authoringGuidance": "",
+   "subClassOf": [],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [
+    {
+     "onProperty": "subtexture:id",
+     "cardinality": 1
+    }
+   ],
+   "properties": [
+    "subtexture:id",
+    "subtexture:relatedToId",
+    "subtexture:createdDate",
+    "subtexture:updatedDate"
    ],
    "members": []
   }
@@ -2437,22 +2693,6 @@
    "functional": false,
    "subPropertyOf": []
   },
-  "copia:locatedInPlaceId": {
-   "iri": "https://repolex.ai/ontology/copia/locatedInPlaceId",
-   "kit": "copia",
-   "name": "locatedInPlaceId",
-   "kind": "object",
-   "label": "located in place id",
-   "comment": "The Place this being is in by default. Joined by placeId.",
-   "domain": [
-    "copia:Being"
-   ],
-   "range": [
-    "copia:Place"
-   ],
-   "functional": false,
-   "subPropertyOf": []
-  },
   "copia:lookBeingId": {
    "iri": "https://repolex.ai/ontology/copia/lookBeingId",
    "kit": "copia",
@@ -2561,22 +2801,6 @@
    ],
    "range": [
     "copia:Pose"
-   ],
-   "functional": false,
-   "subPropertyOf": []
-  },
-  "copia:wearsOutfitId": {
-   "iri": "https://repolex.ai/ontology/copia/wearsOutfitId",
-   "kit": "copia",
-   "name": "wearsOutfitId",
-   "kind": "object",
-   "label": "wears outfit id",
-   "comment": "The Outfit this being wears by default (the realized per-render look is on the Moment). Joined by outfitId.",
-   "domain": [
-    "copia:Being"
-   ],
-   "range": [
-    "copia:Outfit"
    ],
    "functional": false,
    "subPropertyOf": []
@@ -2887,6 +3111,22 @@
    "functional": false,
    "subPropertyOf": []
   },
+  "git-lex:member": {
+   "iri": "https://repolex.ai/ontology/git-lex/member",
+   "kit": "git-lex",
+   "name": "member",
+   "kind": "object",
+   "label": "member",
+   "comment": "One Thing that belongs to this Set, written <namespace/Class/id>. Repeat the value, not the key.",
+   "domain": [
+    "git-lex:Set"
+   ],
+   "range": [
+    "git-lex:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
   "git-lex:relatedToId": {
    "iri": "https://repolex.ai/ontology/git-lex/relatedToId",
    "kit": "git-lex",
@@ -2935,50 +3175,34 @@
    "functional": false,
    "subPropertyOf": []
   },
-  "pan:captionItem": {
-   "iri": "https://repolex.ai/ontology/pan/captionItem",
+  "pan:id": {
+   "iri": "https://repolex.ai/ontology/pan/id",
    "kit": "pan",
-   "name": "captionItem",
+   "name": "id",
    "kind": "object",
-   "label": "caption item",
-   "comment": "One Caption record of this media. (NAME OPEN — pan:caption carries the current text on the media itself.)",
+   "label": "id",
+   "comment": "Which Thing this node IS, written <pan/Class/id>; the file spelling of git-lex:id. On media and on every record and reference. Never write the bare token.",
    "domain": [
-    "pan:Media"
+    "pan:Node"
    ],
    "range": [
-    "pan:Caption"
+    "git-lex:Thing"
    ],
    "functional": false,
    "subPropertyOf": []
   },
-  "pan:embedding": {
-   "iri": "https://repolex.ai/ontology/pan/embedding",
+  "pan:item": {
+   "iri": "https://repolex.ai/ontology/pan/item",
    "kit": "pan",
-   "name": "embedding",
+   "name": "item",
    "kind": "object",
-   "label": "embedding",
-   "comment": "One Embedding of this media.",
+   "label": "item",
+   "comment": "One record this reference's file holds. Reach records through here; never link them from the image.",
    "domain": [
-    "pan:Media"
+    "pan:Enrichment"
    ],
    "range": [
-    "pan:Embedding"
-   ],
-   "functional": false,
-   "subPropertyOf": []
-  },
-  "pan:pose": {
-   "iri": "https://repolex.ai/ontology/pan/pose",
-   "kit": "pan",
-   "name": "pose",
-   "kind": "object",
-   "label": "pose",
-   "comment": "One Pose found in this image.",
-   "domain": [
-    "pan:Image"
-   ],
-   "range": [
-    "pan:Pose"
+    "git-lex:Thing"
    ],
    "functional": false,
    "subPropertyOf": []
@@ -2999,22 +3223,6 @@
    "functional": false,
    "subPropertyOf": []
   },
-  "pan:region": {
-   "iri": "https://repolex.ai/ontology/pan/region",
-   "kit": "pan",
-   "name": "region",
-   "kind": "object",
-   "label": "region",
-   "comment": "One Region of this image.",
-   "domain": [
-    "pan:Image"
-   ],
-   "range": [
-    "pan:Region"
-   ],
-   "functional": false,
-   "subPropertyOf": []
-  },
   "pan:regionData": {
    "iri": "https://repolex.ai/ontology/pan/regionData",
    "kit": "pan",
@@ -3026,7 +3234,7 @@
     "pan:Image"
    ],
    "range": [
-    "pan:Enrichment"
+    "pan:RegionData"
    ],
    "functional": false,
    "subPropertyOf": []
@@ -3037,7 +3245,7 @@
    "name": "relatedToId",
    "kind": "object",
    "label": "relatedToId",
-   "comment": "The Thing this media relates to (its Moment), written <ns/Class/id> — never the bare token.",
+   "comment": "The Thing this media relates to (its Moment), written <ns/Class/id>; the file spelling of git-lex:relatedToId. Never the bare token.",
    "domain": [
     "pan:Media"
    ],
@@ -3118,6 +3326,38 @@
    "comment": "Other documents this document references. Domain left open so any doc-type may relate.",
    "domain": [],
    "range": [],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "subtexture:id": {
+   "iri": "https://repolex.ai/ontology/subtexture/id",
+   "kit": "subtexture",
+   "name": "id",
+   "kind": "object",
+   "label": "id",
+   "comment": "AUTHORED — which Thing this entity IS, written <namespace/Class/identifier>.",
+   "domain": [
+    "subtexture:Thing"
+   ],
+   "range": [
+    "git-lex:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "subtexture:relatedToId": {
+   "iri": "https://repolex.ai/ontology/subtexture/relatedToId",
+   "kit": "subtexture",
+   "name": "relatedToId",
+   "kind": "object",
+   "label": "relatedToId",
+   "comment": "Another Thing this one relates to, written <namespace/Class/identifier>. Multi-valued — repeat the value, not the key.",
+   "domain": [
+    "subtexture:Thing"
+   ],
+   "range": [
+    "git-lex:Thing"
+   ],
    "functional": false,
    "subPropertyOf": []
   },
@@ -4281,7 +4521,7 @@
    "label": "scene expression",
    "comment": "Facial expression. On Being = default; on Moment = realized for this render.",
    "domain": [
-    "nd96317e895b243a68f726d281ffabc36b94"
+    "n51f55dacbaf346fe896d6a96583a18d9b94"
    ],
    "range": [
     "xsd:string"
@@ -4313,7 +4553,7 @@
    "label": "scene gaze",
    "comment": "Gaze — direction and quality. On Being = default; on Moment = realized for this render.",
    "domain": [
-    "nd96317e895b243a68f726d281ffabc36b97"
+    "n51f55dacbaf346fe896d6a96583a18d9b97"
    ],
    "range": [
     "xsd:string"
@@ -4329,7 +4569,7 @@
    "label": "scene lighting",
    "comment": "Quality/direction/colour of light. Matches Moment field 'lighting'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "nd96317e895b243a68f726d281ffabc36b79"
+    "n51f55dacbaf346fe896d6a96583a18d9b79"
    ],
    "range": [
     "xsd:string"
@@ -4345,7 +4585,7 @@
    "label": "scene location",
    "comment": "WHERE — setting/environment. Matches Moment field 'location'. On Place = authored default; on Moment = realized for this render.",
    "domain": [
-    "nd96317e895b243a68f726d281ffabc36b76"
+    "n51f55dacbaf346fe896d6a96583a18d9b76"
    ],
    "range": [
     "xsd:string"
@@ -4377,7 +4617,7 @@
    "label": "scene mood",
    "comment": "Emotional atmosphere. Matches Moment field 'mood'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "nd96317e895b243a68f726d281ffabc36b82"
+    "n51f55dacbaf346fe896d6a96583a18d9b82"
    ],
    "range": [
     "xsd:string"
@@ -4409,7 +4649,7 @@
    "label": "scene objects",
    "comment": "Notable ambient objects. Matches Moment field 'objects'. Multi-valued on the Moment side (v0.18) — the eye emits a list of segment query-nouns; serializes as a Bag. On Place it's the authored default. (Cardinality is per-class: the Moment-side maxCardinality restriction was removed v0.18; Place untouched.)",
    "domain": [
-    "nd96317e895b243a68f726d281ffabc36b88"
+    "n51f55dacbaf346fe896d6a96583a18d9b88"
    ],
    "range": [
     "xsd:string"
@@ -4425,7 +4665,7 @@
    "label": "scene posture",
    "comment": "DEPRECATED (v0.12) — vestigial freeform string; never projected into a prompt (verified Day 71). Superseded by copia:pose (-> copia:Pose individual, queryable). Kept for back-compat reading of pre-v0.12 renders; do not write going forward.",
    "domain": [
-    "nd96317e895b243a68f726d281ffabc36b91"
+    "n51f55dacbaf346fe896d6a96583a18d9b91"
    ],
    "range": [
     "xsd:string"
@@ -4441,7 +4681,7 @@
    "label": "scene style",
    "comment": "Visual/artistic style. Matches Moment field 'style'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "nd96317e895b243a68f726d281ffabc36b85"
+    "n51f55dacbaf346fe896d6a96583a18d9b85"
    ],
    "range": [
     "xsd:string"
@@ -4585,7 +4825,7 @@
    "label": "short description",
    "comment": "A tight geometric description of a Pose's body shape (angular configuration + curvature) — NO action verb, NO scene. The prompt-form the projector emits ('weight on one leg, hips and shoulders counter-tilted'). The id/label is the handle; THIS is what renders. (Also valid on an Action for a tight gloss.) Day 76: split out of the old over-stuffed rdfs:label.",
    "domain": [
-    "nd96317e895b243a68f726d281ffabc36b102"
+    "n51f55dacbaf346fe896d6a96583a18d9b102"
    ],
    "range": [
     "xsd:string"
@@ -4769,6 +5009,22 @@
    "functional": false,
    "subPropertyOf": []
   },
+  "git-lex:createdDate": {
+   "iri": "https://repolex.ai/ontology/git-lex/createdDate",
+   "kit": "git-lex",
+   "name": "createdDate",
+   "kind": "datatype",
+   "label": "createdDate",
+   "comment": "When this document was first written, ISO-8601 with offset. Maintained by git-lex — do not hand-edit.",
+   "domain": [
+    "git-lex:Thing"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
   "git-lex:cue": {
    "iri": "https://repolex.ai/ontology/git-lex/cue",
    "kit": "git-lex",
@@ -4781,38 +5037,6 @@
    ],
    "range": [
     "xsd:string"
-   ],
-   "functional": false,
-   "subPropertyOf": []
-  },
-  "git-lex:dateCreated": {
-   "iri": "https://repolex.ai/ontology/git-lex/dateCreated",
-   "kit": "git-lex",
-   "name": "dateCreated",
-   "kind": "datatype",
-   "label": "dateCreated",
-   "comment": "When this document was first written, ISO-8601 with offset. Maintained by git-lex — do not hand-edit.",
-   "domain": [
-    "git-lex:Thing"
-   ],
-   "range": [
-    "xsd:dateTime"
-   ],
-   "functional": false,
-   "subPropertyOf": []
-  },
-  "git-lex:dateUpdated": {
-   "iri": "https://repolex.ai/ontology/git-lex/dateUpdated",
-   "kit": "git-lex",
-   "name": "dateUpdated",
-   "kind": "datatype",
-   "label": "dateUpdated",
-   "comment": "When this document last changed, ISO-8601 with offset. Maintained by git-lex on save — do not hand-edit.",
-   "domain": [
-    "git-lex:Thing"
-   ],
-   "range": [
-    "xsd:dateTime"
    ],
    "functional": false,
    "subPropertyOf": []
@@ -5685,6 +5909,22 @@
    "functional": false,
    "subPropertyOf": []
   },
+  "git-lex:updatedDate": {
+   "iri": "https://repolex.ai/ontology/git-lex/updatedDate",
+   "kit": "git-lex",
+   "name": "updatedDate",
+   "kind": "datatype",
+   "label": "updatedDate",
+   "comment": "When this document last changed, ISO-8601 with offset. Maintained by git-lex on save — do not hand-edit.",
+   "domain": [
+    "git-lex:Thing"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
   "git-lex:version": {
    "iri": "https://repolex.ai/ontology/git-lex/version",
    "kit": "git-lex",
@@ -5723,12 +5963,44 @@
    "name": "count",
    "kind": "datatype",
    "label": "count",
-   "comment": "How many items the referenced file holds.",
+   "comment": "How many regions the referenced segmentation file holds. Only on a RegionData reference; no other reference carries a count.",
    "domain": [
-    "git-lex:Thing"
+    "pan:RegionData"
    ],
    "range": [
     "xsd:integer"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "pan:createdDate": {
+   "iri": "https://repolex.ai/ontology/pan/createdDate",
+   "kit": "pan",
+   "name": "createdDate",
+   "kind": "datatype",
+   "label": "created date",
+   "comment": "When Pan created this record, RFC3339 system local time; the file spelling of git-lex:createdDate. Written by pand, never by hand.",
+   "domain": [
+    "pan:Node"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "pan:description": {
+   "iri": "https://repolex.ai/ontology/pan/description",
+   "kit": "pan",
+   "name": "description",
+   "kind": "datatype",
+   "label": "description",
+   "comment": "A short deliberate summary a person writes; the file spelling of git-lex:description. One value; overwrite it, do not repeat the key.",
+   "domain": [
+    "pan:Node"
+   ],
+   "range": [
+    "xsd:string"
    ],
    "functional": false,
    "subPropertyOf": []
@@ -5765,6 +6037,22 @@
    "functional": false,
    "subPropertyOf": []
   },
+  "pan:fsRoot": {
+   "iri": "https://repolex.ai/ontology/pan/fsRoot",
+   "kit": "pan",
+   "name": "fsRoot",
+   "kind": "datatype",
+   "label": "filesystem root",
+   "comment": "Absolute storage root backing this instance: the media root when managed, the derived root when referenced. Absolute, never relative.",
+   "domain": [
+    "pan:Instance"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
   "pan:height": {
    "iri": "https://repolex.ai/ontology/pan/height",
    "kit": "pan",
@@ -5773,7 +6061,7 @@
    "label": "height",
    "comment": "Pixel height.",
    "domain": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "range": [
     "xsd:integer"
@@ -5781,18 +6069,50 @@
    "functional": false,
    "subPropertyOf": []
   },
-  "pan:importedFrom": {
-   "iri": "https://repolex.ai/ontology/pan/importedFrom",
+  "pan:instanceMode": {
+   "iri": "https://repolex.ai/ontology/pan/instanceMode",
    "kit": "pan",
-   "name": "importedFrom",
+   "name": "instanceMode",
    "kind": "datatype",
-   "label": "imported from",
-   "comment": "For migrated media: the source path this object was imported from, so a re-run recognises what it already brought over.",
+   "label": "instance mode",
+   "comment": "managed (media copied into the store, PNG only) or referenced (media indexed where it lives). One of the two words, nothing else.",
+   "domain": [
+    "pan:Instance"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "pan:isPicked": {
+   "iri": "https://repolex.ai/ontology/pan/isPicked",
+   "kit": "pan",
+   "name": "isPicked",
+   "kind": "datatype",
+   "label": "is picked",
+   "comment": "true when a person picked this media. Set or unset it; never write false to mean unknown.",
    "domain": [
     "pan:Media"
    ],
    "range": [
-    "xsd:string"
+    "xsd:boolean"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "pan:isRejected": {
+   "iri": "https://repolex.ai/ontology/pan/isRejected",
+   "kit": "pan",
+   "name": "isRejected",
+   "kind": "datatype",
+   "label": "is rejected",
+   "comment": "true when a person rejected this media. Set or unset it; never write false to mean unknown.",
+   "domain": [
+    "pan:Media"
+   ],
+   "range": [
+    "xsd:boolean"
    ],
    "functional": false,
    "subPropertyOf": []
@@ -5806,6 +6126,38 @@
    "comment": "'x,y,confidence;…' triples in the model's own keypoint order.",
    "domain": [
     "pan:Pose"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "pan:listenPort": {
+   "iri": "https://repolex.ai/ontology/pan/listenPort",
+   "kit": "pan",
+   "name": "listenPort",
+   "kind": "datatype",
+   "label": "listen port",
+   "comment": "TCP port the daemon listens on. A number, not a URL.",
+   "domain": [
+    "pan:Instance"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "pan:localGraph": {
+   "iri": "https://repolex.ai/ontology/pan/localGraph",
+   "kit": "pan",
+   "name": "localGraph",
+   "kind": "datatype",
+   "label": "local graph",
+   "comment": "The pan-ui local cache graph, in memory or ephemeral, when one exists. Absent means pan-ui reads the primary graph directly.",
+   "domain": [
+    "pan:Instance"
    ],
    "range": [
     "xsd:string"
@@ -5901,7 +6253,7 @@
    "label": "model",
    "comment": "The model that produced this record, as configured for the endpoint that ran. Data, not identity.",
    "domain": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "range": [
     "xsd:string"
@@ -5933,7 +6285,7 @@
    "label": "path",
    "comment": "Location of the file this record refers to, relative to the store's pan:mediaRoot. Declared, never inferred.",
    "domain": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "range": [
     "xsd:string"
@@ -5965,7 +6317,23 @@
    "label": "precision",
    "comment": "Numeric precision the model ran at (bf16-cuda, 8-bit), as the server reported it. Data; never part of the index name.",
    "domain": [
-    "git-lex:Thing"
+    "pan:Node"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "pan:primaryGraph": {
+   "iri": "https://repolex.ai/ontology/pan/primaryGraph",
+   "kit": "pan",
+   "name": "primaryGraph",
+   "kind": "datatype",
+   "label": "primary graph",
+   "comment": "Endpoint URI or named graph of the primary persistent store. Do not put a file path here; that is pan:fsRoot.",
+   "domain": [
+    "pan:Instance"
    ],
    "range": [
     "xsd:string"
@@ -5981,7 +6349,7 @@
    "label": "produced date",
    "comment": "When pand wrote this record, RFC3339 in system local time.",
    "domain": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "range": [
     "xsd:dateTime"
@@ -5997,10 +6365,26 @@
    "label": "provider",
    "comment": "Where the model ran (salad, phala, mac), as the server reported it. Data; never part of the index name.",
    "domain": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "range": [
     "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "pan:rating": {
+   "iri": "https://repolex.ai/ontology/pan/rating",
+   "kit": "pan",
+   "name": "rating",
+   "kind": "datatype",
+   "label": "rating",
+   "comment": "Star rating 0 to 5 set by a person. Overwrite the value; do not repeat the key.",
+   "domain": [
+    "pan:Media"
+   ],
+   "range": [
+    "pan:RatingValue"
    ],
    "functional": false,
    "subPropertyOf": []
@@ -6261,6 +6645,38 @@
    "functional": false,
    "subPropertyOf": []
   },
+  "pan:sourceFile": {
+   "iri": "https://repolex.ai/ontology/pan/sourceFile",
+   "kit": "pan",
+   "name": "sourceFile",
+   "kind": "datatype",
+   "label": "source file",
+   "comment": "Path of the file this source was made from, relative to pan:mediaRoot; the source's own path when it arrived as PNG. Never an absolute path; never omitted.",
+   "domain": [
+    "pan:Media"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "pan:sourceFormat": {
+   "iri": "https://repolex.ai/ontology/pan/sourceFormat",
+   "kit": "pan",
+   "name": "sourceFormat",
+   "kind": "datatype",
+   "label": "source format",
+   "comment": "MIME type of managed source media, image/png in the managed mode. Do not list several; a managed store has one.",
+   "domain": [
+    "pan:Instance"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
   "pan:text": {
    "iri": "https://repolex.ai/ontology/pan/text",
    "kit": "pan",
@@ -6301,7 +6717,7 @@
    "label": "width",
    "comment": "Pixel width.",
    "domain": [
-    "git-lex:Thing"
+    "pan:Node"
    ],
    "range": [
     "xsd:integer"
@@ -6891,6 +7307,38 @@
    "functional": false,
    "subPropertyOf": []
   },
+  "subtexture:createdDate": {
+   "iri": "https://repolex.ai/ontology/subtexture/createdDate",
+   "kit": "subtexture",
+   "name": "createdDate",
+   "kind": "datatype",
+   "label": "createdDate",
+   "comment": "When this entity was first created, ISO-8601 with offset.",
+   "domain": [
+    "subtexture:Thing"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
+  "subtexture:updatedDate": {
+   "iri": "https://repolex.ai/ontology/subtexture/updatedDate",
+   "kit": "subtexture",
+   "name": "updatedDate",
+   "kind": "datatype",
+   "label": "updatedDate",
+   "comment": "When this entity was last updated, ISO-8601 with offset.",
+   "domain": [
+    "subtexture:Thing"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": []
+  },
   "copia:ordering": {
    "iri": "https://repolex.ai/ontology/copia/ordering",
    "kit": "copia",
@@ -6978,15 +7426,9 @@
    "copia:Shotlist",
    "copia:Texture",
    "git-lex:Note",
+   "git-lex:Set",
    "git-lex:Skill",
-   "pan:Caption",
-   "pan:Embedding",
-   "pan:Enrichment",
-   "pan:Media",
-   "pan:Pose",
-   "pan:Region",
-   "pan:Store",
-   "pan:Thumbnail",
+   "pan:Node",
    "ravel:Turn",
    "soul:Exploration",
    "soul:Foundation",
@@ -7006,14 +7448,39 @@
    "git:Branch",
    "git:Tag"
   ],
+  "pan:Enrichment": [
+   "pan:RegionData"
+  ],
   "pan:Media": [
    "pan:Image"
+  ],
+  "pan:Node": [
+   "pan:Caption",
+   "pan:Embedding",
+   "pan:Enrichment",
+   "pan:Instance",
+   "pan:Media",
+   "pan:Photoset",
+   "pan:Pose",
+   "pan:Region",
+   "pan:Store",
+   "pan:Thumbnail"
   ],
   "rdf:Seq": [
    "copia:Sequence"
   ],
   "sd:NamedGraph": [
    "git-lex:NamedGraph"
+  ],
+  "subtexture:Set": [
+   "copia:Set",
+   "pan:Photoset"
+  ],
+  "subtexture:Thing": [
+   "git-lex:Thing",
+   "pan:Node",
+   "subtexture:Sequence",
+   "subtexture:Set"
   ]
  },
  "edges": [
@@ -7098,11 +7565,6 @@
    "to": "copia:Item"
   },
   {
-   "from": "copia:Being",
-   "property": "copia:locatedInPlaceId",
-   "to": "copia:Place"
-  },
-  {
    "from": "copia:FamiliarLookNote",
    "property": "copia:lookBeingId",
    "to": "copia:Being"
@@ -7136,11 +7598,6 @@
    "from": "copia:Action",
    "property": "copia:suggestsPose",
    "to": "copia:Pose"
-  },
-  {
-   "from": "copia:Being",
-   "property": "copia:wearsOutfitId",
-   "to": "copia:Outfit"
   },
   {
    "from": "git-lex:SpoEvent",
@@ -7223,6 +7680,11 @@
    "to": "git-lex:Thing"
   },
   {
+   "from": "git-lex:Set",
+   "property": "git-lex:member",
+   "to": "git-lex:Thing"
+  },
+  {
    "from": "git-lex:Thing",
    "property": "git-lex:relatedToId",
    "to": "git-lex:Thing"
@@ -7238,19 +7700,14 @@
    "to": "pan:Enrichment"
   },
   {
-   "from": "pan:Media",
-   "property": "pan:captionItem",
-   "to": "pan:Caption"
+   "from": "pan:Node",
+   "property": "pan:id",
+   "to": "git-lex:Thing"
   },
   {
-   "from": "pan:Media",
-   "property": "pan:embedding",
-   "to": "pan:Embedding"
-  },
-  {
-   "from": "pan:Image",
-   "property": "pan:pose",
-   "to": "pan:Pose"
+   "from": "pan:Enrichment",
+   "property": "pan:item",
+   "to": "git-lex:Thing"
   },
   {
    "from": "pan:Image",
@@ -7259,13 +7716,8 @@
   },
   {
    "from": "pan:Image",
-   "property": "pan:region",
-   "to": "pan:Region"
-  },
-  {
-   "from": "pan:Image",
    "property": "pan:regionData",
-   "to": "pan:Enrichment"
+   "to": "pan:RegionData"
   },
   {
    "from": "pan:Media",
@@ -7286,6 +7738,16 @@
    "from": "ravel:Turn",
    "property": "ravel:parentTurn",
    "to": "ravel:Turn"
+  },
+  {
+   "from": "subtexture:Thing",
+   "property": "subtexture:id",
+   "to": "git-lex:Thing"
+  },
+  {
+   "from": "subtexture:Thing",
+   "property": "subtexture:relatedToId",
+   "to": "git-lex:Thing"
   }
  ]
 }

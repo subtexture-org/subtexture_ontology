@@ -1,18 +1,20 @@
 # ontology: subtexture_unified
-# source: git-lex 0.17.0 git-lex-kit-base@8033723
-# source: fm 0.1.0 git-lex-kit-base@8033723
-# source: md 0.2 git-lex-kit-base@8033723
-# source: git 0.3.0 git-lex-kit-base@8033723
-# source: git2 0.3.0 git-lex-kit-base@8033723
-# source: soul 0.13.0 git-lex-kit-soul@9c39ae0
-# source: copia 0.34.0 git-lex-kit-copia@252be77
+# source: subtexture 0.1.0 subtexture@7d07e54
+# source: git-lex 0.18.0 git-lex-kit-base@655f949
+# source: fm 0.1.0 git-lex-kit-base@655f949
+# source: md 0.2 git-lex-kit-base@655f949
+# source: git 0.3.0 git-lex-kit-base@655f949
+# source: git2 0.3.0 git-lex-kit-base@655f949
+# source: soul 0.13.0 git-lex-kit-soul@f34ac2c
+# source: copia 0.36.0 git-lex-kit-copia@3fe4163
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
-# source: pan 0.3.4 git-lex-kit-pan@caeefd1
+# source: pan 0.4.4 git-lex-kit-pan@a728e48
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 @prefix git2: <https://repolex.ai/ontology/git-lex/git2/>
 @prefix git: <https://repolex.ai/ontology/git-lex/git/>
+@prefix subtexture: <https://repolex.ai/ontology/subtexture/>
 @prefix md: <https://repolex.ai/ontology/git-lex/md/>
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 @prefix git-lex: <https://repolex.ai/ontology/git-lex/>
@@ -25,13 +27,13 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.34.0"
+<ontology/copia>	owl:versionInfo	"0.36.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
-<ontology/git-lex/>	owl:versionInfo	"0.17.0"
+<ontology/git-lex/>	owl:versionInfo	"0.18.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
-<ontology/pan>	owl:versionInfo	"0.3.4"
+<ontology/pan>	owl:versionInfo	"0.4.4"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
 <ontology/ravel>	owl:versionInfo	"0.2.0"
@@ -40,6 +42,9 @@
 <ontology/soul>	owl:versionInfo	"0.13.0"
 <ontology/soul>	rdf:type	owl:Ontology
 <ontology/soul>	rdfs:label	"Soul Kit Ontology"
+<ontology/subtexture>	owl:versionInfo	"0.1.0"
+<ontology/subtexture>	rdf:type	owl:Ontology
+<ontology/subtexture>	rdfs:label	"Subtexture Base Ontology"
 copia:Action	rdf:type	owl:Class
 copia:Action	rdfs:label	"Action"
 copia:Action	rdfs:subClassOf	git-lex:Thing
@@ -123,6 +128,7 @@ copia:Set	rdf:type	owl:Class
 copia:Set	rdfs:label	"Set"
 copia:Set	rdfs:subClassOf	copia:Group
 copia:Set	rdfs:subClassOf	git-lex:Thing
+copia:Set	rdfs:subClassOf	subtexture:Set
 copia:Shotlist	git-lex:foldered	"true"^^xsd:boolean
 copia:Shotlist	rdf:type	owl:Class
 copia:Shotlist	rdfs:label	"Shotlist"
@@ -457,10 +463,6 @@ copia:level	rdf:type	copia:CameraAngle
 copia:level	rdfs:label	"eye level"
 copia:lips	rdf:type	copia:CameraFocus
 copia:lips	rdfs:label	"lips"
-copia:locatedInPlaceId	rdf:type	owl:ObjectProperty
-copia:locatedInPlaceId	rdfs:domain	copia:Being
-copia:locatedInPlaceId	rdfs:label	"located in place id"
-copia:locatedInPlaceId	rdfs:range	copia:Place
 copia:lookAnatomyReject	rdf:type	owl:DatatypeProperty
 copia:lookAnatomyReject	rdfs:domain	copia:FamiliarLookNote
 copia:lookAnatomyReject	rdfs:label	"look: anatomy reject"
@@ -859,10 +861,6 @@ copia:waist	rdfs:label	"waist"
 copia:warrior-2	copia:shortDescription	"a wide lunge, front knee bent square, back leg long, arms extended straight in opposite directions at shoulder height"
 copia:warrior-2	rdf:type	copia:Pose
 copia:warrior-2	rdfs:label	"warrior-2"
-copia:wearsOutfitId	rdf:type	owl:ObjectProperty
-copia:wearsOutfitId	rdfs:domain	copia:Being
-copia:wearsOutfitId	rdfs:label	"wears outfit id"
-copia:wearsOutfitId	rdfs:range	copia:Outfit
 copia:wide	rdf:type	copia:CameraDistance
 copia:wide	rdfs:label	"wide shot"
 copia:wide-angle-lens	rdf:type	copia:CameraLens
@@ -893,6 +891,9 @@ git-lex:Note	rdfs:subClassOf	git-lex:Thing
 git-lex:Repo	rdf:type	owl:Class
 git-lex:Repo	rdfs:label	"Repo"
 git-lex:Repo	rdfs:subClassOf	git2:Repository
+git-lex:Set	rdf:type	owl:Class
+git-lex:Set	rdfs:label	"Set"
+git-lex:Set	rdfs:subClassOf	git-lex:Thing
 git-lex:Skill	git-lex:foldered	"true"^^xsd:boolean
 git-lex:Skill	rdf:type	owl:Class
 git-lex:Skill	rdfs:label	"Skill"
@@ -901,6 +902,7 @@ git-lex:SpoEvent	rdf:type	owl:Class
 git-lex:SpoEvent	rdfs:label	"SpoEvent"
 git-lex:Thing	rdf:type	owl:Class
 git-lex:Thing	rdfs:label	"Thing"
+git-lex:Thing	rdfs:subClassOf	subtexture:Thing
 git-lex:abstract	rdf:type	owl:DatatypeProperty
 git-lex:abstract	rdfs:domain	git-lex:Thing
 git-lex:abstract	rdfs:label	"abstract"
@@ -925,18 +927,15 @@ git-lex:created	rdf:type	owl:DatatypeProperty
 git-lex:created	rdfs:domain	git-lex:Repo
 git-lex:created	rdfs:label	"created"
 git-lex:created	rdfs:range	xsd:date
+git-lex:createdDate	owl:equivalentProperty	subtexture:createdDate
+git-lex:createdDate	rdf:type	owl:DatatypeProperty
+git-lex:createdDate	rdfs:domain	git-lex:Thing
+git-lex:createdDate	rdfs:label	"createdDate"
+git-lex:createdDate	rdfs:range	xsd:dateTime
 git-lex:cue	rdf:type	owl:DatatypeProperty
 git-lex:cue	rdfs:domain	git-lex:Thing
 git-lex:cue	rdfs:label	"cue"
 git-lex:cue	rdfs:range	xsd:string
-git-lex:dateCreated	rdf:type	owl:DatatypeProperty
-git-lex:dateCreated	rdfs:domain	git-lex:Thing
-git-lex:dateCreated	rdfs:label	"dateCreated"
-git-lex:dateCreated	rdfs:range	xsd:dateTime
-git-lex:dateUpdated	rdf:type	owl:DatatypeProperty
-git-lex:dateUpdated	rdfs:domain	git-lex:Thing
-git-lex:dateUpdated	rdfs:label	"dateUpdated"
-git-lex:dateUpdated	rdfs:range	xsd:dateTime
 git-lex:description	rdf:type	owl:DatatypeProperty
 git-lex:description	rdfs:domain	git-lex:Thing
 git-lex:description	rdfs:label	"description"
@@ -962,6 +961,7 @@ git-lex:git/	rdfs:label	"git-lex Git Ontology"
 git-lex:git2/	owl:versionInfo	"0.3.0"
 git-lex:git2/	rdf:type	owl:Ontology
 git-lex:git2/	rdfs:label	"git-lex git2 Ontology"
+git-lex:id	owl:equivalentProperty	subtexture:id
 git-lex:id	rdf:type	owl:ObjectProperty
 git-lex:id	rdfs:domain	git-lex:Thing
 git-lex:id	rdfs:label	"id"
@@ -977,6 +977,10 @@ git-lex:kitManaged	rdfs:range	xsd:boolean
 git-lex:md	owl:versionInfo	"0.2"
 git-lex:md	rdf:type	owl:Ontology
 git-lex:md	rdfs:label	"git-lex Markdown Ontology"
+git-lex:member	rdf:type	owl:ObjectProperty
+git-lex:member	rdfs:domain	git-lex:Set
+git-lex:member	rdfs:label	"member"
+git-lex:member	rdfs:range	git-lex:Thing
 git-lex:name	rdf:type	owl:DatatypeProperty
 git-lex:name	rdfs:label	"name"
 git-lex:name	rdfs:range	xsd:string
@@ -984,6 +988,7 @@ git-lex:optionalKit	rdf:type	owl:DatatypeProperty
 git-lex:optionalKit	rdfs:domain	git-lex:Repo
 git-lex:optionalKit	rdfs:label	"optionalKit"
 git-lex:optionalKit	rdfs:range	xsd:string
+git-lex:relatedToId	owl:equivalentProperty	subtexture:relatedToId
 git-lex:relatedToId	rdf:type	owl:ObjectProperty
 git-lex:relatedToId	rdfs:domain	git-lex:Thing
 git-lex:relatedToId	rdfs:label	"relatedToId"
@@ -1000,6 +1005,11 @@ git-lex:title	rdf:type	owl:DatatypeProperty
 git-lex:title	rdfs:domain	git-lex:Thing
 git-lex:title	rdfs:label	"title"
 git-lex:title	rdfs:range	xsd:string
+git-lex:updatedDate	owl:equivalentProperty	subtexture:updatedDate
+git-lex:updatedDate	rdf:type	owl:DatatypeProperty
+git-lex:updatedDate	rdfs:domain	git-lex:Thing
+git-lex:updatedDate	rdfs:label	"updatedDate"
+git-lex:updatedDate	rdfs:range	xsd:dateTime
 git-lex:version	rdf:type	owl:DatatypeProperty
 git-lex:version	rdfs:domain	git-lex:Repo
 git-lex:version	rdfs:label	"version"
@@ -1294,31 +1304,47 @@ md:unresolvedLink	rdfs:label	"unresolved link"
 md:unresolvedLink	rdfs:range	xsd:string
 pan:Caption	rdf:type	owl:Class
 pan:Caption	rdfs:label	"Caption"
-pan:Caption	rdfs:subClassOf	git-lex:Thing
+pan:Caption	rdfs:subClassOf	pan:Node
 pan:Embedding	rdf:type	owl:Class
 pan:Embedding	rdfs:label	"Embedding"
-pan:Embedding	rdfs:subClassOf	git-lex:Thing
+pan:Embedding	rdfs:subClassOf	pan:Node
 pan:Enrichment	rdf:type	owl:Class
 pan:Enrichment	rdfs:label	"Enrichment"
-pan:Enrichment	rdfs:subClassOf	git-lex:Thing
+pan:Enrichment	rdfs:subClassOf	pan:Node
 pan:Image	rdf:type	owl:Class
 pan:Image	rdfs:label	"Image"
 pan:Image	rdfs:subClassOf	pan:Media
+pan:Instance	rdf:type	owl:Class
+pan:Instance	rdfs:label	"Instance"
+pan:Instance	rdfs:subClassOf	pan:Node
 pan:Media	rdf:type	owl:Class
 pan:Media	rdfs:label	"Media"
-pan:Media	rdfs:subClassOf	git-lex:Thing
+pan:Media	rdfs:subClassOf	pan:Node
+pan:Node	rdf:type	owl:Class
+pan:Node	rdfs:label	"Node"
+pan:Node	rdfs:subClassOf	git-lex:Thing
+pan:Node	rdfs:subClassOf	subtexture:Thing
+pan:Photoset	rdf:type	owl:Class
+pan:Photoset	rdfs:label	"Photoset"
+pan:Photoset	rdfs:subClassOf	pan:Node
+pan:Photoset	rdfs:subClassOf	subtexture:Set
 pan:Pose	rdf:type	owl:Class
 pan:Pose	rdfs:label	"Pose"
-pan:Pose	rdfs:subClassOf	git-lex:Thing
+pan:Pose	rdfs:subClassOf	pan:Node
+pan:RatingValue	owl:onDatatype	xsd:integer
+pan:RatingValue	rdf:type	rdfs:Datatype
 pan:Region	rdf:type	owl:Class
 pan:Region	rdfs:label	"Region"
-pan:Region	rdfs:subClassOf	git-lex:Thing
+pan:Region	rdfs:subClassOf	pan:Node
+pan:RegionData	rdf:type	owl:Class
+pan:RegionData	rdfs:label	"Region data"
+pan:RegionData	rdfs:subClassOf	pan:Enrichment
 pan:Store	rdf:type	owl:Class
 pan:Store	rdfs:label	"Store"
-pan:Store	rdfs:subClassOf	git-lex:Thing
+pan:Store	rdfs:subClassOf	pan:Node
 pan:Thumbnail	rdf:type	owl:Class
 pan:Thumbnail	rdfs:label	"Thumbnail"
-pan:Thumbnail	rdfs:subClassOf	git-lex:Thing
+pan:Thumbnail	rdfs:subClassOf	pan:Node
 pan:bbox	rdf:type	owl:DatatypeProperty
 pan:bbox	rdfs:domain	pan:Region
 pan:bbox	rdfs:label	"bounding box"
@@ -1327,14 +1353,21 @@ pan:captionData	rdf:type	owl:ObjectProperty
 pan:captionData	rdfs:domain	pan:Media
 pan:captionData	rdfs:label	"caption data"
 pan:captionData	rdfs:range	pan:Enrichment
-pan:captionItem	rdf:type	owl:ObjectProperty
-pan:captionItem	rdfs:domain	pan:Media
-pan:captionItem	rdfs:label	"caption item"
-pan:captionItem	rdfs:range	pan:Caption
 pan:count	rdf:type	owl:DatatypeProperty
-pan:count	rdfs:domain	git-lex:Thing
+pan:count	rdfs:domain	pan:RegionData
 pan:count	rdfs:label	"count"
 pan:count	rdfs:range	xsd:integer
+pan:createdDate	owl:equivalentProperty	git-lex:createdDate
+pan:createdDate	owl:equivalentProperty	subtexture:createdDate
+pan:createdDate	rdf:type	owl:DatatypeProperty
+pan:createdDate	rdfs:domain	pan:Node
+pan:createdDate	rdfs:label	"created date"
+pan:createdDate	rdfs:range	xsd:dateTime
+pan:description	owl:equivalentProperty	git-lex:description
+pan:description	rdf:type	owl:DatatypeProperty
+pan:description	rdfs:domain	pan:Node
+pan:description	rdfs:label	"description"
+pan:description	rdfs:range	xsd:string
 pan:descriptor	rdf:type	owl:DatatypeProperty
 pan:descriptor	rdfs:domain	pan:Region
 pan:descriptor	rdfs:label	"descriptor"
@@ -1343,22 +1376,48 @@ pan:dim	rdf:type	owl:DatatypeProperty
 pan:dim	rdfs:domain	pan:Embedding
 pan:dim	rdfs:label	"dimension"
 pan:dim	rdfs:range	xsd:integer
-pan:embedding	rdf:type	owl:ObjectProperty
-pan:embedding	rdfs:domain	pan:Media
-pan:embedding	rdfs:label	"embedding"
-pan:embedding	rdfs:range	pan:Embedding
+pan:fsRoot	rdf:type	owl:DatatypeProperty
+pan:fsRoot	rdfs:domain	pan:Instance
+pan:fsRoot	rdfs:label	"filesystem root"
+pan:fsRoot	rdfs:range	xsd:string
 pan:height	rdf:type	owl:DatatypeProperty
-pan:height	rdfs:domain	git-lex:Thing
+pan:height	rdfs:domain	pan:Node
 pan:height	rdfs:label	"height"
 pan:height	rdfs:range	xsd:integer
-pan:importedFrom	rdf:type	owl:DatatypeProperty
-pan:importedFrom	rdfs:domain	pan:Media
-pan:importedFrom	rdfs:label	"imported from"
-pan:importedFrom	rdfs:range	xsd:string
+pan:id	owl:equivalentProperty	git-lex:id
+pan:id	owl:equivalentProperty	subtexture:id
+pan:id	rdf:type	owl:ObjectProperty
+pan:id	rdfs:domain	pan:Node
+pan:id	rdfs:label	"id"
+pan:id	rdfs:range	git-lex:Thing
+pan:instanceMode	rdf:type	owl:DatatypeProperty
+pan:instanceMode	rdfs:domain	pan:Instance
+pan:instanceMode	rdfs:label	"instance mode"
+pan:instanceMode	rdfs:range	xsd:string
+pan:isPicked	rdf:type	owl:DatatypeProperty
+pan:isPicked	rdfs:domain	pan:Media
+pan:isPicked	rdfs:label	"is picked"
+pan:isPicked	rdfs:range	xsd:boolean
+pan:isRejected	rdf:type	owl:DatatypeProperty
+pan:isRejected	rdfs:domain	pan:Media
+pan:isRejected	rdfs:label	"is rejected"
+pan:isRejected	rdfs:range	xsd:boolean
+pan:item	rdf:type	owl:ObjectProperty
+pan:item	rdfs:domain	pan:Enrichment
+pan:item	rdfs:label	"item"
+pan:item	rdfs:range	git-lex:Thing
 pan:keypoints	rdf:type	owl:DatatypeProperty
 pan:keypoints	rdfs:domain	pan:Pose
 pan:keypoints	rdfs:label	"keypoints"
 pan:keypoints	rdfs:range	xsd:string
+pan:listenPort	rdf:type	owl:DatatypeProperty
+pan:listenPort	rdfs:domain	pan:Instance
+pan:listenPort	rdfs:label	"listen port"
+pan:listenPort	rdfs:range	xsd:integer
+pan:localGraph	rdf:type	owl:DatatypeProperty
+pan:localGraph	rdfs:domain	pan:Instance
+pan:localGraph	rdfs:label	"local graph"
+pan:localGraph	rdfs:range	xsd:string
 pan:longDescription	rdf:type	owl:DatatypeProperty
 pan:longDescription	rdfs:domain	pan:Media
 pan:longDescription	rdfs:label	"long description"
@@ -1380,7 +1439,7 @@ pan:mediaType	rdfs:domain	pan:Media
 pan:mediaType	rdfs:label	"media type"
 pan:mediaType	rdfs:range	xsd:string
 pan:model	rdf:type	owl:DatatypeProperty
-pan:model	rdfs:domain	git-lex:Thing
+pan:model	rdfs:domain	pan:Node
 pan:model	rdfs:label	"model"
 pan:model	rdfs:range	xsd:string
 pan:overlayPath	rdf:type	owl:DatatypeProperty
@@ -1388,45 +1447,47 @@ pan:overlayPath	rdfs:domain	pan:Pose
 pan:overlayPath	rdfs:label	"overlay path"
 pan:overlayPath	rdfs:range	xsd:string
 pan:path	rdf:type	owl:DatatypeProperty
-pan:path	rdfs:domain	git-lex:Thing
+pan:path	rdfs:domain	pan:Node
 pan:path	rdfs:label	"path"
 pan:path	rdfs:range	xsd:string
 pan:polygon	rdf:type	owl:DatatypeProperty
 pan:polygon	rdfs:domain	pan:Region
 pan:polygon	rdfs:label	"polygon"
 pan:polygon	rdfs:range	xsd:string
-pan:pose	rdf:type	owl:ObjectProperty
-pan:pose	rdfs:domain	pan:Image
-pan:pose	rdfs:label	"pose"
-pan:pose	rdfs:range	pan:Pose
 pan:poseData	rdf:type	owl:ObjectProperty
 pan:poseData	rdfs:domain	pan:Image
 pan:poseData	rdfs:label	"pose data"
 pan:poseData	rdfs:range	pan:Enrichment
 pan:precision	rdf:type	owl:DatatypeProperty
-pan:precision	rdfs:domain	git-lex:Thing
+pan:precision	rdfs:domain	pan:Node
 pan:precision	rdfs:label	"precision"
 pan:precision	rdfs:range	xsd:string
+pan:primaryGraph	rdf:type	owl:DatatypeProperty
+pan:primaryGraph	rdfs:domain	pan:Instance
+pan:primaryGraph	rdfs:label	"primary graph"
+pan:primaryGraph	rdfs:range	xsd:string
 pan:producedDate	rdf:type	owl:DatatypeProperty
-pan:producedDate	rdfs:domain	git-lex:Thing
+pan:producedDate	rdfs:domain	pan:Node
 pan:producedDate	rdfs:label	"produced date"
 pan:producedDate	rdfs:range	xsd:dateTime
 pan:provider	rdf:type	owl:DatatypeProperty
-pan:provider	rdfs:domain	git-lex:Thing
+pan:provider	rdfs:domain	pan:Node
 pan:provider	rdfs:label	"provider"
 pan:provider	rdfs:range	xsd:string
+pan:rating	rdf:type	owl:DatatypeProperty
+pan:rating	rdfs:domain	pan:Media
+pan:rating	rdfs:label	"rating"
+pan:rating	rdfs:range	pan:RatingValue
 pan:readyDate	rdf:type	owl:DatatypeProperty
 pan:readyDate	rdfs:domain	pan:Media
 pan:readyDate	rdfs:label	"ready date"
 pan:readyDate	rdfs:range	xsd:dateTime
-pan:region	rdf:type	owl:ObjectProperty
-pan:region	rdfs:domain	pan:Image
-pan:region	rdfs:label	"region"
-pan:region	rdfs:range	pan:Region
 pan:regionData	rdf:type	owl:ObjectProperty
 pan:regionData	rdfs:domain	pan:Image
 pan:regionData	rdfs:label	"region data"
-pan:regionData	rdfs:range	pan:Enrichment
+pan:regionData	rdfs:range	pan:RegionData
+pan:relatedToId	owl:equivalentProperty	git-lex:relatedToId
+pan:relatedToId	owl:equivalentProperty	subtexture:relatedToId
 pan:relatedToId	rdf:type	owl:ObjectProperty
 pan:relatedToId	rdfs:domain	pan:Media
 pan:relatedToId	rdfs:label	"relatedToId"
@@ -1491,6 +1552,14 @@ pan:shortDescription	rdf:type	owl:DatatypeProperty
 pan:shortDescription	rdfs:domain	pan:Media
 pan:shortDescription	rdfs:label	"short description"
 pan:shortDescription	rdfs:range	xsd:string
+pan:sourceFile	rdf:type	owl:DatatypeProperty
+pan:sourceFile	rdfs:domain	pan:Media
+pan:sourceFile	rdfs:label	"source file"
+pan:sourceFile	rdfs:range	xsd:string
+pan:sourceFormat	rdf:type	owl:DatatypeProperty
+pan:sourceFormat	rdfs:domain	pan:Instance
+pan:sourceFormat	rdfs:label	"source format"
+pan:sourceFormat	rdfs:range	xsd:string
 pan:text	rdf:type	owl:DatatypeProperty
 pan:text	rdfs:domain	pan:Caption
 pan:text	rdfs:label	"text"
@@ -1508,7 +1577,7 @@ pan:vectorPath	rdfs:domain	pan:Embedding
 pan:vectorPath	rdfs:label	"vector path"
 pan:vectorPath	rdfs:range	xsd:string
 pan:width	rdf:type	owl:DatatypeProperty
-pan:width	rdfs:domain	git-lex:Thing
+pan:width	rdfs:domain	pan:Node
 pan:width	rdfs:label	"width"
 pan:width	rdfs:range	xsd:integer
 ravel:TextOriginValue	rdf:type	rdfs:Datatype
@@ -1701,3 +1770,27 @@ soul:visualSignature	rdf:type	owl:DatatypeProperty
 soul:visualSignature	rdfs:domain	soul:Soul
 soul:visualSignature	rdfs:label	"visual signature"
 soul:visualSignature	rdfs:range	xsd:string
+subtexture:Sequence	rdf:type	owl:Class
+subtexture:Sequence	rdfs:label	"Sequence"
+subtexture:Sequence	rdfs:subClassOf	subtexture:Thing
+subtexture:Set	rdf:type	owl:Class
+subtexture:Set	rdfs:label	"Set"
+subtexture:Set	rdfs:subClassOf	subtexture:Thing
+subtexture:Thing	rdf:type	owl:Class
+subtexture:Thing	rdfs:label	"Thing"
+subtexture:createdDate	rdf:type	owl:DatatypeProperty
+subtexture:createdDate	rdfs:domain	subtexture:Thing
+subtexture:createdDate	rdfs:label	"createdDate"
+subtexture:createdDate	rdfs:range	xsd:dateTime
+subtexture:id	rdf:type	owl:ObjectProperty
+subtexture:id	rdfs:domain	subtexture:Thing
+subtexture:id	rdfs:label	"id"
+subtexture:id	rdfs:range	git-lex:Thing
+subtexture:relatedToId	rdf:type	owl:ObjectProperty
+subtexture:relatedToId	rdfs:domain	subtexture:Thing
+subtexture:relatedToId	rdfs:label	"relatedToId"
+subtexture:relatedToId	rdfs:range	git-lex:Thing
+subtexture:updatedDate	rdf:type	owl:DatatypeProperty
+subtexture:updatedDate	rdfs:domain	subtexture:Thing
+subtexture:updatedDate	rdfs:label	"updatedDate"
+subtexture:updatedDate	rdfs:range	xsd:dateTime

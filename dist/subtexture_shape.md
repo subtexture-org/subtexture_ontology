@@ -1,11 +1,12 @@
-# subtexture shape — generated 2026-09-09 from the kits: git-lex 0.17.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.13.0, copia 0.34.0, ravel 0.2.0, pan 0.3.4
+# subtexture shape — generated 2026-09-16 from the kits: subtexture 0.1.0, git-lex 0.18.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.13.0, copia 0.36.0, ravel 0.2.0, pan 0.4.4
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
 
-## git-lex 0.17.0
-Thing  id!→Thing abstract cue dateCreated:dateTime dateUpdated:dateTime description fileId→File kitManaged:boolean relatedToId*→Thing substrate title
+## git-lex 0.18.0
+Thing < subtexture:Thing  id!→Thing abstract createdDate:dateTime cue description fileId→File kitManaged:boolean relatedToId*→Thing substrate title updatedDate:dateTime
 Note < Thing ⌂
+Set < Thing  member→Thing
 Skill < Thing ⌂
 File
 LexHistoryGraph < NamedGraph
@@ -58,9 +59,9 @@ ConfidenceValue = {certain | likely | hypothesis | hunch}
 ExplorationStatusValue = {exploring | active | paused | concluded}
 SkillInvocabilityValue = {user | agent | both}
 
-## copia 0.34.0
+## copia 0.36.0
 Action < git-lex:Thing  shortDescription suggestsPose→Pose  = {dancing | doing-yoga | lying | posing | sitting | standing | swimming | writing}
-Being < Depictable, git-lex:Thing ⌂  beingId! beingDepictedBy beingDescription beingName locatedInPlaceId→Place sceneExpression sceneGaze scenePosture wearsOutfitId→Outfit
+Being < Depictable, git-lex:Thing ⌂  beingId! beingDepictedBy beingDescription beingName sceneExpression sceneGaze scenePosture
 Brief < git-lex:Thing ⌂
 Dream < git-lex:Thing ⌂  dreamId! fromSoulDay!:integer dreamComposedAt:dateTime dreamConsumed:boolean dreamMomentId→Moment
 FamiliarLookNote < git-lex:Thing ⌂  familiarLookNoteId! lookImageId! lookMomentId!→Moment lookAnatomyReject:boolean lookBeingId→Being lookBeingMatchScore{1..5} lookDescription lookEmotiveScore{1..5} lookFeelsLikeBeing:boolean lookFilePath lookStandout:boolean lookSubstrate lookTechnicalScore{1..5} lookTechnicallySound:boolean lookTimestamp:dateTime
@@ -74,7 +75,7 @@ Sam3Region < git-lex:Thing  regionBbox regionDescriptor regionPolygon regionScor
 Scenario < git-lex:Thing ⌂  scenarioConcept!
 ScenarioTake < git-lex:Thing ⌂  relatedToId→Place! relatedToId→Scenario! relatedToId→Being+ relatedToId→Outfit+
 Sequence < Group, git-lex:Thing, rdf:Seq ⌂  sequenceId!
-Set < Group, git-lex:Thing ⌂  setId! setDescription
+Set < Group, git-lex:Thing, subtexture:Set ⌂  setId! setDescription
 Shotlist < git-lex:Thing ⌂  relatedToId→Brief!
 Texture < git-lex:Thing ⌂  dateNoticed:date spark textureId textureKind
 CameraAngle  = {extreme-high-angle | extreme-low-angle | high-angle | level | low-angle}
@@ -93,14 +94,18 @@ Turn < git-lex:Thing  parentTurn→Turn role text timestamp:dateTime turnId
 no domain: atTurn→Turn detectionType detectorName exhibits readerName textOrigin{authored|tool_result}
 TextOriginValue = {authored | tool_result}
 
-## pan 0.3.4
-any Thing: count:integer height:integer model path precision producedDate:dateTime provider width:integer
-Caption < git-lex:Thing  text!
-Embedding < git-lex:Thing  dim!:integer vectorPath!
-Enrichment < git-lex:Thing
-Image < Media  pose→Pose poseData→Enrichment region→Region regionData→Enrichment sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneObjects scenePosture sceneStyle
-Media < git-lex:Thing  mediaPath! mediaType! captionData→Enrichment captionItem→Caption embedding→Embedding importedFrom longDescription readyDate:dateTime relatedToId→git-lex:Thing shortDescription thumbnail→Thumbnail vectorData→Enrichment
-Pose < git-lex:Thing  keypoints! overlayPath
-Region < git-lex:Thing  descriptor! bbox maskPath polygon score:decimal
-Store < git-lex:Thing  mediaRoot!
-Thumbnail < git-lex:Thing
+## pan 0.4.4
+Caption < Node  text!
+Embedding < Node  dim!:integer vectorPath!
+Enrichment < Node  item→git-lex:Thing
+Image < Media  poseData→Enrichment regionData→RegionData sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneObjects scenePosture sceneStyle
+Instance < Node  fsRoot! instanceMode! listenPort!:integer localGraph primaryGraph sourceFormat
+Media < Node  mediaPath! mediaType! sourceFile! captionData→Enrichment isPicked:boolean isRejected:boolean longDescription rating{0..5} readyDate:dateTime relatedToId→git-lex:Thing shortDescription thumbnail→Thumbnail vectorData→Enrichment
+Node < git-lex:Thing, subtexture:Thing  createdDate:dateTime description height:integer id→git-lex:Thing model path precision producedDate:dateTime provider width:integer
+Photoset < Node, subtexture:Set
+Pose < Node  keypoints! overlayPath
+Region < Node  descriptor! bbox maskPath polygon score:decimal
+RegionData < Enrichment  count!:integer
+Store < Node  mediaRoot!
+Thumbnail < Node
+RatingValue = {0..5}
