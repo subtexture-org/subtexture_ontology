@@ -1,12 +1,12 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@c4af1aa
+# source: subtexture 0.1.0 subtexture@fdabda6
 # source: git-lex 0.18.1 git-lex-kit-base@6fa142b
 # source: fm 0.1.0 git-lex-kit-base@6fa142b
 # source: md 0.2 git-lex-kit-base@6fa142b
 # source: git 0.3.0 git-lex-kit-base@6fa142b
 # source: git2 0.3.0 git-lex-kit-base@6fa142b
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
-# source: copia 0.40.0 git-lex-kit-copia@61eb00e
+# source: copia 0.41.0 git-lex-kit-copia@77b1631
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
 # source: pan 0.4.7 git-lex-kit-pan@3af666e
 @base <https://repolex.ai/>
@@ -27,7 +27,7 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.40.0"
+<ontology/copia>	owl:versionInfo	"0.41.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
 <ontology/git-lex/>	owl:versionInfo	"0.18.1"
@@ -101,12 +101,6 @@ copia:ScenarioTake	git-lex:foldered	"true"^^xsd:boolean
 copia:ScenarioTake	rdf:type	owl:Class
 copia:ScenarioTake	rdfs:label	"ScenarioTake"
 copia:ScenarioTake	rdfs:subClassOf	git-lex:Thing
-copia:Sequence	git-lex:foldered	"true"^^xsd:boolean
-copia:Sequence	rdf:type	owl:Class
-copia:Sequence	rdfs:label	"Sequence"
-copia:Sequence	rdfs:subClassOf	git-lex:Thing
-copia:Sequence	rdfs:subClassOf	rdf:Seq
-copia:Sequence	rdfs:subClassOf	subtexture:Sequence
 copia:Set	git-lex:foldered	"true"^^xsd:boolean
 copia:Set	rdf:type	owl:Class
 copia:Set	rdfs:label	"Set"
@@ -307,11 +301,6 @@ copia:inPlaceId	rdf:type	owl:ObjectProperty
 copia:inPlaceId	rdfs:domain	copia:Item
 copia:inPlaceId	rdfs:label	"in place id"
 copia:inPlaceId	rdfs:range	copia:Place
-copia:inSequenceId	copia:ordering	"bag"
-copia:inSequenceId	rdf:type	owl:ObjectProperty
-copia:inSequenceId	rdfs:domain	copia:Moment
-copia:inSequenceId	rdfs:label	"in sequence id"
-copia:inSequenceId	rdfs:range	copia:Sequence
 copia:inSetId	copia:ordering	"bag"
 copia:inSetId	rdf:type	owl:ObjectProperty
 copia:inSetId	rdfs:domain	copia:Moment
@@ -575,14 +564,6 @@ copia:seed	rdf:type	owl:DatatypeProperty
 copia:seed	rdfs:domain	copia:Moment
 copia:seed	rdfs:label	"seed"
 copia:seed	rdfs:range	xsd:string
-copia:sequence	rdf:type	owl:DatatypeProperty
-copia:sequence	rdfs:domain	copia:Moment
-copia:sequence	rdfs:label	"sequence"
-copia:sequence	rdfs:range	xsd:integer
-copia:sequenceId	rdf:type	owl:DatatypeProperty
-copia:sequenceId	rdfs:domain	copia:Sequence
-copia:sequenceId	rdfs:label	"sequenceId"
-copia:sequenceId	rdfs:range	xsd:string
 copia:sessionId	rdf:type	owl:DatatypeProperty
 copia:sessionId	rdfs:domain	copia:Moment
 copia:sessionId	rdfs:label	"session id"

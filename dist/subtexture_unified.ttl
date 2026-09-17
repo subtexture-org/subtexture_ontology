@@ -18,7 +18,7 @@
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
     owl:imports soul: ;
-    owl:versionInfo "0.40.0" .
+    owl:versionInfo "0.41.0" .
 
 copia:ScenarioTake a owl:Class ;
     rdfs:label "ScenarioTake" ;
@@ -193,13 +193,6 @@ copia:inPlaceId a owl:ObjectProperty ;
     rdfs:comment "The Place this item sits in (for ambient props). Joined by placeId." ;
     rdfs:domain copia:Item ;
     rdfs:range copia:Place .
-
-copia:inSequenceId a owl:ObjectProperty ;
-    rdfs:label "in sequence id" ;
-    rdfs:comment "A Sequence this Moment belongs to. Multi-valued — one YAML list item per Sequence; do not repeat the key. Joined by the sequence's id. Members SHOULD also declare copia:sequence for the ordinal position." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range copia:Sequence ;
-    copia:ordering "bag" .
 
 copia:inSetId a owl:ObjectProperty ;
     rdfs:label "in set id" ;
@@ -1270,6 +1263,11 @@ soul:visualSignature a owl:DatatypeProperty ;
     rdfs:comment "The foundational vocabulary for the Subtexture ecosystem, defining the universal concepts of Thing, Set, and Sequence." ;
     owl:versionInfo "0.1.0" .
 
+subtexture:Sequence a owl:Class ;
+    rdfs:label "Sequence" ;
+    rdfs:comment "An ordered collection of Things." ;
+    rdfs:subClassOf subtexture:Thing .
+
 copia:AffordanceValue a rdfs:Datatype ;
     owl:oneOf ( "wearable" "holdable" "prop" ) .
 
@@ -1718,18 +1716,6 @@ copia:seed a owl:DatatypeProperty ;
     rdfs:domain copia:Moment ;
     rdfs:range xsd:string .
 
-copia:sequence a owl:DatatypeProperty ;
-    rdfs:label "sequence" ;
-    rdfs:comment "This Moment's ordinal position within a Sequence-group it's in (the comic-book/storyline case). Optional; absent = unordered membership." ;
-    rdfs:domain copia:Moment ;
-    rdfs:range xsd:integer .
-
-copia:sequenceId a owl:DatatypeProperty ;
-    rdfs:label "sequenceId" ;
-    rdfs:comment "Unique identifier for this Sequence (== filename)." ;
-    rdfs:domain copia:Sequence ;
-    rdfs:range xsd:string .
-
 copia:sessionId a owl:DatatypeProperty ;
     rdfs:label "session id" ;
     rdfs:comment "The conversation session this Moment came from." ;
@@ -2146,11 +2132,6 @@ soul:soulId a owl:DatatypeProperty ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
-subtexture:Sequence a owl:Class ;
-    rdfs:label "Sequence" ;
-    rdfs:comment "An ordered collection of Things." ;
-    rdfs:subClassOf subtexture:Thing .
-
 subtexture:updatedDate a owl:DatatypeProperty ;
     rdfs:label "updatedDate" ;
     rdfs:comment "When this entity was last updated, ISO-8601 with offset." ;
@@ -2174,17 +2155,6 @@ The story in order, one line per act. An act is one skill run, roughly 24 to 30 
 ## What a scene must provide
 What a room must have for this story to be possible at all - a doorway to glance toward, layers that can come off. Without this, a story that failed and a room that could not carry it look identical.
 """ ;
-    git-lex:foldered true .
-
-copia:Sequence a owl:Class ;
-    rdfs:label "Sequence" ;
-    rdfs:comment "An ORDERED group of Moments (a storyline / comic). Members SHOULD declare copia:sequence." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty copia:sequenceId ],
-        rdf:Seq,
-        git-lex:Thing,
-        subtexture:Sequence ;
     git-lex:foldered true .
 
 copia:contrapposto a copia:Pose ;
@@ -2747,12 +2717,6 @@ copia:FamiliarLookNote a owl:Class ;
     rdfs:comment "The familiar's living note on one image she has deliberately viewed. Created at first look, updated at every later look. Frontmatter carries the current verdicts; the body holds the dated felt notes; git holds the history." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty copia:lookFeelsLikeBeing ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:lookStandout ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
             owl:onProperty copia:lookDescription ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
@@ -2790,6 +2754,12 @@ copia:FamiliarLookNote a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:lookTechnicallySound ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookFeelsLikeBeing ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty copia:lookStandout ],
         git-lex:Thing ;
     git-lex:foldered true .
 
@@ -2857,9 +2827,6 @@ copia:Moment a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty copia:momentId ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty copia:sequence ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty copia:promptFragment ],
