@@ -1,4 +1,4 @@
-# subtexture shape — generated 2026-09-16 from the kits: subtexture 0.1.0, git-lex 0.18.1, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.13.0, copia 0.36.0, ravel 0.2.0, pan 0.4.4
+# subtexture shape — generated 2026-09-16 from the kits: subtexture 0.1.0, git-lex 0.18.1, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.13.0, copia 0.36.0, ravel 0.2.0, pan 0.4.5
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
@@ -93,11 +93,12 @@ Turn < git-lex:Thing  parentTurn→Turn role text timestamp:dateTime turnId
 no domain: atTurn→Turn detectionType detectorName exhibits readerName textOrigin{authored|tool_result}
 TextOriginValue = {authored | tool_result}
 
-## pan 0.4.4
+## pan 0.4.5
 Caption < Node  text!
+Depth < Node  depthMapPath! depthMax!:decimal depthMin!:decimal
 Embedding < Node  dim!:integer vectorPath!
 Enrichment < Node  item→git-lex:Thing
-Image < Media  poseData→Enrichment regionData→RegionData sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneObjects scenePosture sceneStyle
+Image < Media  depthData→Enrichment poseData→Enrichment regionData→RegionData sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneObjects scenePosture sceneStyle
 Instance < Node  fsRoot! instanceMode! listenPort!:integer localGraph primaryGraph sourceFormat
 Media < Node  mediaPath! mediaType! sourceFile! captionData→Enrichment isPicked:boolean isRejected:boolean longDescription rating{0..5} readyDate:dateTime relatedToId→git-lex:Thing shortDescription thumbnail→Thumbnail vectorData→Enrichment
 Node < git-lex:Thing, subtexture:Thing  createdDate:dateTime description height:integer id→git-lex:Thing model path precision producedDate:dateTime provider width:integer

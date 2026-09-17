@@ -1,5 +1,5 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@dbde36a
+# source: subtexture 0.1.0 subtexture@f084851
 # source: git-lex 0.18.1 git-lex-kit-base@7b25e4c
 # source: fm 0.1.0 git-lex-kit-base@7b25e4c
 # source: md 0.2 git-lex-kit-base@7b25e4c
@@ -8,7 +8,7 @@
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
 # source: copia 0.36.0 git-lex-kit-copia@3fe4163
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
-# source: pan 0.4.4 git-lex-kit-pan@a728e48
+# source: pan 0.4.5 git-lex-kit-pan@4077ce5
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -33,7 +33,7 @@
 <ontology/git-lex/>	owl:versionInfo	"0.18.1"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
-<ontology/pan>	owl:versionInfo	"0.4.4"
+<ontology/pan>	owl:versionInfo	"0.4.5"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
 <ontology/ravel>	owl:versionInfo	"0.2.0"
@@ -1298,6 +1298,9 @@ md:unresolvedLink	rdfs:range	xsd:string
 pan:Caption	rdf:type	owl:Class
 pan:Caption	rdfs:label	"Caption"
 pan:Caption	rdfs:subClassOf	pan:Node
+pan:Depth	rdf:type	owl:Class
+pan:Depth	rdfs:label	"Depth"
+pan:Depth	rdfs:subClassOf	pan:Node
 pan:Embedding	rdf:type	owl:Class
 pan:Embedding	rdfs:label	"Embedding"
 pan:Embedding	rdfs:subClassOf	pan:Node
@@ -1356,6 +1359,22 @@ pan:createdDate	rdf:type	owl:DatatypeProperty
 pan:createdDate	rdfs:domain	pan:Node
 pan:createdDate	rdfs:label	"created date"
 pan:createdDate	rdfs:range	xsd:dateTime
+pan:depthData	rdf:type	owl:ObjectProperty
+pan:depthData	rdfs:domain	pan:Image
+pan:depthData	rdfs:label	"depth data"
+pan:depthData	rdfs:range	pan:Enrichment
+pan:depthMapPath	rdf:type	owl:DatatypeProperty
+pan:depthMapPath	rdfs:domain	pan:Depth
+pan:depthMapPath	rdfs:label	"depth map path"
+pan:depthMapPath	rdfs:range	xsd:string
+pan:depthMax	rdf:type	owl:DatatypeProperty
+pan:depthMax	rdfs:domain	pan:Depth
+pan:depthMax	rdfs:label	"depth max"
+pan:depthMax	rdfs:range	xsd:decimal
+pan:depthMin	rdf:type	owl:DatatypeProperty
+pan:depthMin	rdfs:domain	pan:Depth
+pan:depthMin	rdfs:label	"depth min"
+pan:depthMin	rdfs:range	xsd:decimal
 pan:description	owl:equivalentProperty	git-lex:description
 pan:description	rdf:type	owl:DatatypeProperty
 pan:description	rdfs:domain	pan:Node

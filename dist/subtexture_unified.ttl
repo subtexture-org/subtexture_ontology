@@ -1071,7 +1071,7 @@ git-lex:version a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.4" .
+    owl:versionInfo "0.4.5" .
 
 pan:Photoset a owl:Class ;
     rdfs:label "Photoset" ;
@@ -1101,6 +1101,12 @@ pan:createdDate a owl:DatatypeProperty ;
     rdfs:range xsd:dateTime ;
     owl:equivalentProperty git-lex:createdDate,
         subtexture:createdDate .
+
+pan:depthData a owl:ObjectProperty ;
+    rdfs:label "depth data" ;
+    rdfs:comment "Reference to a depth-estimation output file holding this image's depth map." ;
+    rdfs:domain pan:Image ;
+    rdfs:range pan:Enrichment .
 
 pan:description a owl:DatatypeProperty ;
     rdfs:label "description" ;
@@ -2177,6 +2183,24 @@ pan:count a owl:DatatypeProperty ;
     rdfs:domain pan:RegionData ;
     rdfs:range xsd:integer .
 
+pan:depthMapPath a owl:DatatypeProperty ;
+    rdfs:label "depth map path" ;
+    rdfs:comment "Path to the 8-bit normalized depth map PNG, relative to pan:mediaRoot. 0 = nearest, 255 = farthest." ;
+    rdfs:domain pan:Depth ;
+    rdfs:range xsd:string .
+
+pan:depthMax a owl:DatatypeProperty ;
+    rdfs:label "depth max" ;
+    rdfs:comment "Upper bound of raw model depth the map was normalized from. Needed to compare maps." ;
+    rdfs:domain pan:Depth ;
+    rdfs:range xsd:decimal .
+
+pan:depthMin a owl:DatatypeProperty ;
+    rdfs:label "depth min" ;
+    rdfs:comment "Lower bound of raw model depth the map was normalized from. Needed to compare maps." ;
+    rdfs:domain pan:Depth ;
+    rdfs:range xsd:decimal .
+
 pan:descriptor a owl:DatatypeProperty ;
     rdfs:label "descriptor" ;
     rdfs:comment "What the model called the thing in this region (person, keyboard) — the prompt it answered. Description, never identity." ;
@@ -2517,23 +2541,11 @@ pan:RegionData a owl:Class ;
             owl:onProperty pan:count ],
         pan:Enrichment .
 
-pan:height a owl:DatatypeProperty ;
-    rdfs:label "height" ;
-    rdfs:comment "Pixel height." ;
-    rdfs:domain pan:Node ;
-    rdfs:range xsd:integer .
-
 pan:path a owl:DatatypeProperty ;
     rdfs:label "path" ;
     rdfs:comment "Location of the file this record refers to, relative to the store's pan:mediaRoot. Declared, never inferred." ;
     rdfs:domain pan:Node ;
     rdfs:range xsd:string .
-
-pan:width a owl:DatatypeProperty ;
-    rdfs:label "width" ;
-    rdfs:comment "Pixel width." ;
-    rdfs:domain pan:Node ;
-    rdfs:range xsd:integer .
 
 soul:Note a owl:Class ;
     rdfs:label "Note" ;
@@ -2592,6 +2604,47 @@ git2:Blob a owl:Class ;
 git2:DiffDelta a owl:Class ;
     rdfs:label "DiffDelta" ;
     rdfs:comment "A single file change within a diff (git2::DiffDelta): a status plus an old and new file side." .
+
+pan:Depth a owl:Class ;
+    rdfs:label "Depth" ;
+    rdfs:comment "One monocular depth estimate: a normalized depth map for the whole image, with the range it was normalized from." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty git-lex:id ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:model ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:depthMapPath ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:depthMin ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:depthMax ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:width ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:height ],
+        pan:Node .
+
+pan:height a owl:DatatypeProperty ;
+    rdfs:label "height" ;
+    rdfs:comment "Pixel height." ;
+    rdfs:domain pan:Node ;
+    rdfs:range xsd:integer .
+
+pan:width a owl:DatatypeProperty ;
+    rdfs:label "width" ;
+    rdfs:comment "Pixel width." ;
+    rdfs:domain pan:Node ;
+    rdfs:range xsd:integer .
 
 soul:Foundation a owl:Class ;
     rdfs:label "Foundation" ;
@@ -2706,23 +2759,6 @@ git2:Reference a owl:Class ;
     rdfs:label "Reference" ;
     rdfs:comment "A git reference (git2::Reference): a named pointer to an object (branch or tag)." .
 
-pan:Enrichment a owl:Class ;
-    rdfs:label "Enrichment" ;
-    rdfs:comment "A reference to one stage's output file for one media object: which model, where the file is, when produced, and (pan:item) the records it holds. The image's own index of what exists for it." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty git-lex:id ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:model ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:path ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:producedDate ],
-        pan:Node .
-
 pan:Region a owl:Class ;
     rdfs:label "Region" ;
     rdfs:comment "One segmented region: an outline around one detected thing, with the model's own word for it in pan:descriptor." ;
@@ -2751,12 +2787,6 @@ pan:Region a owl:Class ;
             owl:maxCardinality 1 ;
             owl:onProperty pan:maskPath ],
         pan:Node .
-
-pan:model a owl:DatatypeProperty ;
-    rdfs:label "model" ;
-    rdfs:comment "The model that produced this record, as configured for the endpoint that ran. Data, not identity." ;
-    rdfs:domain pan:Node ;
-    rdfs:range xsd:string .
 
 soul:Skill a owl:Class ;
     rdfs:label "Skill" ;
@@ -2817,6 +2847,23 @@ git-lex:relatedToId a owl:ObjectProperty ;
     rdfs:range git-lex:Thing ;
     owl:equivalentProperty subtexture:relatedToId .
 
+pan:Enrichment a owl:Class ;
+    rdfs:label "Enrichment" ;
+    rdfs:comment "A reference to one stage's output file for one media object: which model, where the file is, when produced, and (pan:item) the records it holds. The image's own index of what exists for it." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty git-lex:id ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:model ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:path ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        pan:Node .
+
 pan:Instance a owl:Class ;
     rdfs:label "Instance" ;
     rdfs:comment "One pand deployment: its primary graph, an optional pan-ui cache graph, its storage root, its mode and its port. Written by pand at start; never authored." ;
@@ -2843,16 +2890,22 @@ pan:Instance a owl:Class ;
             owl:onProperty pan:sourceFormat ],
         pan:Node .
 
-pan:producedDate a owl:DatatypeProperty ;
-    rdfs:label "produced date" ;
-    rdfs:comment "When pand wrote this record, RFC3339 in system local time." ;
+pan:model a owl:DatatypeProperty ;
+    rdfs:label "model" ;
+    rdfs:comment "The model that produced this record, as configured for the endpoint that ran. Data, not identity." ;
     rdfs:domain pan:Node ;
-    rdfs:range xsd:dateTime .
+    rdfs:range xsd:string .
 
 git-lex:Repo a owl:Class ;
     rdfs:label "Repo" ;
     rdfs:comment "A git repository under git-lex management: a git2:Repository that additionally carries .lex/repo.yml — its kit, genesis identity, and the repo facts git-lex itself maintains." ;
     rdfs:subClassOf git2:Repository .
+
+pan:producedDate a owl:DatatypeProperty ;
+    rdfs:label "produced date" ;
+    rdfs:comment "When pand wrote this record, RFC3339 in system local time." ;
+    rdfs:domain pan:Node ;
+    rdfs:range xsd:dateTime .
 
 ravel:Turn a owl:Class ;
     rdfs:label "Turn" ;
