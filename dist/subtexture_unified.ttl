@@ -938,22 +938,12 @@ git-lex:version a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.6" .
+    owl:versionInfo "0.4.7" .
 
-pan:Photoset a owl:Class ;
-    rdfs:label "Photoset" ;
-    rdfs:comment "An unordered set of Pan media a person curates; its own file photosets/<id>.xml on disk, from which the graph is rebuilt. Do not put an ordering on it." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:id ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:createdDate ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty pan:description ],
-        pan:Node,
-        subtexture:Set .
+pan:ImageSet a owl:Class ;
+    rdfs:label "ImageSet" ;
+    rdfs:comment "An unordered set of Pan media holding only pan:Image; its own file imagesets/<id>.xml on disk, from which the graph is rebuilt. Do not put an ordering on it." ;
+    rdfs:subClassOf pan:MediaSet .
 
 pan:captionData a owl:ObjectProperty ;
     rdfs:label "caption data" ;
@@ -1955,6 +1945,21 @@ pan:Caption a owl:Class ;
             owl:cardinality 1 ;
             owl:onProperty pan:text ],
         pan:Node .
+
+pan:MediaSet a owl:Class ;
+    rdfs:label "MediaSet" ;
+    rdfs:comment "An unordered set of Pan media of any kind (image, audio, video) a person curates; own file on disk; no ordering." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:id ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:createdDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:description ],
+        pan:Node,
+        subtexture:Set .
 
 pan:RatingValue a rdfs:Datatype ;
     owl:onDatatype xsd:integer ;

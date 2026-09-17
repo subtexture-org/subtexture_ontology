@@ -1,5 +1,5 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@eb0f856
+# source: subtexture 0.1.0 subtexture@b87acae
 # source: git-lex 0.18.1 git-lex-kit-base@6fa142b
 # source: fm 0.1.0 git-lex-kit-base@6fa142b
 # source: md 0.2 git-lex-kit-base@6fa142b
@@ -8,7 +8,7 @@
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
 # source: copia 0.37.0 git-lex-kit-copia@f301b90
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
-# source: pan 0.4.6 git-lex-kit-pan@156024e
+# source: pan 0.4.7 git-lex-kit-pan@92526f7
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -33,7 +33,7 @@
 <ontology/git-lex/>	owl:versionInfo	"0.18.1"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
-<ontology/pan>	owl:versionInfo	"0.4.6"
+<ontology/pan>	owl:versionInfo	"0.4.7"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
 <ontology/ravel>	owl:versionInfo	"0.2.0"
@@ -1195,20 +1195,23 @@ pan:Enrichment	rdfs:subClassOf	pan:Node
 pan:Image	rdf:type	owl:Class
 pan:Image	rdfs:label	"Image"
 pan:Image	rdfs:subClassOf	pan:Media
+pan:ImageSet	rdf:type	owl:Class
+pan:ImageSet	rdfs:label	"ImageSet"
+pan:ImageSet	rdfs:subClassOf	pan:MediaSet
 pan:Instance	rdf:type	owl:Class
 pan:Instance	rdfs:label	"Instance"
 pan:Instance	rdfs:subClassOf	pan:Node
 pan:Media	rdf:type	owl:Class
 pan:Media	rdfs:label	"Media"
 pan:Media	rdfs:subClassOf	pan:Node
+pan:MediaSet	rdf:type	owl:Class
+pan:MediaSet	rdfs:label	"MediaSet"
+pan:MediaSet	rdfs:subClassOf	pan:Node
+pan:MediaSet	rdfs:subClassOf	subtexture:Set
 pan:Node	rdf:type	owl:Class
 pan:Node	rdfs:label	"Node"
 pan:Node	rdfs:subClassOf	git-lex:Thing
 pan:Node	rdfs:subClassOf	subtexture:Thing
-pan:Photoset	rdf:type	owl:Class
-pan:Photoset	rdfs:label	"Photoset"
-pan:Photoset	rdfs:subClassOf	pan:Node
-pan:Photoset	rdfs:subClassOf	subtexture:Set
 pan:Pose	rdf:type	owl:Class
 pan:Pose	rdfs:label	"Pose"
 pan:Pose	rdfs:subClassOf	pan:Node
