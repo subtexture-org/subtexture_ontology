@@ -1,14 +1,14 @@
 # ontology: subtexture_unified
-# source: subtexture 0.1.0 subtexture@fdabda6
-# source: git-lex 0.18.1 git-lex-kit-base@6fa142b
-# source: fm 0.1.0 git-lex-kit-base@6fa142b
-# source: md 0.2 git-lex-kit-base@6fa142b
-# source: git 0.3.0 git-lex-kit-base@6fa142b
-# source: git2 0.3.0 git-lex-kit-base@6fa142b
+# source: subtexture 0.2.0 subtexture@d117b48
+# source: git-lex 0.18.2 git-lex-kit-base@6125351
+# source: fm 0.1.0 git-lex-kit-base@6125351
+# source: md 0.2 git-lex-kit-base@6125351
+# source: git 0.3.0 git-lex-kit-base@6125351
+# source: git2 0.3.0 git-lex-kit-base@6125351
 # source: soul 0.13.0 git-lex-kit-soul@f34ac2c
 # source: copia 0.41.0 git-lex-kit-copia@77b1631
 # source: ravel 0.2.0 git-lex-kit-ravel@66d78dd
-# source: pan 0.4.7 git-lex-kit-pan@3af666e
+# source: pan 0.4.17 git-lex-kit-pan@ceb5cb1
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -30,10 +30,10 @@
 <ontology/copia>	owl:versionInfo	"0.41.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
-<ontology/git-lex/>	owl:versionInfo	"0.18.1"
+<ontology/git-lex/>	owl:versionInfo	"0.18.2"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
-<ontology/pan>	owl:versionInfo	"0.4.7"
+<ontology/pan>	owl:versionInfo	"0.4.17"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
 <ontology/ravel>	owl:versionInfo	"0.2.0"
@@ -42,7 +42,7 @@
 <ontology/soul>	owl:versionInfo	"0.13.0"
 <ontology/soul>	rdf:type	owl:Ontology
 <ontology/soul>	rdfs:label	"Soul Kit Ontology"
-<ontology/subtexture>	owl:versionInfo	"0.1.0"
+<ontology/subtexture>	owl:versionInfo	"0.2.0"
 <ontology/subtexture>	rdf:type	owl:Ontology
 <ontology/subtexture>	rdfs:label	"Subtexture Base Ontology"
 copia:Action	rdf:type	owl:Class
@@ -683,6 +683,7 @@ git-lex:LexHistoryGraph	rdfs:subClassOf	git-lex:NamedGraph
 git-lex:NamedGraph	rdf:type	owl:Class
 git-lex:NamedGraph	rdfs:label	"NamedGraph"
 git-lex:NamedGraph	rdfs:subClassOf	sd:NamedGraph
+git-lex:NamedGraph	rdfs:subClassOf	subtexture:NamedGraph
 git-lex:Note	git-lex:foldered	"true"^^xsd:boolean
 git-lex:Note	rdf:type	owl:Class
 git-lex:Note	rdfs:label	"Note"
@@ -1140,6 +1141,8 @@ pan:Region	rdfs:subClassOf	pan:Node
 pan:RegionData	rdf:type	owl:Class
 pan:RegionData	rdfs:label	"Region data"
 pan:RegionData	rdfs:subClassOf	pan:Enrichment
+pan:ScoreValue	owl:onDatatype	xsd:decimal
+pan:ScoreValue	rdf:type	rdfs:Datatype
 pan:Store	rdf:type	owl:Class
 pan:Store	rdfs:label	"Store"
 pan:Store	rdfs:subClassOf	pan:Node
@@ -1196,6 +1199,10 @@ pan:dim	rdf:type	owl:DatatypeProperty
 pan:dim	rdfs:domain	pan:Embedding
 pan:dim	rdfs:label	"dimension"
 pan:dim	rdfs:range	xsd:integer
+pan:enrichmentCompleteDate	rdf:type	owl:DatatypeProperty
+pan:enrichmentCompleteDate	rdfs:domain	pan:Media
+pan:enrichmentCompleteDate	rdfs:label	"enrichment complete date"
+pan:enrichmentCompleteDate	rdfs:range	xsd:dateTime
 pan:fsRoot	rdf:type	owl:DatatypeProperty
 pan:fsRoot	rdfs:domain	pan:Instance
 pan:fsRoot	rdfs:label	"filesystem root"
@@ -1210,6 +1217,34 @@ pan:id	rdf:type	owl:ObjectProperty
 pan:id	rdfs:domain	pan:Node
 pan:id	rdfs:label	"id"
 pan:id	rdfs:range	git-lex:Thing
+pan:imageAestheticCritique	rdf:type	owl:DatatypeProperty
+pan:imageAestheticCritique	rdfs:domain	pan:Image
+pan:imageAestheticCritique	rdfs:label	"image aesthetic critique"
+pan:imageAestheticCritique	rdfs:range	xsd:string
+pan:imageAestheticScore	rdf:type	owl:DatatypeProperty
+pan:imageAestheticScore	rdfs:domain	pan:Image
+pan:imageAestheticScore	rdfs:label	"image aesthetic score"
+pan:imageAestheticScore	rdfs:range	pan:ScoreValue
+pan:imageAnatomyCritique	rdf:type	owl:DatatypeProperty
+pan:imageAnatomyCritique	rdfs:domain	pan:Image
+pan:imageAnatomyCritique	rdfs:label	"image anatomy critique"
+pan:imageAnatomyCritique	rdfs:range	xsd:string
+pan:imageAnatomyScore	rdf:type	owl:DatatypeProperty
+pan:imageAnatomyScore	rdfs:domain	pan:Image
+pan:imageAnatomyScore	rdfs:label	"image anatomy score"
+pan:imageAnatomyScore	rdfs:range	pan:ScoreValue
+pan:imageSha256Hash	rdf:type	owl:DatatypeProperty
+pan:imageSha256Hash	rdfs:domain	pan:Image
+pan:imageSha256Hash	rdfs:label	"image sha256 hash"
+pan:imageSha256Hash	rdfs:range	xsd:string
+pan:imageTechnicalCritique	rdf:type	owl:DatatypeProperty
+pan:imageTechnicalCritique	rdfs:domain	pan:Image
+pan:imageTechnicalCritique	rdfs:label	"image technical critique"
+pan:imageTechnicalCritique	rdfs:range	xsd:string
+pan:imageTechnicalScore	rdf:type	owl:DatatypeProperty
+pan:imageTechnicalScore	rdfs:domain	pan:Image
+pan:imageTechnicalScore	rdfs:label	"image technical score"
+pan:imageTechnicalScore	rdfs:range	pan:ScoreValue
 pan:instanceMode	rdf:type	owl:DatatypeProperty
 pan:instanceMode	rdfs:domain	pan:Instance
 pan:instanceMode	rdfs:label	"instance mode"
@@ -1238,10 +1273,10 @@ pan:localGraph	rdf:type	owl:DatatypeProperty
 pan:localGraph	rdfs:domain	pan:Instance
 pan:localGraph	rdfs:label	"local graph"
 pan:localGraph	rdfs:range	xsd:string
-pan:longDescription	rdf:type	owl:DatatypeProperty
-pan:longDescription	rdfs:domain	pan:Media
-pan:longDescription	rdfs:label	"long description"
-pan:longDescription	rdfs:range	xsd:string
+pan:longCaption	rdf:type	owl:DatatypeProperty
+pan:longCaption	rdfs:domain	pan:Media
+pan:longCaption	rdfs:label	"long caption"
+pan:longCaption	rdfs:range	xsd:string
 pan:maskPath	rdf:type	owl:DatatypeProperty
 pan:maskPath	rdfs:domain	pan:Region
 pan:maskPath	rdfs:label	"mask path"
@@ -1262,6 +1297,14 @@ pan:model	rdf:type	owl:DatatypeProperty
 pan:model	rdfs:domain	pan:Node
 pan:model	rdfs:label	"model"
 pan:model	rdfs:range	xsd:string
+pan:modelPromptPath	rdf:type	owl:DatatypeProperty
+pan:modelPromptPath	rdfs:domain	pan:Node
+pan:modelPromptPath	rdfs:label	"prompt path"
+pan:modelPromptPath	rdfs:range	xsd:string
+pan:modelReplyPath	rdf:type	owl:DatatypeProperty
+pan:modelReplyPath	rdfs:domain	pan:Enrichment
+pan:modelReplyPath	rdfs:label	"model reply path"
+pan:modelReplyPath	rdfs:range	xsd:string
 pan:overlayPath	rdf:type	owl:DatatypeProperty
 pan:overlayPath	rdfs:domain	pan:Pose
 pan:overlayPath	rdfs:label	"overlay path"
@@ -1298,10 +1341,6 @@ pan:rating	rdf:type	owl:DatatypeProperty
 pan:rating	rdfs:domain	pan:Media
 pan:rating	rdfs:label	"rating"
 pan:rating	rdfs:range	pan:RatingValue
-pan:readyDate	rdf:type	owl:DatatypeProperty
-pan:readyDate	rdfs:domain	pan:Media
-pan:readyDate	rdfs:label	"ready date"
-pan:readyDate	rdfs:range	xsd:dateTime
 pan:regionData	rdf:type	owl:ObjectProperty
 pan:regionData	rdfs:domain	pan:Image
 pan:regionData	rdfs:label	"region data"
@@ -1312,6 +1351,22 @@ pan:relatedToId	rdf:type	owl:ObjectProperty
 pan:relatedToId	rdfs:domain	pan:Media
 pan:relatedToId	rdfs:label	"relatedToId"
 pan:relatedToId	rdfs:range	git-lex:Thing
+pan:renderRequestInformation	rdf:type	owl:DatatypeProperty
+pan:renderRequestInformation	rdfs:domain	pan:Media
+pan:renderRequestInformation	rdfs:label	"render request information"
+pan:renderRequestInformation	rdfs:range	xsd:string
+pan:requestMinConfidence	rdf:type	owl:DatatypeProperty
+pan:requestMinConfidence	rdfs:domain	pan:RegionData
+pan:requestMinConfidence	rdfs:label	"request minimum confidence"
+pan:requestMinConfidence	rdfs:range	xsd:decimal
+pan:requestNouns	rdf:type	owl:DatatypeProperty
+pan:requestNouns	rdfs:domain	pan:RegionData
+pan:requestNouns	rdfs:label	"request nouns"
+pan:requestNouns	rdfs:range	xsd:string
+pan:requestPolygonVerts	rdf:type	owl:DatatypeProperty
+pan:requestPolygonVerts	rdfs:domain	pan:RegionData
+pan:requestPolygonVerts	rdfs:label	"request polygon vertices"
+pan:requestPolygonVerts	rdfs:range	xsd:integer
 pan:sceneAction	rdf:type	owl:DatatypeProperty
 pan:sceneAction	rdfs:domain	pan:Image
 pan:sceneAction	rdfs:label	"scene action"
@@ -1364,14 +1419,18 @@ pan:sceneStyle	rdf:type	owl:DatatypeProperty
 pan:sceneStyle	rdfs:domain	pan:Image
 pan:sceneStyle	rdfs:label	"scene style"
 pan:sceneStyle	rdfs:range	xsd:string
+pan:sceneSubjectOrientation	rdf:type	owl:DatatypeProperty
+pan:sceneSubjectOrientation	rdfs:domain	pan:Image
+pan:sceneSubjectOrientation	rdfs:label	"scene subject orientation"
+pan:sceneSubjectOrientation	rdfs:range	xsd:string
 pan:score	rdf:type	owl:DatatypeProperty
 pan:score	rdfs:domain	pan:Region
 pan:score	rdfs:label	"score"
 pan:score	rdfs:range	xsd:decimal
-pan:shortDescription	rdf:type	owl:DatatypeProperty
-pan:shortDescription	rdfs:domain	pan:Media
-pan:shortDescription	rdfs:label	"short description"
-pan:shortDescription	rdfs:range	xsd:string
+pan:shortCaption	rdf:type	owl:DatatypeProperty
+pan:shortCaption	rdfs:domain	pan:Media
+pan:shortCaption	rdfs:label	"short caption"
+pan:shortCaption	rdfs:range	xsd:string
 pan:sourceFile	rdf:type	owl:DatatypeProperty
 pan:sourceFile	rdfs:domain	pan:Media
 pan:sourceFile	rdfs:label	"source file"
@@ -1590,6 +1649,9 @@ soul:visualSignature	rdf:type	owl:DatatypeProperty
 soul:visualSignature	rdfs:domain	soul:Soul
 soul:visualSignature	rdfs:label	"visual signature"
 soul:visualSignature	rdfs:range	xsd:string
+subtexture:NamedGraph	rdf:type	owl:Class
+subtexture:NamedGraph	rdfs:label	"NamedGraph"
+subtexture:NamedGraph	rdfs:subClassOf	sd:NamedGraph
 subtexture:Sequence	rdf:type	owl:Class
 subtexture:Sequence	rdfs:label	"Sequence"
 subtexture:Sequence	rdfs:subClassOf	subtexture:Thing

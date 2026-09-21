@@ -1,15 +1,15 @@
-# subtexture shape — generated 2026-09-17 from the kits: subtexture 0.1.0, git-lex 0.18.1, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.13.0, copia 0.41.0, ravel 0.2.0, pan 0.4.7
+# subtexture shape — generated 2026-09-21 from the kits: subtexture 0.2.0, git-lex 0.18.2, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.13.0, copia 0.41.0, ravel 0.2.0, pan 0.4.17
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
 
-## git-lex 0.18.1
+## git-lex 0.18.2
 Thing < subtexture:Thing  id!→Thing abstract createdDate:dateTime cue description fileId→File kitManaged:boolean relatedToId*→Thing substrate title updatedDate:dateTime
 Note < Thing ⌂
 Skill < Thing ⌂
 File
 LexHistoryGraph < NamedGraph
-NamedGraph < sd:NamedGraph
+NamedGraph < sd:NamedGraph, subtexture:NamedGraph
 Repo < git2:Repository  agentEmail agentName created:date genesisSha kit optionalKit version
 SpoEvent  assertedIn→git2:Commit retractedIn→git2:Commit
 no domain: name
@@ -84,22 +84,23 @@ Turn < git-lex:Thing  parentTurn→Turn role text timestamp:dateTime turnId
 no domain: atTurn→Turn detectionType detectorName exhibits readerName textOrigin{authored|tool_result}
 TextOriginValue = {authored | tool_result}
 
-## pan 0.4.7
+## pan 0.4.17
 AudioSet < MediaSet
 Caption < Node  text!
 Depth < Node  depthMapPath! depthMax!:decimal depthMin!:decimal
 Embedding < Node  dim!:integer vectorPath!
-Enrichment < Node  item→git-lex:Thing
-Image < Media  depthData→Enrichment poseData→Enrichment regionData→RegionData sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneObjects scenePosture sceneStyle
+Enrichment < Node  item→git-lex:Thing modelReplyPath
+Image < Media  depthData→Enrichment imageAestheticCritique imageAestheticScore{0..100} imageAnatomyCritique imageAnatomyScore{0..100} imageSha256Hash imageTechnicalCritique imageTechnicalScore{0..100} poseData→Enrichment regionData→RegionData sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneObjects scenePosture sceneStyle sceneSubjectOrientation
 ImageSet < MediaSet
 Instance < Node  fsRoot! instanceMode! listenPort!:integer localGraph primaryGraph sourceFormat
-Media < Node  mediaPath! mediaType! sourceFile! captionData→Enrichment isPicked:boolean isRejected:boolean longDescription rating{0..5} readyDate:dateTime relatedToId→git-lex:Thing shortDescription thumbnail→Thumbnail vectorData→Enrichment
+Media < Node  mediaPath! mediaType! sourceFile! captionData→Enrichment enrichmentCompleteDate:dateTime isPicked:boolean isRejected:boolean longCaption rating{0..5} relatedToId→git-lex:Thing renderRequestInformation shortCaption thumbnail→Thumbnail vectorData→Enrichment
 MediaSet < Node, subtexture:Set
-Node < git-lex:Thing, subtexture:Thing  id!→git-lex:Thing createdDate:dateTime description height:integer model path precision producedDate:dateTime provider width:integer
+Node < git-lex:Thing, subtexture:Thing  id!→git-lex:Thing createdDate:dateTime description height:integer model modelPromptPath path precision producedDate:dateTime provider width:integer
 Pose < Node  keypoints! overlayPath
 Region < Node  descriptor! bbox maskPath polygon score:decimal
-RegionData < Enrichment  count!:integer
+RegionData < Enrichment  count!:integer requestMinConfidence:decimal requestNouns requestPolygonVerts:integer
 Store < Node  mediaRoot!
 Thumbnail < Node
 VideoSet < MediaSet
 RatingValue = {0..5}
+ScoreValue = {0..100}
