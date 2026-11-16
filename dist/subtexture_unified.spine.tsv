@@ -1,11 +1,11 @@
 # ontology: subtexture_unified
-# source: subtexture 0.3.0 subtexture@9391204
-# source: git-lex 0.19.0 git-lex-kit-base@6e02c9a
-# source: fm 0.1.0 git-lex-kit-base@6e02c9a
-# source: md 0.2 git-lex-kit-base@6e02c9a
-# source: git 0.3.0 git-lex-kit-base@6e02c9a
-# source: git2 0.3.0 git-lex-kit-base@6e02c9a
-# source: soul 0.13.0 git-lex-kit-soul@86882a5
+# source: subtexture 0.4.0 subtexture@340bc19
+# source: git-lex 0.20.0 git-lex-kit-base@d83881d
+# source: fm 0.1.0 git-lex-kit-base@d83881d
+# source: md 0.2 git-lex-kit-base@d83881d
+# source: git 0.3.0 git-lex-kit-base@d83881d
+# source: git2 0.3.0 git-lex-kit-base@d83881d
+# source: soul 0.14.0 git-lex-kit-soul@83d3261
 # source: copia 0.44.0 git-lex-kit-copia@f31a6f1
 # source: ravel 0.7.0 git-lex-kit-ravel@65bd708
 # source: pan 0.4.28 git-lex-kit-pan@177a72a
@@ -30,7 +30,7 @@
 <ontology/copia>	owl:versionInfo	"0.44.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
-<ontology/git-lex/>	owl:versionInfo	"0.19.0"
+<ontology/git-lex/>	owl:versionInfo	"0.20.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
 <ontology/pan>	owl:versionInfo	"0.4.28"
@@ -39,10 +39,10 @@
 <ontology/ravel>	owl:versionInfo	"0.7.0"
 <ontology/ravel>	rdf:type	owl:Ontology
 <ontology/ravel>	rdfs:label	"Ravel ontology"
-<ontology/soul>	owl:versionInfo	"0.13.0"
+<ontology/soul>	owl:versionInfo	"0.14.0"
 <ontology/soul>	rdf:type	owl:Ontology
 <ontology/soul>	rdfs:label	"Soul Kit Ontology"
-<ontology/subtexture>	owl:versionInfo	"0.3.0"
+<ontology/subtexture>	owl:versionInfo	"0.4.0"
 <ontology/subtexture>	rdf:type	owl:Ontology
 <ontology/subtexture>	rdfs:label	"Subtexture Base Ontology"
 copia:Action	rdf:type	owl:Class
@@ -672,6 +672,11 @@ git-lex:Note	git-lex:foldered	"true"^^xsd:boolean
 git-lex:Note	rdf:type	owl:Class
 git-lex:Note	rdfs:label	"Note"
 git-lex:Note	rdfs:subClassOf	git-lex:Thing
+git-lex:Query	git-lex:foldered	"true"^^xsd:boolean
+git-lex:Query	rdf:type	owl:Class
+git-lex:Query	rdfs:label	"Query"
+git-lex:Query	rdfs:subClassOf	git-lex:Thing
+git-lex:Query	rdfs:subClassOf	subtexture:Query
 git-lex:Repo	rdf:type	owl:Class
 git-lex:Repo	rdfs:label	"Repo"
 git-lex:Repo	rdfs:subClassOf	git2:Repository
@@ -777,6 +782,11 @@ git-lex:retractedIn	rdf:type	owl:ObjectProperty
 git-lex:retractedIn	rdfs:domain	git-lex:SpoEvent
 git-lex:retractedIn	rdfs:label	"retracted in"
 git-lex:retractedIn	rdfs:range	git2:Commit
+git-lex:sparql	owl:equivalentProperty	subtexture:sparql
+git-lex:sparql	rdf:type	owl:DatatypeProperty
+git-lex:sparql	rdfs:domain	git-lex:Query
+git-lex:sparql	rdfs:label	"sparql"
+git-lex:sparql	rdfs:range	xsd:string
 git-lex:substrate	rdf:type	owl:DatatypeProperty
 git-lex:substrate	rdfs:domain	git-lex:Thing
 git-lex:substrate	rdfs:label	"substrate"
@@ -1613,6 +1623,11 @@ soul:Pursuit	git-lex:foldered	"true"^^xsd:boolean
 soul:Pursuit	rdf:type	owl:Class
 soul:Pursuit	rdfs:label	"Pursuit"
 soul:Pursuit	rdfs:subClassOf	git-lex:Thing
+soul:Query	git-lex:foldered	"true"^^xsd:boolean
+soul:Query	rdf:type	owl:Class
+soul:Query	rdfs:label	"Query"
+soul:Query	rdfs:subClassOf	git-lex:Query
+soul:Query	rdfs:subClassOf	git-lex:Thing
 soul:Skill	git-lex:foldered	"true"^^xsd:boolean
 soul:Skill	rdf:type	owl:Class
 soul:Skill	rdfs:label	"Skill"
@@ -1738,6 +1753,9 @@ soul:visualSignature	rdfs:range	xsd:string
 subtexture:NamedGraph	rdf:type	owl:Class
 subtexture:NamedGraph	rdfs:label	"NamedGraph"
 subtexture:NamedGraph	rdfs:subClassOf	sd:NamedGraph
+subtexture:Query	rdf:type	owl:Class
+subtexture:Query	rdfs:label	"Query"
+subtexture:Query	rdfs:subClassOf	subtexture:Thing
 subtexture:Set	rdf:type	owl:Class
 subtexture:Set	rdfs:label	"Set"
 subtexture:Set	rdfs:subClassOf	subtexture:Thing
@@ -1767,6 +1785,10 @@ subtexture:relatedToId	rdf:type	owl:ObjectProperty
 subtexture:relatedToId	rdfs:domain	subtexture:Thing
 subtexture:relatedToId	rdfs:label	"relatedToId"
 subtexture:relatedToId	rdfs:range	subtexture:Thing
+subtexture:sparql	rdf:type	owl:DatatypeProperty
+subtexture:sparql	rdfs:domain	subtexture:Query
+subtexture:sparql	rdfs:label	"sparql"
+subtexture:sparql	rdfs:range	xsd:string
 subtexture:title	rdf:type	owl:DatatypeProperty
 subtexture:title	rdfs:domain	subtexture:Thing
 subtexture:title	rdfs:label	"title"

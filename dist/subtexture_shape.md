@@ -1,16 +1,18 @@
-# subtexture shape — generated 2026-11-16 from the kits: subtexture 0.3.0, git-lex 0.19.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.13.0, copia 0.44.0, ravel 0.7.0, pan 0.4.28
+# subtexture shape — generated 2026-11-16 from the kits: subtexture 0.4.0, git-lex 0.20.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.14.0, copia 0.44.0, ravel 0.7.0, pan 0.4.28
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
-# Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
+# Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one, prop→Class? at most one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
 
-## subtexture 0.3.0
-Thing  abstract createdDate:dateTime cue description id→Thing relatedToId→Thing title updatedDate:dateTime
-Set < Thing
+## subtexture 0.4.0
+Thing  abstract createdDate:dateTime cue description id→Thing relatedToId*→Thing title updatedDate:dateTime
+Query < Thing  sparql
+Set < Thing  relatedToId→Query?
 NamedGraph < sd:NamedGraph
 
-## git-lex 0.19.0
+## git-lex 0.20.0
 Thing < subtexture:Thing  id!→subtexture:Thing abstract createdDate:dateTime cue description fileId→File kitManaged:boolean relatedToId*→subtexture:Thing substrate title updatedDate:dateTime
 Note < Thing ⌂
+Query < Thing, subtexture:Query ⌂  sparql
 Skill < Thing ⌂
 File
 LexHistoryGraph < NamedGraph
@@ -48,13 +50,14 @@ Signature  email offsetMinutes:integer seconds:integer signatureName xsdDateTime
 Tag < Reference
 no domain: id
 
-## soul 0.13.0
+## soul 0.14.0
 Exploration < git-lex:Thing ⌂  explorationId explorationStatus{exploring|active|paused|concluded} findings hypothesis
 Foundation < git-lex:Thing  foundationId! author signatory
 Journal < git-lex:Thing ⌂  earthDate!:date soulDay!:integer emojimood journalId
 Memory < git-lex:Thing ⌂  category{fact|preference|skill|observation|lesson|reference|decision} confidence{certain|likely|hypothesis|hunch} memoryId source
 Note < git-lex:Note ⌂  noteId topic
 Pursuit < git-lex:Thing ⌂  pursuitId
+Query < git-lex:Query, git-lex:Thing ⌂
 Skill < git-lex:Skill ⌂  skillDescription! skillId! skillAllowedTools skillArgumentHint skillInvocability{user|agent|both}
 Soul < git-lex:Thing  soulId! alignment expertise role visualSignature
 no domain: relatedTo

@@ -81,8 +81,8 @@ def main():
         for r in g.objects(c, RDFS.subClassOf):
             if isinstance(r, BNode) and (r, RDF.type, OWL.Restriction) in g and g.value(r, OWL.onClass) is not None:
                 p = g.value(r, OWL.onProperty); oc = g.value(r, OWL.onClass)
-                exact = g.value(r, OWL.qualifiedCardinality); mn = g.value(r, OWL.minQualifiedCardinality)
-                marker = "!" if exact is not None and int(exact) == 1 else ("+" if mn is not None and int(mn) >= 1 else "")
+                exact = g.value(r, OWL.qualifiedCardinality); mn = g.value(r, OWL.minQualifiedCardinality); mx = g.value(r, OWL.maxQualifiedCardinality)
+                marker = "!" if exact is not None and int(exact) == 1 else ("+" if mn is not None and int(mn) >= 1 else ("?" if mx is not None and int(mx) == 1 else ""))
                 qualified[c].append((p, oc, marker)); qualified_props.add(p)
 
     # properties by domain (expanding unions)
@@ -118,7 +118,7 @@ def main():
     out.append(f"# subtexture shape — generated {datetime.date.today()} from the kits: " + ", ".join(f"{s['name']} {s['version']}" for s in sources))
     out.append("# Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.")
     out.append("# Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.")
-    out.append("# Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one | prop→Class object link | prop:type non-string | prop{a|b} enumerated")
+    out.append("# Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one, prop→Class? at most one | prop→Class object link | prop:type non-string | prop{a|b} enumerated")
     out.append("")
     for kit in KITS:
         kit_classes = sorted((c for c in classes if kit_of(c) == kit), key=lambda c: (c not in (ST.Thing, GL.Thing), not is_thing(g, c), local(c)))

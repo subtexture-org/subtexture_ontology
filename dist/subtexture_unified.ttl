@@ -380,7 +380,7 @@ copia:writing a copia:Action ;
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.19.0" .
+    owl:versionInfo "0.20.0" .
 
 git-lex:LexHistoryGraph a owl:Class ;
     rdfs:label "LexHistoryGraph" ;
@@ -1229,7 +1229,15 @@ ravel:windowStart a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.13.0" .
+    owl:versionInfo "0.14.0" .
+
+soul:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query in Soul/Query/<id>.md — single-store or federated across stores via Syrinx SERVICE blocks." ;
+    rdfs:subClassOf git-lex:Query,
+        git-lex:Thing ;
+    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats." ;
+    git-lex:foldered true .
 
 soul:alignment a owl:DatatypeProperty ;
     rdfs:label "alignment" ;
@@ -1369,8 +1377,8 @@ soul:visualSignature a owl:DatatypeProperty ;
 
 <https://repolex.ai/ontology/subtexture> a owl:Ontology ;
     rdfs:label "Subtexture Base Ontology" ;
-    rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, NamedGraph, and the eight universal Thing properties." ;
-    owl:versionInfo "0.3.0" .
+    rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
+    owl:versionInfo "0.4.0" .
 
 copia:AffordanceValue a rdfs:Datatype ;
     owl:oneOf ( "wearable" "holdable" "prop" ) .
@@ -1926,6 +1934,13 @@ git-lex:kitManaged a owl:DatatypeProperty ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:boolean .
 
+git-lex:sparql a owl:DatatypeProperty ;
+    rdfs:label "sparql" ;
+    rdfs:comment "DERIVED from the first fenced code block in the body at save — write the query in the body fence, do not hand-edit here." ;
+    rdfs:domain git-lex:Query ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:sparql .
+
 git-lex:substrate a owl:DatatypeProperty ;
     rdfs:label "substrate" ;
     rdfs:comment "The model that last saved this document, as its exact id (claude-fable-5). Maintained by git-lex on save — do not hand-edit or guess it." ;
@@ -2394,6 +2409,17 @@ copia:t-stance a copia:Pose ;
     rdfs:label "t-stance" ;
     copia:shortDescription "one foot placed perpendicular ahead of the other forming a T, weight forward, a poised line" .
 
+git-lex:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query document (single-store or Syrinx SERVICE federated). Kit-specific queries (soul:Query) subclass this." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:sparql ],
+        git-lex:Thing,
+        subtexture:Query ;
+    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats." ;
+    git-lex:foldered true .
+
 git-lex:SpoEvent a owl:Class ;
     rdfs:label "SpoEvent" ;
     rdfs:comment "One temporal event in a statement's lifecycle: the statement (identified by the rdf:reifies triple term) entered the graph (assertedIn) or left it (retractedIn) in a specific commit. The assert and any later retract of the same statement are separate events; latest-event-wins gives current state. Instances live in the one graph, alongside the base facts they chronicle. The store maintains no separate 'now' graph: within the store, 'now' is a VIEW — a query, or a materialized graph, of the latest assertions that have not been retracted — derived from this one graph. (git-lex's direct query path — an ephemeral passthrough of git's current info, never stored — is a separate concern, outside this model.) Multivalued frontmatter is a SET of independent facts — each value is its own statement with its own independent lifecycle, diffed as resolved sets per commit; order and duplicates are not represented. Per-statement retraction is what makes multivalue work: a removed value has no superseding assertion, only its retraction event." .
@@ -2530,13 +2556,23 @@ soul:Note a owl:Class ;
 
 subtexture:Set a owl:Class ;
     rdfs:label "Set" ;
-    rdfs:comment "An unordered collection of Things; link members from the member via relatedToId, never order it." ;
-    rdfs:subClassOf subtexture:Thing .
+    rdfs:comment "An unordered collection of Things; link hand members from the member via relatedToId, or link at most one Query on the Set for a smart set." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality 1 ;
+            owl:onClass subtexture:Query ;
+            owl:onProperty subtexture:relatedToId ],
+        subtexture:Thing .
 
 subtexture:abstract a owl:DatatypeProperty ;
     rdfs:label "abstract" ;
     rdfs:comment "GENERATED — machine summary automation may overwrite; for a curated summary use description." ;
     rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:string .
+
+subtexture:sparql a owl:DatatypeProperty ;
+    rdfs:label "sparql" ;
+    rdfs:comment "Executable SPARQL 1.1 query string verbatim, zero parameters; single-valued — do not repeat the key." ;
+    rdfs:domain subtexture:Query ;
     rdfs:range xsd:string .
 
 copia:LookScoreValue a rdfs:Datatype ;
@@ -2675,6 +2711,14 @@ subtexture:NamedGraph a owl:Class ;
     rdfs:comment "A named graph descriptor resource in a Subtexture store, anchored to W3C sd:NamedGraph." ;
     rdfs:subClassOf sd:NamedGraph .
 
+subtexture:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, zero parameters in v1." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty subtexture:sparql ],
+        subtexture:Thing .
+
 subtexture:createdDate a owl:DatatypeProperty ;
     rdfs:label "createdDate" ;
     rdfs:comment "When this Thing was first created, ISO-8601 dateTime with offset; do not write a bare date." ;
@@ -2690,12 +2734,6 @@ subtexture:description a owl:DatatypeProperty ;
 subtexture:id a owl:ObjectProperty ;
     rdfs:label "id" ;
     rdfs:comment "Which Thing this node IS, written <namespace/Class/identifier>; never write a bare token." ;
-    rdfs:domain subtexture:Thing ;
-    rdfs:range subtexture:Thing .
-
-subtexture:relatedToId a owl:ObjectProperty ;
-    rdfs:label "relatedToId" ;
-    rdfs:comment "Another Thing this one relates to, written <namespace/Class/identifier>; do not repeat the key." ;
     rdfs:domain subtexture:Thing ;
     rdfs:range subtexture:Thing .
 
@@ -2748,6 +2786,12 @@ soul:Memory a owl:Class ;
     rdfs:comment "A fact, observation, preference, or lesson learned. The core unit of personal knowledge." ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true .
+
+subtexture:relatedToId a owl:ObjectProperty ;
+    rdfs:label "relatedToId" ;
+    rdfs:comment "Another Thing this one relates to, written <namespace/Class/identifier>; do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range subtexture:Thing .
 
 copia:Dream a owl:Class ;
     rdfs:label "Dream" ;
