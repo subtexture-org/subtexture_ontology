@@ -1,10 +1,15 @@
-# subtexture shape — generated 2026-09-21 from the kits: subtexture 0.2.0, git-lex 0.18.2, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.13.0, copia 0.41.0, ravel 0.2.0, pan 0.4.17
+# subtexture shape — generated 2026-11-16 from the kits: subtexture 0.3.0, git-lex 0.19.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.13.0, copia 0.44.0, ravel 0.7.0, pan 0.4.28
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
 
-## git-lex 0.18.2
-Thing < subtexture:Thing  id!→Thing abstract createdDate:dateTime cue description fileId→File kitManaged:boolean relatedToId*→Thing substrate title updatedDate:dateTime
+## subtexture 0.3.0
+Thing  abstract createdDate:dateTime cue description id→Thing relatedToId→Thing title updatedDate:dateTime
+Set < Thing
+NamedGraph < sd:NamedGraph
+
+## git-lex 0.19.0
+Thing < subtexture:Thing  id!→subtexture:Thing abstract createdDate:dateTime cue description fileId→File kitManaged:boolean relatedToId*→subtexture:Thing substrate title updatedDate:dateTime
 Note < Thing ⌂
 Skill < Thing ⌂
 File
@@ -58,14 +63,14 @@ ConfidenceValue = {certain | likely | hypothesis | hunch}
 ExplorationStatusValue = {exploring | active | paused | concluded}
 SkillInvocabilityValue = {user | agent | both}
 
-## copia 0.41.0
+## copia 0.44.0
 Action < git-lex:Thing  shortDescription suggestsPose→Pose  = {dancing | doing-yoga | lying | posing | sitting | standing | swimming | writing}
 Being < Depictable, git-lex:Thing ⌂  beingId! beingDepictedBy beingDescription beingName sceneExpression sceneGaze scenePosture
 Brief < git-lex:Thing ⌂
 Dream < git-lex:Thing ⌂  dreamId! fromSoulDay!:integer dreamComposedAt:dateTime dreamConsumed:boolean dreamMomentId→Moment
-FamiliarLookNote < git-lex:Thing ⌂  familiarLookNoteId! lookImageId! lookMomentId!→Moment lookAnatomyReject:boolean lookBeingId→Being lookBeingMatchScore{1..5} lookDescription lookEmotiveScore{1..5} lookFeelsLikeBeing:boolean lookFilePath lookStandout:boolean lookSubstrate lookTechnicalScore{1..5} lookTechnicallySound:boolean lookTimestamp:dateTime
+FamiliarLookNote < git-lex:Thing ⌂  lookAnatomyReject:boolean lookBeingMatchScore{1..5} lookDescription lookEmotiveScore{1..5} lookFeelsLikeBeing:boolean lookStandout:boolean lookSubstrate lookTechnicalScore{1..5} lookTechnicallySound:boolean lookTimestamp:dateTime  relatedToId→Image+
 Item < Depictable, git-lex:Thing ⌂  itemId! affordance{wearable|holdable|prop} equippedByBeingId→Being inPlaceId→Place itemDepictedBy itemDescription itemName
-Moment < git-lex:Thing  momentId! action→Action aestheticAppeal:decimal aestheticTechnical:decimal caption chevronString depictsId*→Depictable earthDay:date ernieImageAesScore:decimal familiar genLoras* genModel genSteps:integer gitBranch height:integer human inSetId*→Set origin{conversational|conversational-private|nocturne|dream|ui-request|direct-prompt|direct-chevron|direct-raw|composed-chevron|composed-prompt|claude-code-share|import} pixelSourceMomentId→Moment pose→Pose private:boolean promptFragment promptModel qwen35vl9bCaption qwenvl8bCaption renderPrompt renderRequest renderTimestamp:dateTime sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneNarrative sceneObjects* scenePosture sceneStyle seed sessionId sharedAt:dateTime sharedBy soulDay:integer sourceLines sourceMomentId*→Moment sourceUuids width:integer
+Moment < git-lex:Thing  momentId! action→Action aestheticAppeal:decimal aestheticTechnical:decimal caption chevronString depictsId*→Depictable earthDay:date ernieImageAesScore:decimal familiar genLoras* genModel genSteps:integer gitBranch height:integer human inSetId*→Set origin{conversational|conversational-private|nocturne|dream|ui-request|direct-prompt|direct-chevron|direct-raw|composed-chevron|composed-prompt|claude-code-share|import} pixelSourceMomentId→Moment pose→Pose private:boolean promptFragment promptModel qwen35vl9bCaption qwenvl8bCaption renderPrompt renderRequest renderRequestDate:dateTime renderTimestamp:dateTime sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneNarrative sceneObjects* scenePosture sceneStyle seed sessionId sharedAt:dateTime sharedBy soulDay:integer sourceLines sourceMomentId*→Moment sourceUuids width:integer
 Outfit < Depictable, git-lex:Thing ⌂  outfitId! includesItemId→Item outfitDepictedBy outfitDescription outfitName
 Place < Depictable, git-lex:Thing ⌂  placeId! connectsToPlaceId→Place depictedBy firstVisited:date lastVisited:date placeDescription placeName sceneLighting sceneLocation sceneMood sceneObjects* sceneStyle
 Pose < git-lex:Thing  shortDescription  = {arabesque | bent-over-desk | childs-pose | contrapposto | crossed-legs | diamond-legs | dive-streamline | down-dog | fetal | floating-supine | freestyle-reach | h-stance | hand-on-page | hip-pop | indian-style | leg-extension | open-body | over-the-shoulder | prone | s-curve | seated | split | spoon | straddle | supine | t-stance | treading | tree-pose | w-sit | warrior-2}
@@ -79,28 +84,34 @@ AffordanceValue = {wearable | holdable | prop}
 LookScoreValue = {1..5}
 OriginValue = {conversational | conversational-private | nocturne | dream | ui-request | direct-prompt | direct-chevron | direct-raw | composed-chevron | composed-prompt | claude-code-share | import}
 
-## ravel 0.2.0
-Turn < git-lex:Thing  parentTurn→Turn role text timestamp:dateTime turnId
+## ravel 0.7.0
+any Thing: relatedToId→subtexture:Thing
+Memory < subtexture:Thing  logEnd:integer logStart:integer memoryId memoryLevel:integer memoryModel memoryText windowEnd:dateTime windowStart:dateTime
+Turn < subtexture:Thing  model modelSetting parentTurn→Turn role text timestamp:dateTime turnId
+NamedGraph < subtexture:NamedGraph
 no domain: atTurn→Turn detectionType detectorName exhibits readerName textOrigin{authored|tool_result}
 TextOriginValue = {authored | tool_result}
 
-## pan 0.4.17
+## pan 0.4.28
 AudioSet < MediaSet
 Caption < Node  text!
 Depth < Node  depthMapPath! depthMax!:decimal depthMin!:decimal
-Embedding < Node  dim!:integer vectorPath!
-Enrichment < Node  item→git-lex:Thing modelReplyPath
-Image < Media  depthData→Enrichment imageAestheticCritique imageAestheticScore{0..100} imageAnatomyCritique imageAnatomyScore{0..100} imageSha256Hash imageTechnicalCritique imageTechnicalScore{0..100} poseData→Enrichment regionData→RegionData sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneObjects scenePosture sceneStyle sceneSubjectOrientation
+Embedding < Node
+Enrichment < Node  item→subtexture:Thing modelReplyPath
+Face < Node  landmarks! headPose
+Image < Media  depthData→Enrichment faceData→Enrichment imageAestheticCritique imageAestheticScore{0..100} imageAnatomyCritique imageAnatomyScore{0..100} imageSha256Hash imageTechnicalCritique imageTechnicalScore{0..100} poseData→Enrichment regionData→RegionData sceneAction sceneCamera sceneEnergy sceneExpression sceneFraming sceneGaze sceneLighting sceneLocation sceneMedium sceneMood sceneObjects scenePosture sceneStyle sceneSubjectOrientation
 ImageSet < MediaSet
 Instance < Node  fsRoot! instanceMode! listenPort!:integer localGraph primaryGraph sourceFormat
-Media < Node  mediaPath! mediaType! sourceFile! captionData→Enrichment enrichmentCompleteDate:dateTime isPicked:boolean isRejected:boolean longCaption rating{0..5} relatedToId→git-lex:Thing renderRequestInformation shortCaption thumbnail→Thumbnail vectorData→Enrichment
+Media < Node  mediaPath! mediaType! sourceFile! captionData→Enrichment enrichmentCompleteDate:dateTime isPicked:boolean isRejected:boolean longCaption mediaCreatedDate:dateTime rating{0..5} relatedToId→subtexture:Thing renderPrompt renderRequestDate:dateTime renderRequestInformation shortCaption thumbnail→Thumbnail vectorData→Enrichment
 MediaSet < Node, subtexture:Set
-Node < git-lex:Thing, subtexture:Thing  id!→git-lex:Thing createdDate:dateTime description height:integer model modelPromptPath path precision producedDate:dateTime provider width:integer
+Node < subtexture:Thing  id!→subtexture:Thing bbox createdDate:dateTime description dim:integer height:integer model modelPromptPath path precision producedDate:dateTime provider score:decimal title updatedDate:dateTime vectorPath width:integer
 Pose < Node  keypoints! overlayPath
-Region < Node  descriptor! bbox maskPath polygon score:decimal
+Region < Node  descriptor! maskPath polygon
 RegionData < Enrichment  count!:integer requestMinConfidence:decimal requestNouns requestPolygonVerts:integer
 Store < Node  mediaRoot!
 Thumbnail < Node
+Video < Media  duration:decimal frameRate:decimal
 VideoSet < MediaSet
+NamedGraph < subtexture:NamedGraph
 RatingValue = {0..5}
 ScoreValue = {0..100}

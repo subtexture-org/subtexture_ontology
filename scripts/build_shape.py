@@ -24,9 +24,9 @@ from rdflib import Graph, URIRef, Literal, BNode, RDF, RDFS, OWL, XSD
 from rdflib.collection import Collection
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build_unified import load, DIST, GL, is_thing
+from build_unified import load, DIST, GL, ST, is_thing
 
-KITS = ["git-lex", "fm", "md", "git", "git2", "soul", "copia", "ravel", "pan"]
+KITS = ["subtexture", "git-lex", "fm", "md", "git", "git2", "soul", "copia", "ravel", "pan"]
 COPIA_ORDER = Literal  # placeholder to keep imports tidy
 
 
@@ -121,14 +121,14 @@ def main():
     out.append("# Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one | prop→Class object link | prop:type non-string | prop{a|b} enumerated")
     out.append("")
     for kit in KITS:
-        kit_classes = sorted((c for c in classes if kit_of(c) == kit), key=lambda c: (c != GL.Thing, not is_thing(g, c), local(c)))
+        kit_classes = sorted((c for c in classes if kit_of(c) == kit), key=lambda c: (c not in (ST.Thing, GL.Thing), not is_thing(g, c), local(c)))
         kit_props = [p for p in props if kit_of(p) == kit]
         if not kit_classes and not kit_props: continue
         ver = next((s['version'] for s in sources if s['name'] == kit), "")
         out.append(f"## {kit} {ver}".rstrip())
         # properties this kit puts on any Thing
-        any_thing = [p for p in kit_props if GL.Thing in [d for d in g.objects(p, RDFS.domain)]]
-        if any_thing and kit != "git-lex":
+        any_thing = [p for p in kit_props if {GL.Thing, ST.Thing} & set(g.objects(p, RDFS.domain))]
+        if any_thing and kit not in ("subtexture", "git-lex"):
             out.append("any Thing: " + " ".join(render_prop(p, None) for p in sorted(any_thing, key=local)))
         for c in kit_classes:
             supers = [q(s) if kit_of(s) != kit else local(s) for s in g.objects(c, RDFS.subClassOf) if isinstance(s, URIRef)]

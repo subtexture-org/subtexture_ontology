@@ -144,6 +144,11 @@ def build_index(g: Graph, sources) -> dict:
                 "domain": domains, "range": ranges,
                 "functional": (p, RDF.type, OWL.FunctionalProperty) in g,
                 "subPropertyOf": [qname(g, s) for s in g.objects(p, RDFS.subPropertyOf)],
+                "equivalentProperty": sorted({
+                    qname(g, e)
+                    for e in list(g.objects(p, OWL.equivalentProperty)) + list(g.subjects(OWL.equivalentProperty, p))
+                    if isinstance(e, URIRef) and e != p
+                }),
             }
             for d in domains:
                 if d in classes:

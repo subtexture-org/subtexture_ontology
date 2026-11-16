@@ -1,5 +1,5 @@
 {
- "generated": "2026-09-21T09:01:36-07:00",
+ "generated": "2026-11-16T09:47:04-08:00",
  "generator": "subtexture_ontology/scripts/build_unified.py",
  "sources": [
   {
@@ -7,18 +7,18 @@
    "kit": "subtexture",
    "path": "ontology/subtexture.ttl",
    "ontology": "https://repolex.ai/ontology/subtexture",
-   "version": "0.2.0",
-   "commit": "d117b48",
-   "triples": 49
+   "version": "0.3.0",
+   "commit": "9391204",
+   "triples": 79
   },
   {
    "name": "git-lex",
    "kit": "git-lex-kit-base",
    "path": "ontology/git-lex/git-lex.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/",
-   "version": "0.18.2",
-   "commit": "6125351",
-   "triples": 182
+   "version": "0.19.0",
+   "commit": "6e02c9a",
+   "triples": 191
   },
   {
    "name": "fm",
@@ -26,7 +26,7 @@
    "path": "ontology/git-lex/fm/fm.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/fm/",
    "version": "0.1.0",
-   "commit": "6125351",
+   "commit": "6e02c9a",
    "triples": 4
   },
   {
@@ -35,7 +35,7 @@
    "path": "ontology/git-lex/md/md.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/md",
    "version": "0.2",
-   "commit": "6125351",
+   "commit": "6e02c9a",
    "triples": 21
   },
   {
@@ -44,7 +44,7 @@
    "path": "ontology/git-lex/git/git.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/git/",
    "version": "0.3.0",
-   "commit": "6125351",
+   "commit": "6e02c9a",
    "triples": 158
   },
   {
@@ -53,7 +53,7 @@
    "path": "ontology/git-lex/git2/git2.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/git2/",
    "version": "0.3.0",
-   "commit": "6125351",
+   "commit": "6e02c9a",
    "triples": 205
   },
   {
@@ -62,7 +62,7 @@
    "path": "ontology/soul/soul.ttl",
    "ontology": "https://repolex.ai/ontology/soul",
    "version": "0.13.0",
-   "commit": "f34ac2c",
+   "commit": "86882a5",
    "triples": 253
   },
   {
@@ -70,27 +70,27 @@
    "kit": "git-lex-kit-copia",
    "path": "ontology/copia/copia.ttl",
    "ontology": "https://repolex.ai/ontology/copia",
-   "version": "0.41.0",
-   "commit": "77b1631",
-   "triples": 1161
+   "version": "0.44.0",
+   "commit": "f31a6f1",
+   "triples": 1130
   },
   {
    "name": "ravel",
    "kit": "git-lex-kit-ravel",
    "path": "ontology/ravel/ravel.ttl",
    "ontology": "https://repolex.ai/ontology/ravel",
-   "version": "0.2.0",
-   "commit": "66d78dd",
-   "triples": 63
+   "version": "0.7.0",
+   "commit": "65bd708",
+   "triples": 127
   },
   {
    "name": "pan",
    "kit": "git-lex-kit-pan",
    "path": "ontology/pan/pan.ttl",
    "ontology": "https://repolex.ai/ontology/pan",
-   "version": "0.4.17",
-   "commit": "ceb5cb1",
-   "triples": 790
+   "version": "0.4.28",
+   "commit": "177a72a",
+   "triples": 922
   }
  ],
  "prefixes": {
@@ -102,13 +102,13 @@
   "git": "https://repolex.ai/ontology/git-lex/git/",
   "soul": "https://repolex.ai/ontology/soul/",
   "copia": "https://repolex.ai/ontology/copia/",
-  "ravel": "https://repolex.ai/ontology/ravel/",
-  "pan": "https://repolex.ai/ontology/pan/"
+  "pan": "https://repolex.ai/ontology/pan/",
+  "ravel": "https://repolex.ai/ontology/ravel/"
  },
  "counts": {
-  "triples": 2885,
-  "classes": 74,
-  "properties": 311,
+  "triples": 3090,
+  "classes": 78,
+  "properties": 332,
   "edges": 44
  },
  "classes": {
@@ -243,11 +243,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:lookDescription",
+     "onProperty": "copia:lookFeelsLikeBeing",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookFilePath",
+     "onProperty": "copia:lookStandout",
      "maxCardinality": 1
     },
     {
@@ -255,31 +255,20 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:familiarLookNoteId",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "copia:lookAnatomyReject",
-     "maxCardinality": 1
+     "onProperty": "git-lex:relatedToId",
+     "minQualifiedCardinality": 1,
+     "onClass": "pan:Image"
     },
     {
      "onProperty": "copia:lookTimestamp",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookMomentId",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "copia:lookBeingId",
+     "onProperty": "copia:lookDescription",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookFeelsLikeBeing",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookTechnicallySound",
+     "onProperty": "copia:lookAnatomyReject",
      "maxCardinality": 1
     },
     {
@@ -287,33 +276,24 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookImageId",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "copia:lookStandout",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookBeingMatchScore",
+     "onProperty": "copia:lookTechnicallySound",
      "maxCardinality": 1
     },
     {
      "onProperty": "copia:lookTechnicalScore",
      "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookBeingMatchScore",
+     "maxCardinality": 1
     }
    ],
    "properties": [
-    "copia:lookBeingId",
-    "copia:lookMomentId",
-    "copia:familiarLookNoteId",
     "copia:lookAnatomyReject",
     "copia:lookBeingMatchScore",
     "copia:lookDescription",
     "copia:lookEmotiveScore",
     "copia:lookFeelsLikeBeing",
-    "copia:lookFilePath",
-    "copia:lookImageId",
     "copia:lookStandout",
     "copia:lookSubstrate",
     "copia:lookTechnicalScore",
@@ -366,15 +346,139 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:momentId",
-     "cardinality": 1
+     "onProperty": "copia:renderRequest",
+     "maxCardinality": 1
     },
     {
-     "onProperty": "copia:genModel",
+     "onProperty": "copia:promptFragment",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneGaze",
      "maxCardinality": 1
     },
     {
      "onProperty": "copia:sceneMood",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:chevronString",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:height",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:human",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:pose",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:soulDay",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneEnergy",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderRequestDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:ernieImageAesScore",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sharedBy",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:origin",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:aestheticTechnical",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:private",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:action",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:familiar",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderTimestamp",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneLocation",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneMedium",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sharedAt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneCamera",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneAction",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:pixelSourceMomentId",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:qwen35vl9bCaption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:width",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:promptModel",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:caption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:momentId",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneStyle",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:qwenvl8bCaption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:scenePosture",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sourceLines",
      "maxCardinality": 1
     },
     {
@@ -390,115 +494,7 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:width",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneFraming",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneCamera",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneStyle",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneAction",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:seed",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:scenePosture",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneLocation",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "copia:sceneExpression",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:soulDay",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sharedBy",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:pose",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:genSteps",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:ernieImageAesScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:action",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:qwen35vl9bCaption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:familiar",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:human",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:qwenvl8bCaption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:promptModel",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:aestheticTechnical",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:promptFragment",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneEnergy",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:private",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:gitBranch",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:chevronString",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneGaze",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:renderRequest",
      "maxCardinality": 1
     },
     {
@@ -506,43 +502,31 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sessionId",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:renderTimestamp",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:origin",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sourceLines",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:pixelSourceMomentId",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:caption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sharedAt",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "copia:earthDay",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sceneMedium",
+     "onProperty": "copia:sessionId",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:height",
+     "onProperty": "copia:seed",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:genModel",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneFraming",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:genSteps",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:gitBranch",
      "maxCardinality": 1
     }
    ],
@@ -575,6 +559,7 @@
     "copia:qwenvl8bCaption",
     "copia:renderPrompt",
     "copia:renderRequest",
+    "copia:renderRequestDate",
     "copia:renderTimestamp",
     "copia:sceneAction",
     "copia:sceneCamera",
@@ -601,8 +586,8 @@
    "comment": "A named, reusable bundle of Items (a 'look'/'loadout'). A convenience join — summon the set as one. A single garment needs no Outfit; it's just an Item(wearable).",
    "authoringGuidance": "\n## The look\nWhat this outfit IS — silhouette, fabric, how it moves and what it does when she does. Enough that someone who has never seen it can picture it.\n\n## Who wears it\nNot in the body. The Being goes in relatedToId, in angle brackets: <copia/Being/sylkie>. Optional, and usually absent — an outfit exists whether or not anyone is in it. Do not invent a key for this.\n\n## When it belongs\nThe hour, weather or mood this look is for, if it has one. A garment that only makes sense at the waterline should say so.\n",
    "subClassOf": [
-    "copia:Depictable",
-    "git-lex:Thing"
+    "git-lex:Thing",
+    "copia:Depictable"
    ],
    "foldered": true,
    "thing": true,
@@ -736,13 +721,8 @@
    "restrictions": [
     {
      "onProperty": "git-lex:relatedToId",
-     "qualifiedCardinality": 1,
-     "onClass": "copia:Place"
-    },
-    {
-     "onProperty": "git-lex:relatedToId",
      "minQualifiedCardinality": 1,
-     "onClass": "copia:Outfit"
+     "onClass": "copia:Being"
     },
     {
      "onProperty": "git-lex:relatedToId",
@@ -752,7 +732,12 @@
     {
      "onProperty": "git-lex:relatedToId",
      "minQualifiedCardinality": 1,
-     "onClass": "copia:Being"
+     "onClass": "copia:Outfit"
+    },
+    {
+     "onProperty": "git-lex:relatedToId",
+     "qualifiedCardinality": 1,
+     "onClass": "copia:Place"
     }
    ],
    "properties": [],
@@ -864,8 +849,8 @@
    "comment": "A named graph git-lex maintains in a repo's knowledge base. Instance IRIs are derived under the git-lex application slug and typed against this class in the default graph for zero-knowledge discovery. Note the two-resources distinction: the NamedGraph OBJECT (this IRI) is the queryable thing that describes the graph; the graph it names is carried via sd:name. Anchored to the W3C SPARQL Service Description sd:NamedGraph — the one external supertype git-lex adopts, because it is a real standard class, not an invented layer.",
    "authoringGuidance": "",
    "subClassOf": [
-    "subtexture:NamedGraph",
-    "sd:NamedGraph"
+    "sd:NamedGraph",
+    "subtexture:NamedGraph"
    ],
    "foldered": false,
    "thing": false,
@@ -951,7 +936,7 @@
    "kit": "git-lex",
    "name": "Thing",
    "label": "Thing",
-   "comment": "An entity with its own identity and lifetime, as opposed to the file that carries it. Counterpart to git-lex:File: a File is an ADDRESS (its id is a path, and dies on rename), a Thing is a LIFETIME (its id is its own, and survives moves). Authored document classes and derived graph-only classes are both Things. The universal properties — id, title, description, abstract, cue, relatedToId, createdDate, updatedDate, substrate, kitManaged — have this as their domain.",
+   "comment": "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the eight universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `substrate`, `kitManaged`).",
    "authoringGuidance": "",
    "subClassOf": [
     "subtexture:Thing"
@@ -960,7 +945,27 @@
    "thing": true,
    "restrictions": [
     {
+     "onProperty": "git-lex:createdDate",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "git-lex:title",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:description",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "git-lex:updatedDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:substrate",
      "maxCardinality": 1
     },
     {
@@ -969,26 +974,6 @@
     },
     {
      "onProperty": "git-lex:kitManaged",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:substrate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:updatedDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:id",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "git-lex:description",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:createdDate",
      "maxCardinality": 1
     }
    ],
@@ -1395,7 +1380,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:text",
+     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
@@ -1411,7 +1396,7 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:text",
      "cardinality": 1
     }
    ],
@@ -1434,23 +1419,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:depthMapPath",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:depthMax",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:width",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:id",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:model",
      "cardinality": 1
     },
     {
@@ -1458,11 +1427,27 @@
      "cardinality": 1
     },
     {
+     "onProperty": "pan:depthMapPath",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:width",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "pan:height",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:model",
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:depthMax",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:id",
      "cardinality": 1
     }
    ],
@@ -1487,11 +1472,15 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
      "onProperty": "pan:vectorPath",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
@@ -1501,16 +1490,9 @@
     {
      "onProperty": "pan:dim",
      "cardinality": 1
-    },
-    {
-     "onProperty": "pan:producedDate",
-     "cardinality": 1
     }
    ],
-   "properties": [
-    "pan:dim",
-    "pan:vectorPath"
-   ],
+   "properties": [],
    "members": []
   },
   "pan:Enrichment": {
@@ -1527,6 +1509,14 @@
    "thing": true,
    "restrictions": [
     {
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:id",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:model",
      "cardinality": 1
     },
@@ -1537,7 +1527,27 @@
     {
      "onProperty": "pan:modelReplyPath",
      "maxCardinality": 1
-    },
+    }
+   ],
+   "properties": [
+    "pan:item",
+    "pan:modelReplyPath"
+   ],
+   "members": []
+  },
+  "pan:Face": {
+   "iri": "https://repolex.ai/ontology/pan/Face",
+   "kit": "pan",
+   "name": "Face",
+   "label": "Face",
+   "comment": "One detected face: its box, five landmarks, head orientation, confidence and identity vector. Not a person; nothing here says whose.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "pan:Node"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [
     {
      "onProperty": "pan:producedDate",
      "cardinality": 1
@@ -1545,11 +1555,39 @@
     {
      "onProperty": "pan:id",
      "cardinality": 1
+    },
+    {
+     "onProperty": "pan:headPose",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:score",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:bbox",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:dim",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:vectorPath",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:landmarks",
+     "cardinality": 1
     }
    ],
    "properties": [
-    "pan:item",
-    "pan:modelReplyPath"
+    "pan:headPose",
+    "pan:landmarks"
    ],
    "members": []
   },
@@ -1568,6 +1606,7 @@
    "restrictions": [],
    "properties": [
     "pan:depthData",
+    "pan:faceData",
     "pan:poseData",
     "pan:regionData",
     "pan:imageAestheticCritique",
@@ -1599,7 +1638,7 @@
    "kit": "pan",
    "name": "ImageSet",
    "label": "ImageSet",
-   "comment": "An unordered set of Pan media holding only pan:Image; its own file imagesets/<id>.xml on disk, from which the graph is rebuilt. Do not put an ordering on it.",
+   "comment": "An unordered set of Pan media holding only pan:Image; its own file ImageSet/<id>.nq on disk, from which the graph is rebuilt. Do not put an ordering on it.",
    "authoringGuidance": "",
    "subClassOf": [
     "pan:MediaSet"
@@ -1624,7 +1663,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:listenPort",
+     "onProperty": "pan:instanceMode",
      "cardinality": 1
     },
     {
@@ -1632,15 +1671,11 @@
      "maxCardinality": 1
     },
     {
+     "onProperty": "pan:localGraph",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "pan:fsRoot",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:instanceMode",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
@@ -1648,8 +1683,12 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:localGraph",
-     "maxCardinality": 1
+     "onProperty": "pan:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:listenPort",
+     "cardinality": 1
     }
    ],
    "properties": [
@@ -1667,7 +1706,7 @@
    "kit": "pan",
    "name": "Media",
    "label": "Media",
-   "comment": "A stored media object. Pan's facts and the producer's copia block ride in its XMP; everything it arrived with is kept. IRI <pan/Image/id>.",
+   "comment": "A stored media object. Pan's facts and the producer's copia block ride in its XMP; everything it arrived with is kept. IRI <pan/Image/id> or <pan/Video/id>.",
    "authoringGuidance": "",
    "subClassOf": [
     "pan:Node"
@@ -1676,11 +1715,15 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:imageAnatomyCritique",
+     "onProperty": "pan:imageTechnicalScore",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:isRejected",
+     "onProperty": "pan:createdDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:updatedDate",
      "maxCardinality": 1
     },
     {
@@ -1688,8 +1731,56 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:mediaType",
+     "onProperty": "pan:width",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:mediaCreatedDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:enrichmentCompleteDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:title",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:modelPromptPath",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:imageSha256Hash",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:mediaPath",
      "cardinality": 1
+    },
+    {
+     "onProperty": "pan:imageAestheticCritique",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:rating",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:isRejected",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:imageAnatomyScore",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:thumbnail",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:imageTechnicalCritique",
+     "maxCardinality": 1
     },
     {
      "onProperty": "pan:isPicked",
@@ -1700,39 +1791,11 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:thumbnail",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:imageAestheticCritique",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:createdDate",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:width",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:imageSha256Hash",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:imageTechnicalScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:enrichmentCompleteDate",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "pan:height",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:imageTechnicalCritique",
+     "onProperty": "pan:renderRequestDate",
      "maxCardinality": 1
     },
     {
@@ -1740,23 +1803,19 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:modelPromptPath",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:mediaPath",
-     "cardinality": 1
-    },
-    {
      "onProperty": "pan:imageAestheticScore",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:rating",
+     "onProperty": "pan:mediaType",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:imageAnatomyCritique",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:imageAnatomyScore",
+     "onProperty": "pan:renderPrompt",
      "maxCardinality": 1
     }
    ],
@@ -1769,9 +1828,12 @@
     "pan:isPicked",
     "pan:isRejected",
     "pan:longCaption",
+    "pan:mediaCreatedDate",
     "pan:mediaPath",
     "pan:mediaType",
     "pan:rating",
+    "pan:renderPrompt",
+    "pan:renderRequestDate",
     "pan:renderRequestInformation",
     "pan:shortCaption",
     "pan:sourceFile"
@@ -1793,8 +1855,8 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:id",
-     "cardinality": 1
+     "onProperty": "pan:updatedDate",
+     "maxCardinality": 1
     },
     {
      "onProperty": "pan:createdDate",
@@ -1803,8 +1865,32 @@
     {
      "onProperty": "pan:description",
      "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:title",
+     "maxCardinality": 1
     }
    ],
+   "properties": [],
+   "members": []
+  },
+  "pan:NamedGraph": {
+   "iri": "https://repolex.ai/ontology/pan/NamedGraph",
+   "kit": "pan",
+   "name": "NamedGraph",
+   "label": "NamedGraph",
+   "comment": "The named graph every Pan fact is written into: <pan/NamedGraph/pan>, the same in every store. Written by pand; never authored.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "subtexture:NamedGraph"
+   ],
+   "foldered": false,
+   "thing": false,
+   "restrictions": [],
    "properties": [],
    "members": []
   },
@@ -1816,7 +1902,6 @@
    "comment": "Abstract root entity for the Pan media store; sits under subtexture:Thing.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing",
     "subtexture:Thing"
    ],
    "foldered": false,
@@ -1829,8 +1914,10 @@
    ],
    "properties": [
     "pan:id",
+    "pan:bbox",
     "pan:createdDate",
     "pan:description",
+    "pan:dim",
     "pan:height",
     "pan:model",
     "pan:modelPromptPath",
@@ -1838,6 +1925,10 @@
     "pan:precision",
     "pan:producedDate",
     "pan:provider",
+    "pan:score",
+    "pan:title",
+    "pan:updatedDate",
+    "pan:vectorPath",
     "pan:width"
    ],
    "members": []
@@ -1856,23 +1947,23 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:producedDate",
-     "cardinality": 1
+     "onProperty": "pan:overlayPath",
+     "maxCardinality": 1
     },
     {
      "onProperty": "pan:keypoints",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:model",
+     "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:overlayPath",
-     "maxCardinality": 1
+     "onProperty": "pan:id",
+     "cardinality": 1
     },
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:model",
      "cardinality": 1
     }
    ],
@@ -1896,23 +1987,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:producedDate",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:maskPath",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:descriptor",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:polygon",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:id",
+     "onProperty": "pan:model",
      "cardinality": 1
     },
     {
@@ -1920,20 +1995,34 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:model",
+     "onProperty": "pan:descriptor",
      "cardinality": 1
+    },
+    {
+     "onProperty": "pan:maskPath",
+     "maxCardinality": 1
     },
     {
      "onProperty": "pan:score",
      "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:polygon",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:id",
+     "cardinality": 1
     }
    ],
    "properties": [
-    "pan:bbox",
     "pan:descriptor",
     "pan:maskPath",
-    "pan:polygon",
-    "pan:score"
+    "pan:polygon"
    ],
    "members": []
   },
@@ -1951,16 +2040,16 @@
    "thing": true,
    "restrictions": [
     {
+     "onProperty": "pan:count",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:requestNouns",
      "maxCardinality": 1
     },
     {
      "onProperty": "pan:requestPolygonVerts",
      "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:count",
-     "cardinality": 1
     },
     {
      "onProperty": "pan:requestMinConfidence",
@@ -1989,11 +2078,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:mediaRoot",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:mediaRoot",
+     "onProperty": "pan:id",
      "cardinality": 1
     }
    ],
@@ -2016,11 +2105,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:height",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:path",
+     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
@@ -2028,15 +2117,43 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:height",
+     "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:path",
      "cardinality": 1
     }
    ],
    "properties": [],
+   "members": []
+  },
+  "pan:Video": {
+   "iri": "https://repolex.ai/ontology/pan/Video",
+   "kit": "pan",
+   "name": "Video",
+   "label": "Video",
+   "comment": "Media whose bytes are a moving picture (MP4 or MOV), with or without sound: a clip, or a film stitched from clips. IRI <pan/Video/id>.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "pan:Media"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [
+    {
+     "onProperty": "pan:duration",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:frameRate",
+     "maxCardinality": 1
+    }
+   ],
+   "properties": [
+    "pan:duration",
+    "pan:frameRate"
+   ],
    "members": []
   },
   "pan:VideoSet": {
@@ -2044,13 +2161,54 @@
    "kit": "pan",
    "name": "VideoSet",
    "label": "VideoSet",
-   "comment": "Stub: an unordered set of Pan media holding only video; not yet implemented — no pan:Video media class exists yet and nothing writes one.",
+   "comment": "An unordered set of Pan media holding only pan:Video; its own file VideoSet/<id>.nq on disk, from which the graph is rebuilt. Do not put an ordering on it.",
    "authoringGuidance": "",
    "subClassOf": [
     "pan:MediaSet"
    ],
    "foldered": false,
    "thing": true,
+   "restrictions": [],
+   "properties": [],
+   "members": []
+  },
+  "ravel:Memory": {
+   "iri": "https://repolex.ai/ontology/ravel/Memory",
+   "kit": "ravel",
+   "name": "Memory",
+   "label": "Memory",
+   "comment": "One line of a soul's OptMem memory: a note (level 0), or the merge of an aligned block of 2^k notes (level k), linked to its two halves.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "subtexture:Thing"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [],
+   "properties": [
+    "ravel:logEnd",
+    "ravel:logStart",
+    "ravel:memoryId",
+    "ravel:memoryLevel",
+    "ravel:memoryModel",
+    "ravel:memoryText",
+    "ravel:windowEnd",
+    "ravel:windowStart"
+   ],
+   "members": []
+  },
+  "ravel:NamedGraph": {
+   "iri": "https://repolex.ai/ontology/ravel/NamedGraph",
+   "kit": "ravel",
+   "name": "NamedGraph",
+   "label": "NamedGraph",
+   "comment": "One named graph in a soul's ravel store, one per transcript plus memory-v1; no node carries this type yet, so match graphs with GRAPH ?g and not by type.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "subtexture:NamedGraph"
+   ],
+   "foldered": false,
+   "thing": false,
    "restrictions": [],
    "properties": [],
    "members": []
@@ -2063,13 +2221,15 @@
    "comment": "One conversational event in a transcript (a user or assistant message). Written by ravel's projector, never authored by hand.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing"
+    "subtexture:Thing"
    ],
    "foldered": false,
    "thing": true,
    "restrictions": [],
    "properties": [
     "ravel:parentTurn",
+    "ravel:model",
+    "ravel:modelSetting",
     "ravel:role",
     "ravel:text",
     "ravel:timestamp",
@@ -2137,11 +2297,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "soul:soulDay",
+     "onProperty": "soul:earthDate",
      "minCardinality": 1
     },
     {
-     "onProperty": "soul:earthDate",
+     "onProperty": "soul:soulDay",
      "minCardinality": 1
     }
    ],
@@ -2225,11 +2385,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "soul:skillDescription",
+     "onProperty": "soul:skillId",
      "minCardinality": 1
     },
     {
-     "onProperty": "soul:skillId",
+     "onProperty": "soul:skillDescription",
      "minCardinality": 1
     }
    ],
@@ -2274,7 +2434,7 @@
    "kit": "subtexture",
    "name": "NamedGraph",
    "label": "NamedGraph",
-   "comment": "A named graph maintained in a Subtexture store. Anchored to W3C SPARQL Service Description sd:NamedGraph. The NamedGraph object is the queryable description resource, carrying the graph's IRI via sd:name.",
+   "comment": "A named graph descriptor resource in a Subtexture store, anchored to W3C sd:NamedGraph.",
    "authoringGuidance": "",
    "subClassOf": [
     "sd:NamedGraph"
@@ -2285,28 +2445,12 @@
    "properties": [],
    "members": []
   },
-  "subtexture:Sequence": {
-   "iri": "https://repolex.ai/ontology/subtexture/Sequence",
-   "kit": "subtexture",
-   "name": "Sequence",
-   "label": "Sequence",
-   "comment": "An ordered collection of Things.",
-   "authoringGuidance": "",
-   "subClassOf": [
-    "subtexture:Thing"
-   ],
-   "foldered": false,
-   "thing": true,
-   "restrictions": [],
-   "properties": [],
-   "members": []
-  },
   "subtexture:Set": {
    "iri": "https://repolex.ai/ontology/subtexture/Set",
    "kit": "subtexture",
    "name": "Set",
    "label": "Set",
-   "comment": "An unordered collection of Things.",
+   "comment": "An unordered collection of Things; link members from the member via relatedToId, never order it.",
    "authoringGuidance": "",
    "subClassOf": [
     "subtexture:Thing"
@@ -2322,21 +2466,46 @@
    "kit": "subtexture",
    "name": "Thing",
    "label": "Thing",
-   "comment": "The root entity with its own identity and lifetime, independent of any file or carrier. Sits below git-lex:Thing as the base entity for the Subtexture ecosystem.",
+   "comment": "Universal root entity with its own identity and lifetime, independent of any file or store.",
    "authoringGuidance": "",
    "subClassOf": [],
    "foldered": false,
    "thing": true,
    "restrictions": [
     {
+     "onProperty": "subtexture:title",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "subtexture:updatedDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "subtexture:abstract",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "subtexture:createdDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "subtexture:description",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "subtexture:id",
-     "cardinality": 1
+     "maxCardinality": 1
     }
    ],
    "properties": [
+    "ravel:relatedToId",
     "subtexture:id",
     "subtexture:relatedToId",
+    "subtexture:abstract",
     "subtexture:createdDate",
+    "subtexture:cue",
+    "subtexture:description",
+    "subtexture:title",
     "subtexture:updatedDate"
    ],
    "members": []
@@ -2357,7 +2526,8 @@
     "copia:Action"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:connectsToPlaceId": {
    "iri": "https://repolex.ai/ontology/copia/connectsToPlaceId",
@@ -2373,7 +2543,8 @@
     "copia:Place"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:depictsId": {
    "iri": "https://repolex.ai/ontology/copia/depictsId",
@@ -2389,7 +2560,8 @@
     "copia:Depictable"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:dreamMomentId": {
    "iri": "https://repolex.ai/ontology/copia/dreamMomentId",
@@ -2405,7 +2577,8 @@
     "copia:Moment"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:equippedByBeingId": {
    "iri": "https://repolex.ai/ontology/copia/equippedByBeingId",
@@ -2421,7 +2594,8 @@
     "copia:Being"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:inPlaceId": {
    "iri": "https://repolex.ai/ontology/copia/inPlaceId",
@@ -2437,7 +2611,8 @@
     "copia:Place"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:inSetId": {
    "iri": "https://repolex.ai/ontology/copia/inSetId",
@@ -2453,7 +2628,8 @@
     "copia:Set"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:includesItemId": {
    "iri": "https://repolex.ai/ontology/copia/includesItemId",
@@ -2469,39 +2645,8 @@
     "copia:Item"
    ],
    "functional": false,
-   "subPropertyOf": []
-  },
-  "copia:lookBeingId": {
-   "iri": "https://repolex.ai/ontology/copia/lookBeingId",
-   "kit": "copia",
-   "name": "lookBeingId",
-   "kind": "object",
-   "label": "look being id",
-   "comment": "The canon Being this image is supposed to show — value is the target's beingId. lookBeingMatchScore is judged against it.",
-   "domain": [
-    "copia:FamiliarLookNote"
-   ],
-   "range": [
-    "copia:Being"
-   ],
-   "functional": false,
-   "subPropertyOf": []
-  },
-  "copia:lookMomentId": {
-   "iri": "https://repolex.ai/ontology/copia/lookMomentId",
-   "kit": "copia",
-   "name": "lookMomentId",
-   "kind": "object",
-   "label": "look moment id",
-   "comment": "The Moment this note is about — value is the target's momentId. Separate from lookImageId on purpose: Moment is the intent, image is the pixels.",
-   "domain": [
-    "copia:FamiliarLookNote"
-   ],
-   "range": [
-    "copia:Moment"
-   ],
-   "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:pixelSourceMomentId": {
    "iri": "https://repolex.ai/ontology/copia/pixelSourceMomentId",
@@ -2517,7 +2662,8 @@
     "copia:Moment"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:pose": {
    "iri": "https://repolex.ai/ontology/copia/pose",
@@ -2533,7 +2679,8 @@
     "copia:Pose"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sourceMomentId": {
    "iri": "https://repolex.ai/ontology/copia/sourceMomentId",
@@ -2549,7 +2696,8 @@
     "copia:Moment"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:suggestsPose": {
    "iri": "https://repolex.ai/ontology/copia/suggestsPose",
@@ -2565,7 +2713,8 @@
     "copia:Pose"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:assertedIn": {
    "iri": "https://repolex.ai/ontology/git-lex/assertedIn",
@@ -2581,7 +2730,8 @@
     "git2:Commit"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:fileId": {
    "iri": "https://repolex.ai/ontology/git-lex/fileId",
@@ -2597,7 +2747,8 @@
     "git-lex:File"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:author": {
    "iri": "https://repolex.ai/ontology/git-lex/git/author",
@@ -2613,7 +2764,8 @@
     "git:Actor"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:blob": {
    "iri": "https://repolex.ai/ontology/git-lex/git/blob",
@@ -2627,7 +2779,8 @@
    ],
    "range": [],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:changed": {
    "iri": "https://repolex.ai/ontology/git-lex/git/changed",
@@ -2643,7 +2796,8 @@
     "git:Changeset"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:commit": {
    "iri": "https://repolex.ai/ontology/git-lex/git/commit",
@@ -2659,7 +2813,8 @@
     "git:Commit"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:committer": {
    "iri": "https://repolex.ai/ontology/git-lex/git/committer",
@@ -2675,7 +2830,8 @@
     "git:Actor"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:parent": {
    "iri": "https://repolex.ai/ontology/git-lex/git/parent",
@@ -2691,7 +2847,8 @@
     "git:Commit"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:author": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/author",
@@ -2707,7 +2864,8 @@
     "git2:Signature"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:blob": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/blob",
@@ -2723,7 +2881,8 @@
     "git2:Blob"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:committer": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/committer",
@@ -2739,7 +2898,8 @@
     "git2:Signature"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:file": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/file",
@@ -2755,7 +2915,8 @@
     "git2:IndexEntry"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:finalSignature": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/finalSignature",
@@ -2771,7 +2932,8 @@
     "git2:Signature"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:origSignature": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/origSignature",
@@ -2787,7 +2949,8 @@
     "git2:Signature"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:parent": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/parent",
@@ -2803,7 +2966,8 @@
     "git2:Commit"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:target": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/target",
@@ -2819,7 +2983,8 @@
     "git2:Commit"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:id": {
    "iri": "https://repolex.ai/ontology/git-lex/id",
@@ -2832,10 +2997,13 @@
     "git-lex:Thing"
    ],
    "range": [
-    "git-lex:Thing"
+    "subtexture:Thing"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:id"
+   ]
   },
   "md:internalLink": {
    "iri": "https://repolex.ai/ontology/git-lex/md/internalLink",
@@ -2847,7 +3015,8 @@
    "domain": [],
    "range": [],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "md:linksTo": {
    "iri": "https://repolex.ai/ontology/git-lex/md/linksTo",
@@ -2859,7 +3028,8 @@
    "domain": [],
    "range": [],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "md:mentions": {
    "iri": "https://repolex.ai/ontology/git-lex/md/mentions",
@@ -2871,7 +3041,8 @@
    "domain": [],
    "range": [],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:relatedToId": {
    "iri": "https://repolex.ai/ontology/git-lex/relatedToId",
@@ -2884,10 +3055,13 @@
     "git-lex:Thing"
    ],
    "range": [
-    "git-lex:Thing"
+    "subtexture:Thing"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:relatedToId"
+   ]
   },
   "git-lex:retractedIn": {
    "iri": "https://repolex.ai/ontology/git-lex/retractedIn",
@@ -2903,7 +3077,8 @@
     "git2:Commit"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:captionData": {
    "iri": "https://repolex.ai/ontology/pan/captionData",
@@ -2919,7 +3094,8 @@
     "pan:Enrichment"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:depthData": {
    "iri": "https://repolex.ai/ontology/pan/depthData",
@@ -2935,7 +3111,25 @@
     "pan:Enrichment"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "pan:faceData": {
+   "iri": "https://repolex.ai/ontology/pan/faceData",
+   "kit": "pan",
+   "name": "faceData",
+   "kind": "object",
+   "label": "face data",
+   "comment": "Reference to a face-detection output file holding this image's faces; a run that found none still writes one.",
+   "domain": [
+    "pan:Image"
+   ],
+   "range": [
+    "pan:Enrichment"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:id": {
    "iri": "https://repolex.ai/ontology/pan/id",
@@ -2943,15 +3137,18 @@
    "name": "id",
    "kind": "object",
    "label": "id",
-   "comment": "Which Thing this node IS, written <pan/Class/id>; the file spelling of git-lex:id. On media and on every record and reference. Never write the bare token.",
+   "comment": "Which Thing this node IS, written <pan/Class/id>; Pan's spelling of subtexture:id. On media and on every record and reference. Never write the bare token.",
    "domain": [
     "pan:Node"
    ],
    "range": [
-    "git-lex:Thing"
+    "subtexture:Thing"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:id"
+   ]
   },
   "pan:item": {
    "iri": "https://repolex.ai/ontology/pan/item",
@@ -2964,10 +3161,11 @@
     "pan:Enrichment"
    ],
    "range": [
-    "git-lex:Thing"
+    "subtexture:Thing"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:poseData": {
    "iri": "https://repolex.ai/ontology/pan/poseData",
@@ -2983,7 +3181,8 @@
     "pan:Enrichment"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:regionData": {
    "iri": "https://repolex.ai/ontology/pan/regionData",
@@ -2999,7 +3198,8 @@
     "pan:RegionData"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:relatedToId": {
    "iri": "https://repolex.ai/ontology/pan/relatedToId",
@@ -3007,15 +3207,18 @@
    "name": "relatedToId",
    "kind": "object",
    "label": "relatedToId",
-   "comment": "The Thing this media relates to (its Moment), written <ns/Class/id>; the file spelling of git-lex:relatedToId. Never the bare token.",
+   "comment": "The Thing this media relates to (its Moment), written <ns/Class/id>; Pan's spelling of subtexture:relatedToId. Never the bare token.",
    "domain": [
     "pan:Media"
    ],
    "range": [
-    "git-lex:Thing"
+    "subtexture:Thing"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:relatedToId"
+   ]
   },
   "pan:thumbnail": {
    "iri": "https://repolex.ai/ontology/pan/thumbnail",
@@ -3031,7 +3234,8 @@
     "pan:Thumbnail"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:vectorData": {
    "iri": "https://repolex.ai/ontology/pan/vectorData",
@@ -3047,7 +3251,8 @@
     "pan:Enrichment"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:atTurn": {
    "iri": "https://repolex.ai/ontology/ravel/atTurn",
@@ -3061,7 +3266,8 @@
     "ravel:Turn"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:parentTurn": {
    "iri": "https://repolex.ai/ontology/ravel/parentTurn",
@@ -3077,7 +3283,27 @@
     "ravel:Turn"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:relatedToId": {
+   "iri": "https://repolex.ai/ontology/ravel/relatedToId",
+   "kit": "ravel",
+   "name": "relatedToId",
+   "kind": "object",
+   "label": "relatedToId",
+   "comment": "Another Thing this one relates to: in the memory graph, a note to each turn it was written from, and a merge to its two halves.",
+   "domain": [
+    "subtexture:Thing"
+   ],
+   "range": [
+    "subtexture:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:relatedToId"
+   ]
   },
   "soul:relatedTo": {
    "iri": "https://repolex.ai/ontology/soul/relatedTo",
@@ -3089,7 +3315,8 @@
    "domain": [],
    "range": [],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "subtexture:id": {
    "iri": "https://repolex.ai/ontology/subtexture/id",
@@ -3097,15 +3324,19 @@
    "name": "id",
    "kind": "object",
    "label": "id",
-   "comment": "AUTHORED — which Thing this entity IS, written <namespace/Class/identifier>.",
+   "comment": "Which Thing this node IS, written <namespace/Class/identifier>; never write a bare token.",
    "domain": [
     "subtexture:Thing"
    ],
    "range": [
-    "git-lex:Thing"
+    "subtexture:Thing"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:id",
+    "pan:id"
+   ]
   },
   "subtexture:relatedToId": {
    "iri": "https://repolex.ai/ontology/subtexture/relatedToId",
@@ -3113,15 +3344,20 @@
    "name": "relatedToId",
    "kind": "object",
    "label": "relatedToId",
-   "comment": "Another Thing this one relates to, written <namespace/Class/identifier>. Multi-valued — repeat the value, not the key.",
+   "comment": "Another Thing this one relates to, written <namespace/Class/identifier>; do not repeat the key.",
    "domain": [
     "subtexture:Thing"
    ],
    "range": [
-    "git-lex:Thing"
+    "subtexture:Thing"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:relatedToId",
+    "pan:relatedToId",
+    "ravel:relatedToId"
+   ]
   },
   "copia:aestheticAppeal": {
    "iri": "https://repolex.ai/ontology/copia/aestheticAppeal",
@@ -3137,7 +3373,8 @@
     "xsd:decimal"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:aestheticTechnical": {
    "iri": "https://repolex.ai/ontology/copia/aestheticTechnical",
@@ -3153,7 +3390,8 @@
     "xsd:decimal"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:affordance": {
    "iri": "https://repolex.ai/ontology/copia/affordance",
@@ -3169,7 +3407,8 @@
     "copia:AffordanceValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:beingDepictedBy": {
    "iri": "https://repolex.ai/ontology/copia/beingDepictedBy",
@@ -3185,7 +3424,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:beingDescription": {
    "iri": "https://repolex.ai/ontology/copia/beingDescription",
@@ -3201,7 +3441,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:beingId": {
    "iri": "https://repolex.ai/ontology/copia/beingId",
@@ -3217,7 +3458,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:beingName": {
    "iri": "https://repolex.ai/ontology/copia/beingName",
@@ -3233,7 +3475,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:caption": {
    "iri": "https://repolex.ai/ontology/copia/caption",
@@ -3249,7 +3492,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:chevronString": {
    "iri": "https://repolex.ai/ontology/copia/chevronString",
@@ -3265,7 +3509,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:dateNoticed": {
    "iri": "https://repolex.ai/ontology/copia/dateNoticed",
@@ -3281,7 +3526,8 @@
     "xsd:date"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:depictedBy": {
    "iri": "https://repolex.ai/ontology/copia/depictedBy",
@@ -3297,7 +3543,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:dreamComposedAt": {
    "iri": "https://repolex.ai/ontology/copia/dreamComposedAt",
@@ -3313,7 +3560,8 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:dreamConsumed": {
    "iri": "https://repolex.ai/ontology/copia/dreamConsumed",
@@ -3329,7 +3577,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:dreamId": {
    "iri": "https://repolex.ai/ontology/copia/dreamId",
@@ -3345,7 +3594,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:earthDay": {
    "iri": "https://repolex.ai/ontology/copia/earthDay",
@@ -3361,7 +3611,8 @@
     "xsd:date"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:ernieImageAesScore": {
    "iri": "https://repolex.ai/ontology/copia/ernieImageAesScore",
@@ -3377,7 +3628,8 @@
     "xsd:decimal"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:familiar": {
    "iri": "https://repolex.ai/ontology/copia/familiar",
@@ -3393,23 +3645,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
-  },
-  "copia:familiarLookNoteId": {
-   "iri": "https://repolex.ai/ontology/copia/familiarLookNoteId",
-   "kit": "copia",
-   "name": "familiarLookNoteId",
-   "kind": "datatype",
-   "label": "familiarLookNoteId",
-   "comment": "Unique identifier for this note.",
-   "domain": [
-    "copia:FamiliarLookNote"
-   ],
-   "range": [
-    "xsd:string"
-   ],
-   "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:firstVisited": {
    "iri": "https://repolex.ai/ontology/copia/firstVisited",
@@ -3425,7 +3662,8 @@
     "xsd:date"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:fromSoulDay": {
    "iri": "https://repolex.ai/ontology/copia/fromSoulDay",
@@ -3441,7 +3679,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:genLoras": {
    "iri": "https://repolex.ai/ontology/copia/genLoras",
@@ -3457,7 +3696,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:genModel": {
    "iri": "https://repolex.ai/ontology/copia/genModel",
@@ -3473,7 +3713,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:genSteps": {
    "iri": "https://repolex.ai/ontology/copia/genSteps",
@@ -3489,7 +3730,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:gitBranch": {
    "iri": "https://repolex.ai/ontology/copia/gitBranch",
@@ -3505,7 +3747,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:height": {
    "iri": "https://repolex.ai/ontology/copia/height",
@@ -3521,7 +3764,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:human": {
    "iri": "https://repolex.ai/ontology/copia/human",
@@ -3537,7 +3781,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:itemDepictedBy": {
    "iri": "https://repolex.ai/ontology/copia/itemDepictedBy",
@@ -3553,7 +3798,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:itemDescription": {
    "iri": "https://repolex.ai/ontology/copia/itemDescription",
@@ -3569,7 +3815,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:itemId": {
    "iri": "https://repolex.ai/ontology/copia/itemId",
@@ -3585,7 +3832,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:itemName": {
    "iri": "https://repolex.ai/ontology/copia/itemName",
@@ -3601,7 +3849,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lastVisited": {
    "iri": "https://repolex.ai/ontology/copia/lastVisited",
@@ -3617,7 +3866,8 @@
     "xsd:date"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookAnatomyReject": {
    "iri": "https://repolex.ai/ontology/copia/lookAnatomyReject",
@@ -3633,7 +3883,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookBeingMatchScore": {
    "iri": "https://repolex.ai/ontology/copia/lookBeingMatchScore",
@@ -3641,7 +3892,7 @@
    "name": "lookBeingMatchScore",
    "kind": "datatype",
    "label": "look: being match score",
-   "comment": "Is it her, judged against lookBeingId. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!",
+   "comment": "Is it her, judged against the Being named in relatedToId. 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO!",
    "domain": [
     "copia:FamiliarLookNote"
    ],
@@ -3649,7 +3900,8 @@
     "copia:LookScoreValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookDescription": {
    "iri": "https://repolex.ai/ontology/copia/lookDescription",
@@ -3665,7 +3917,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookEmotiveScore": {
    "iri": "https://repolex.ai/ontology/copia/lookEmotiveScore",
@@ -3681,7 +3934,8 @@
     "copia:LookScoreValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookFeelsLikeBeing": {
    "iri": "https://repolex.ai/ontology/copia/lookFeelsLikeBeing",
@@ -3689,7 +3943,7 @@
    "name": "lookFeelsLikeBeing",
    "kind": "datatype",
    "label": "look: feels like the being",
-   "comment": "Current resonance call: does the figure in this image FEEL like the being it is supposed to show (lookBeingId) — recognition, not category. Only decidable while seeing.",
+   "comment": "Current resonance call: does the figure in this image FEEL like the Being named in relatedToId — recognition, not category. Only decidable while seeing.",
    "domain": [
     "copia:FamiliarLookNote"
    ],
@@ -3697,39 +3951,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
-  },
-  "copia:lookFilePath": {
-   "iri": "https://repolex.ai/ontology/copia/lookFilePath",
-   "kit": "copia",
-   "name": "lookFilePath",
-   "kind": "datatype",
-   "label": "look file path",
-   "comment": "Pool-relative path to the image this note is about: YYYY/MM/DD/<stem>.png.",
-   "domain": [
-    "copia:FamiliarLookNote"
-   ],
-   "range": [
-    "xsd:string"
-   ],
-   "functional": false,
-   "subPropertyOf": []
-  },
-  "copia:lookImageId": {
-   "iri": "https://repolex.ai/ontology/copia/lookImageId",
-   "kit": "copia",
-   "name": "lookImageId",
-   "kind": "datatype",
-   "label": "look image id",
-   "comment": "Identifier of the pixel artifact viewed — today the sha256 content id.",
-   "domain": [
-    "copia:FamiliarLookNote"
-   ],
-   "range": [
-    "xsd:string"
-   ],
-   "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookStandout": {
    "iri": "https://repolex.ai/ontology/copia/lookStandout",
@@ -3745,7 +3968,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookSubstrate": {
    "iri": "https://repolex.ai/ontology/copia/lookSubstrate",
@@ -3761,7 +3985,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookTechnicalScore": {
    "iri": "https://repolex.ai/ontology/copia/lookTechnicalScore",
@@ -3777,7 +4002,8 @@
     "copia:LookScoreValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookTechnicallySound": {
    "iri": "https://repolex.ai/ontology/copia/lookTechnicallySound",
@@ -3793,7 +4019,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:lookTimestamp": {
    "iri": "https://repolex.ai/ontology/copia/lookTimestamp",
@@ -3809,7 +4036,8 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:momentId": {
    "iri": "https://repolex.ai/ontology/copia/momentId",
@@ -3825,7 +4053,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:origin": {
    "iri": "https://repolex.ai/ontology/copia/origin",
@@ -3841,7 +4070,8 @@
     "copia:OriginValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:outfitDepictedBy": {
    "iri": "https://repolex.ai/ontology/copia/outfitDepictedBy",
@@ -3857,7 +4087,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:outfitDescription": {
    "iri": "https://repolex.ai/ontology/copia/outfitDescription",
@@ -3873,7 +4104,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:outfitId": {
    "iri": "https://repolex.ai/ontology/copia/outfitId",
@@ -3889,7 +4121,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:outfitName": {
    "iri": "https://repolex.ai/ontology/copia/outfitName",
@@ -3905,7 +4138,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:placeDescription": {
    "iri": "https://repolex.ai/ontology/copia/placeDescription",
@@ -3921,7 +4155,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:placeId": {
    "iri": "https://repolex.ai/ontology/copia/placeId",
@@ -3937,7 +4172,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:placeName": {
    "iri": "https://repolex.ai/ontology/copia/placeName",
@@ -3953,7 +4189,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:private": {
    "iri": "https://repolex.ai/ontology/copia/private",
@@ -3969,7 +4206,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:promptFragment": {
    "iri": "https://repolex.ai/ontology/copia/promptFragment",
@@ -3985,7 +4223,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:promptModel": {
    "iri": "https://repolex.ai/ontology/copia/promptModel",
@@ -4001,7 +4240,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:qwen35vl9bCaption": {
    "iri": "https://repolex.ai/ontology/copia/qwen35vl9bCaption",
@@ -4017,7 +4257,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:qwenvl8bCaption": {
    "iri": "https://repolex.ai/ontology/copia/qwenvl8bCaption",
@@ -4033,7 +4274,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:renderPrompt": {
    "iri": "https://repolex.ai/ontology/copia/renderPrompt",
@@ -4049,7 +4291,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:renderRequest": {
    "iri": "https://repolex.ai/ontology/copia/renderRequest",
@@ -4065,7 +4308,25 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "copia:renderRequestDate": {
+   "iri": "https://repolex.ai/ontology/copia/renderRequestDate",
+   "kit": "copia",
+   "name": "renderRequestDate",
+   "kind": "datatype",
+   "label": "render request date",
+   "comment": "When the render request landed in Horae's queue: the moment the picture was asked for. RFC3339 with its zone. Not when the file was saved (pan:mediaCreatedDate) or recorded (pan:createdDate).",
+   "domain": [
+    "copia:Moment"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:renderRule": {
    "iri": "https://repolex.ai/ontology/copia/renderRule",
@@ -4081,7 +4342,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:renderTimestamp": {
    "iri": "https://repolex.ai/ontology/copia/renderTimestamp",
@@ -4097,7 +4359,8 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:scenarioConcept": {
    "iri": "https://repolex.ai/ontology/copia/scenarioConcept",
@@ -4113,7 +4376,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneAction": {
    "iri": "https://repolex.ai/ontology/copia/sceneAction",
@@ -4129,7 +4393,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneCamera": {
    "iri": "https://repolex.ai/ontology/copia/sceneCamera",
@@ -4145,7 +4410,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneEnergy": {
    "iri": "https://repolex.ai/ontology/copia/sceneEnergy",
@@ -4161,7 +4427,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneExpression": {
    "iri": "https://repolex.ai/ontology/copia/sceneExpression",
@@ -4171,13 +4438,14 @@
    "label": "scene expression",
    "comment": "Facial expression. On Being = default; on Moment = realized for this render.",
    "domain": [
-    "nb29b65ceb712452bb829e42a771f160eb83"
+    "n7d555260003c4d67a4cccf82617978e0b84"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneFraming": {
    "iri": "https://repolex.ai/ontology/copia/sceneFraming",
@@ -4193,7 +4461,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneGaze": {
    "iri": "https://repolex.ai/ontology/copia/sceneGaze",
@@ -4203,13 +4472,14 @@
    "label": "scene gaze",
    "comment": "Gaze — direction and quality. On Being = default; on Moment = realized for this render.",
    "domain": [
-    "nb29b65ceb712452bb829e42a771f160eb86"
+    "n7d555260003c4d67a4cccf82617978e0b87"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneLighting": {
    "iri": "https://repolex.ai/ontology/copia/sceneLighting",
@@ -4219,13 +4489,14 @@
    "label": "scene lighting",
    "comment": "Quality/direction/colour of light. Matches Moment field 'lighting'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "nb29b65ceb712452bb829e42a771f160eb68"
+    "n7d555260003c4d67a4cccf82617978e0b69"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneLocation": {
    "iri": "https://repolex.ai/ontology/copia/sceneLocation",
@@ -4235,13 +4506,14 @@
    "label": "scene location",
    "comment": "WHERE — setting/environment. Matches Moment field 'location'. On Place = authored default; on Moment = realized for this render.",
    "domain": [
-    "nb29b65ceb712452bb829e42a771f160eb65"
+    "n7d555260003c4d67a4cccf82617978e0b66"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneMedium": {
    "iri": "https://repolex.ai/ontology/copia/sceneMedium",
@@ -4257,7 +4529,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneMood": {
    "iri": "https://repolex.ai/ontology/copia/sceneMood",
@@ -4267,13 +4540,14 @@
    "label": "scene mood",
    "comment": "Emotional atmosphere. Matches Moment field 'mood'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "nb29b65ceb712452bb829e42a771f160eb71"
+    "n7d555260003c4d67a4cccf82617978e0b72"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneNarrative": {
    "iri": "https://repolex.ai/ontology/copia/sceneNarrative",
@@ -4289,7 +4563,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneObjects": {
    "iri": "https://repolex.ai/ontology/copia/sceneObjects",
@@ -4299,13 +4574,14 @@
    "label": "scene objects",
    "comment": "Notable ambient objects. Matches Moment field 'objects'. Multi-valued on the Moment side (v0.18) — the eye emits a list of segment query-nouns; serializes as a Bag. On Place it's the authored default. (Cardinality is per-class: the Moment-side maxCardinality restriction was removed v0.18; Place untouched.)",
    "domain": [
-    "nb29b65ceb712452bb829e42a771f160eb77"
+    "n7d555260003c4d67a4cccf82617978e0b78"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:scenePosture": {
    "iri": "https://repolex.ai/ontology/copia/scenePosture",
@@ -4315,13 +4591,14 @@
    "label": "scene posture",
    "comment": "DEPRECATED (v0.12) — vestigial freeform string; never projected into a prompt (verified Day 71). Superseded by copia:pose (-> copia:Pose individual, queryable). Kept for back-compat reading of pre-v0.12 renders; do not write going forward.",
    "domain": [
-    "nb29b65ceb712452bb829e42a771f160eb80"
+    "n7d555260003c4d67a4cccf82617978e0b81"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sceneStyle": {
    "iri": "https://repolex.ai/ontology/copia/sceneStyle",
@@ -4331,13 +4608,14 @@
    "label": "scene style",
    "comment": "Visual/artistic style. Matches Moment field 'style'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "nb29b65ceb712452bb829e42a771f160eb74"
+    "n7d555260003c4d67a4cccf82617978e0b75"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:seed": {
    "iri": "https://repolex.ai/ontology/copia/seed",
@@ -4353,7 +4631,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sessionId": {
    "iri": "https://repolex.ai/ontology/copia/sessionId",
@@ -4369,7 +4648,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:setDescription": {
    "iri": "https://repolex.ai/ontology/copia/setDescription",
@@ -4385,7 +4665,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:setId": {
    "iri": "https://repolex.ai/ontology/copia/setId",
@@ -4401,7 +4682,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sharedAt": {
    "iri": "https://repolex.ai/ontology/copia/sharedAt",
@@ -4417,7 +4699,8 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sharedBy": {
    "iri": "https://repolex.ai/ontology/copia/sharedBy",
@@ -4433,7 +4716,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:shortDescription": {
    "iri": "https://repolex.ai/ontology/copia/shortDescription",
@@ -4443,13 +4727,14 @@
    "label": "short description",
    "comment": "A tight geometric description of a Pose's body shape (angular configuration + curvature) — NO action verb, NO scene. The prompt-form the projector emits ('weight on one leg, hips and shoulders counter-tilted'). The id/label is the handle; THIS is what renders. (Also valid on an Action for a tight gloss.) Day 76: split out of the old over-stuffed rdfs:label.",
    "domain": [
-    "nb29b65ceb712452bb829e42a771f160eb90"
+    "n7d555260003c4d67a4cccf82617978e0b91"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:soulDay": {
    "iri": "https://repolex.ai/ontology/copia/soulDay",
@@ -4465,7 +4750,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sourceLines": {
    "iri": "https://repolex.ai/ontology/copia/sourceLines",
@@ -4481,7 +4767,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:sourceUuids": {
    "iri": "https://repolex.ai/ontology/copia/sourceUuids",
@@ -4497,7 +4784,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:spark": {
    "iri": "https://repolex.ai/ontology/copia/spark",
@@ -4513,7 +4801,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:textureId": {
    "iri": "https://repolex.ai/ontology/copia/textureId",
@@ -4529,7 +4818,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:textureKind": {
    "iri": "https://repolex.ai/ontology/copia/textureKind",
@@ -4545,7 +4835,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "copia:width": {
    "iri": "https://repolex.ai/ontology/copia/width",
@@ -4561,7 +4852,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:abstract": {
    "iri": "https://repolex.ai/ontology/git-lex/abstract",
@@ -4577,7 +4869,10 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:abstract"
+   ]
   },
   "git-lex:agentEmail": {
    "iri": "https://repolex.ai/ontology/git-lex/agentEmail",
@@ -4593,7 +4888,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:agentName": {
    "iri": "https://repolex.ai/ontology/git-lex/agentName",
@@ -4609,7 +4905,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:created": {
    "iri": "https://repolex.ai/ontology/git-lex/created",
@@ -4625,7 +4922,8 @@
     "xsd:date"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:createdDate": {
    "iri": "https://repolex.ai/ontology/git-lex/createdDate",
@@ -4641,7 +4939,10 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:createdDate"
+   ]
   },
   "git-lex:cue": {
    "iri": "https://repolex.ai/ontology/git-lex/cue",
@@ -4657,7 +4958,10 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:cue"
+   ]
   },
   "git-lex:description": {
    "iri": "https://repolex.ai/ontology/git-lex/description",
@@ -4673,7 +4977,10 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:description"
+   ]
   },
   "git-lex:genesisSha": {
    "iri": "https://repolex.ai/ontology/git-lex/genesisSha",
@@ -4689,7 +4996,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:actorName": {
    "iri": "https://repolex.ai/ontology/git-lex/git/actorName",
@@ -4705,7 +5013,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:authoredDate": {
    "iri": "https://repolex.ai/ontology/git-lex/git/authoredDate",
@@ -4721,7 +5030,8 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:blamedAuthor": {
    "iri": "https://repolex.ai/ontology/git-lex/git/blamedAuthor",
@@ -4737,7 +5047,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:blamedEmail": {
    "iri": "https://repolex.ai/ontology/git-lex/git/blamedEmail",
@@ -4753,7 +5064,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:blobHash": {
    "iri": "https://repolex.ai/ontology/git-lex/git/blobHash",
@@ -4767,7 +5079,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:changeType": {
    "iri": "https://repolex.ai/ontology/git-lex/git/changeType",
@@ -4783,7 +5096,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:commitId": {
    "iri": "https://repolex.ai/ontology/git-lex/git/commitId",
@@ -4799,7 +5113,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:committedDate": {
    "iri": "https://repolex.ai/ontology/git-lex/git/committedDate",
@@ -4815,7 +5130,8 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:email": {
    "iri": "https://repolex.ai/ontology/git-lex/git/email",
@@ -4831,7 +5147,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:genesisSha": {
    "iri": "https://repolex.ai/ontology/git-lex/git/genesisSha",
@@ -4847,7 +5164,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:hexsha": {
    "iri": "https://repolex.ai/ontology/git-lex/git/hexsha",
@@ -4863,7 +5181,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:language": {
    "iri": "https://repolex.ai/ontology/git-lex/git/language",
@@ -4879,7 +5198,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:message": {
    "iri": "https://repolex.ai/ontology/git-lex/git/message",
@@ -4895,7 +5215,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:path": {
    "iri": "https://repolex.ai/ontology/git-lex/git/path",
@@ -4909,7 +5230,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:renamedTo": {
    "iri": "https://repolex.ai/ontology/git-lex/git/renamedTo",
@@ -4925,7 +5247,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:retracted": {
    "iri": "https://repolex.ai/ontology/git-lex/git/retracted",
@@ -4941,7 +5264,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:shortName": {
    "iri": "https://repolex.ai/ontology/git-lex/git/shortName",
@@ -4957,7 +5281,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:size": {
    "iri": "https://repolex.ai/ontology/git-lex/git/size",
@@ -4973,7 +5298,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git:type": {
    "iri": "https://repolex.ai/ontology/git-lex/git/type",
@@ -4989,7 +5315,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:body": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/body",
@@ -5005,7 +5332,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:email": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/email",
@@ -5021,7 +5349,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:fileSize": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/fileSize",
@@ -5037,7 +5366,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:finalCommitId": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/finalCommitId",
@@ -5053,7 +5383,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:finalStartLine": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/finalStartLine",
@@ -5069,7 +5400,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:hunkPath": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/hunkPath",
@@ -5085,7 +5417,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:id": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/id",
@@ -5099,7 +5432,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:isBinary": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/isBinary",
@@ -5115,7 +5449,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:linesInHunk": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/linesInHunk",
@@ -5131,7 +5466,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:message": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/message",
@@ -5147,7 +5483,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:mode": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/mode",
@@ -5163,7 +5500,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:newPath": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/newPath",
@@ -5179,7 +5517,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:offsetMinutes": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/offsetMinutes",
@@ -5195,7 +5534,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:oldPath": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/oldPath",
@@ -5211,7 +5551,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:ordinalDerived": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/ordinalDerived",
@@ -5227,7 +5568,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:origCommitId": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/origCommitId",
@@ -5243,7 +5585,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:origStartLine": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/origStartLine",
@@ -5259,7 +5602,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:path": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/path",
@@ -5275,7 +5619,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:refName": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/refName",
@@ -5291,7 +5636,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:seconds": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/seconds",
@@ -5307,7 +5653,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:shorthand": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/shorthand",
@@ -5323,7 +5670,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:signatureName": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/signatureName",
@@ -5339,7 +5687,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:size": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/size",
@@ -5355,7 +5704,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:status": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/status",
@@ -5371,7 +5721,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:summary": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/summary",
@@ -5387,7 +5738,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git2:xsdDateTimeDerived": {
    "iri": "https://repolex.ai/ontology/git-lex/git2/xsdDateTimeDerived",
@@ -5403,7 +5755,8 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:kit": {
    "iri": "https://repolex.ai/ontology/git-lex/kit",
@@ -5419,7 +5772,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:kitManaged": {
    "iri": "https://repolex.ai/ontology/git-lex/kitManaged",
@@ -5435,7 +5789,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "md:externalLink": {
    "iri": "https://repolex.ai/ontology/git-lex/md/externalLink",
@@ -5449,7 +5804,8 @@
     "xsd:anyURI"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "md:unresolvedLink": {
    "iri": "https://repolex.ai/ontology/git-lex/md/unresolvedLink",
@@ -5463,7 +5819,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:name": {
    "iri": "https://repolex.ai/ontology/git-lex/name",
@@ -5477,7 +5834,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:optionalKit": {
    "iri": "https://repolex.ai/ontology/git-lex/optionalKit",
@@ -5493,7 +5851,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:substrate": {
    "iri": "https://repolex.ai/ontology/git-lex/substrate",
@@ -5509,7 +5868,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:title": {
    "iri": "https://repolex.ai/ontology/git-lex/title",
@@ -5525,7 +5885,10 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:title"
+   ]
   },
   "git-lex:updatedDate": {
    "iri": "https://repolex.ai/ontology/git-lex/updatedDate",
@@ -5541,7 +5904,10 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:updatedDate"
+   ]
   },
   "git-lex:version": {
    "iri": "https://repolex.ai/ontology/git-lex/version",
@@ -5557,7 +5923,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:bbox": {
    "iri": "https://repolex.ai/ontology/pan/bbox",
@@ -5567,13 +5934,14 @@
    "label": "bounding box",
    "comment": "'x1,y1,x2,y2' in pixel coordinates.",
    "domain": [
-    "pan:Region"
+    "pan:Node"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:count": {
    "iri": "https://repolex.ai/ontology/pan/count",
@@ -5589,7 +5957,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:createdDate": {
    "iri": "https://repolex.ai/ontology/pan/createdDate",
@@ -5597,7 +5966,7 @@
    "name": "createdDate",
    "kind": "datatype",
    "label": "created date",
-   "comment": "When Pan created this record, RFC3339 system local time; the file spelling of git-lex:createdDate. Written by pand, never by hand.",
+   "comment": "When the Pan record was created, RFC3339 system local time; Pan's spelling of subtexture:createdDate. Not when the media was made; that is pan:mediaCreatedDate.",
    "domain": [
     "pan:Node"
    ],
@@ -5605,7 +5974,10 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:createdDate"
+   ]
   },
   "pan:depthMapPath": {
    "iri": "https://repolex.ai/ontology/pan/depthMapPath",
@@ -5621,7 +5993,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:depthMax": {
    "iri": "https://repolex.ai/ontology/pan/depthMax",
@@ -5637,7 +6010,8 @@
     "xsd:decimal"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:depthMin": {
    "iri": "https://repolex.ai/ontology/pan/depthMin",
@@ -5653,7 +6027,8 @@
     "xsd:decimal"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:description": {
    "iri": "https://repolex.ai/ontology/pan/description",
@@ -5661,7 +6036,7 @@
    "name": "description",
    "kind": "datatype",
    "label": "description",
-   "comment": "A short deliberate summary a person writes; the file spelling of git-lex:description. One value; overwrite it, do not repeat the key.",
+   "comment": "A short deliberate summary a person writes; Pan's spelling of subtexture:description. One value; overwrite it, do not repeat the key.",
    "domain": [
     "pan:Node"
    ],
@@ -5669,7 +6044,10 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:description"
+   ]
   },
   "pan:descriptor": {
    "iri": "https://repolex.ai/ontology/pan/descriptor",
@@ -5685,7 +6063,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:dim": {
    "iri": "https://repolex.ai/ontology/pan/dim",
@@ -5693,15 +6072,33 @@
    "name": "dim",
    "kind": "datatype",
    "label": "dimension",
-   "comment": "Length of the embedding vector.",
+   "comment": "Length of the vector.",
    "domain": [
-    "pan:Embedding"
+    "pan:Node"
    ],
    "range": [
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "pan:duration": {
+   "iri": "https://repolex.ai/ontology/pan/duration",
+   "kit": "pan",
+   "name": "duration",
+   "kind": "datatype",
+   "label": "duration",
+   "comment": "Running time in seconds, as the file says. pand reads it; never send it.",
+   "domain": [
+    "pan:Video"
+   ],
+   "range": [
+    "xsd:decimal"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:enrichmentCompleteDate": {
    "iri": "https://repolex.ai/ontology/pan/enrichmentCompleteDate",
@@ -5717,7 +6114,25 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "pan:frameRate": {
+   "iri": "https://repolex.ai/ontology/pan/frameRate",
+   "kit": "pan",
+   "name": "frameRate",
+   "kind": "datatype",
+   "label": "frame rate",
+   "comment": "Frames per second, as the file says. pand reads it; never send it.",
+   "domain": [
+    "pan:Video"
+   ],
+   "range": [
+    "xsd:decimal"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:fsRoot": {
    "iri": "https://repolex.ai/ontology/pan/fsRoot",
@@ -5733,7 +6148,25 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "pan:headPose": {
+   "iri": "https://repolex.ai/ontology/pan/headPose",
+   "kit": "pan",
+   "name": "headPose",
+   "kind": "datatype",
+   "label": "head pose",
+   "comment": "'pitch,yaw,roll' in degrees, as the model reported them.",
+   "domain": [
+    "pan:Face"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:height": {
    "iri": "https://repolex.ai/ontology/pan/height",
@@ -5749,7 +6182,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:imageAestheticCritique": {
    "iri": "https://repolex.ai/ontology/pan/imageAestheticCritique",
@@ -5765,7 +6199,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:imageAestheticScore": {
    "iri": "https://repolex.ai/ontology/pan/imageAestheticScore",
@@ -5781,7 +6216,8 @@
     "pan:ScoreValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:imageAnatomyCritique": {
    "iri": "https://repolex.ai/ontology/pan/imageAnatomyCritique",
@@ -5797,7 +6233,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:imageAnatomyScore": {
    "iri": "https://repolex.ai/ontology/pan/imageAnatomyScore",
@@ -5813,7 +6250,8 @@
     "pan:ScoreValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:imageSha256Hash": {
    "iri": "https://repolex.ai/ontology/pan/imageSha256Hash",
@@ -5829,7 +6267,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:imageTechnicalCritique": {
    "iri": "https://repolex.ai/ontology/pan/imageTechnicalCritique",
@@ -5845,7 +6284,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:imageTechnicalScore": {
    "iri": "https://repolex.ai/ontology/pan/imageTechnicalScore",
@@ -5861,7 +6301,8 @@
     "pan:ScoreValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:instanceMode": {
    "iri": "https://repolex.ai/ontology/pan/instanceMode",
@@ -5877,7 +6318,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:isPicked": {
    "iri": "https://repolex.ai/ontology/pan/isPicked",
@@ -5893,7 +6335,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:isRejected": {
    "iri": "https://repolex.ai/ontology/pan/isRejected",
@@ -5909,7 +6352,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:keypoints": {
    "iri": "https://repolex.ai/ontology/pan/keypoints",
@@ -5925,7 +6369,25 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "pan:landmarks": {
+   "iri": "https://repolex.ai/ontology/pan/landmarks",
+   "kit": "pan",
+   "name": "landmarks",
+   "kind": "datatype",
+   "label": "landmarks",
+   "comment": "'x,y;…' five points in pixel coordinates, in the model's order: left eye, right eye, nose, mouth left, mouth right.",
+   "domain": [
+    "pan:Face"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:listenPort": {
    "iri": "https://repolex.ai/ontology/pan/listenPort",
@@ -5941,7 +6403,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:localGraph": {
    "iri": "https://repolex.ai/ontology/pan/localGraph",
@@ -5957,7 +6420,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:longCaption": {
    "iri": "https://repolex.ai/ontology/pan/longCaption",
@@ -5973,7 +6437,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:maskPath": {
    "iri": "https://repolex.ai/ontology/pan/maskPath",
@@ -5989,7 +6454,25 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "pan:mediaCreatedDate": {
+   "iri": "https://repolex.ai/ontology/pan/mediaCreatedDate",
+   "kit": "pan",
+   "name": "mediaCreatedDate",
+   "kind": "datatype",
+   "label": "media created date",
+   "comment": "When the media was made, as its own metadata says: a render time, a capture time. RFC3339 system local time. Absent when the file carries no such date.",
+   "domain": [
+    "pan:Media"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:mediaPath": {
    "iri": "https://repolex.ai/ontology/pan/mediaPath",
@@ -6005,7 +6488,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:mediaRoot": {
    "iri": "https://repolex.ai/ontology/pan/mediaRoot",
@@ -6021,7 +6505,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:mediaType": {
    "iri": "https://repolex.ai/ontology/pan/mediaType",
@@ -6037,7 +6522,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:model": {
    "iri": "https://repolex.ai/ontology/pan/model",
@@ -6053,7 +6539,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:modelPromptPath": {
    "iri": "https://repolex.ai/ontology/pan/modelPromptPath",
@@ -6069,7 +6556,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:modelReplyPath": {
    "iri": "https://repolex.ai/ontology/pan/modelReplyPath",
@@ -6085,7 +6573,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:overlayPath": {
    "iri": "https://repolex.ai/ontology/pan/overlayPath",
@@ -6101,7 +6590,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:path": {
    "iri": "https://repolex.ai/ontology/pan/path",
@@ -6117,7 +6607,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:polygon": {
    "iri": "https://repolex.ai/ontology/pan/polygon",
@@ -6133,7 +6624,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:precision": {
    "iri": "https://repolex.ai/ontology/pan/precision",
@@ -6149,7 +6641,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:primaryGraph": {
    "iri": "https://repolex.ai/ontology/pan/primaryGraph",
@@ -6165,7 +6658,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:producedDate": {
    "iri": "https://repolex.ai/ontology/pan/producedDate",
@@ -6181,7 +6675,8 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:provider": {
    "iri": "https://repolex.ai/ontology/pan/provider",
@@ -6197,7 +6692,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:rating": {
    "iri": "https://repolex.ai/ontology/pan/rating",
@@ -6213,7 +6709,42 @@
     "pan:RatingValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "pan:renderPrompt": {
+   "iri": "https://repolex.ai/ontology/pan/renderPrompt",
+   "kit": "pan",
+   "name": "renderPrompt",
+   "kind": "datatype",
+   "label": "render prompt",
+   "comment": "The prompt that asked for this media, as the person or agent gave it to the generator. One value; overwrite it, do not repeat the key. Not the generator's own request record: that is pan:renderRequestInformation.",
+   "domain": [
+    "pan:Media"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "pan:renderRequestDate": {
+   "iri": "https://repolex.ai/ontology/pan/renderRequestDate",
+   "kit": "pan",
+   "name": "renderRequestDate",
+   "kind": "datatype",
+   "label": "render request date",
+   "comment": "When the render of this media was asked for, RFC3339 with a zone. One value; overwrite it, do not repeat the key. Not when the file was made (pan:mediaCreatedDate) and not when it reached Pan (pan:createdDate).",
+   "domain": [
+    "pan:Media"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:renderRequestInformation": {
    "iri": "https://repolex.ai/ontology/pan/renderRequestInformation",
@@ -6229,7 +6760,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:requestMinConfidence": {
    "iri": "https://repolex.ai/ontology/pan/requestMinConfidence",
@@ -6245,7 +6777,8 @@
     "xsd:decimal"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:requestNouns": {
    "iri": "https://repolex.ai/ontology/pan/requestNouns",
@@ -6261,7 +6794,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:requestPolygonVerts": {
    "iri": "https://repolex.ai/ontology/pan/requestPolygonVerts",
@@ -6277,7 +6811,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneAction": {
    "iri": "https://repolex.ai/ontology/pan/sceneAction",
@@ -6293,7 +6828,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneCamera": {
    "iri": "https://repolex.ai/ontology/pan/sceneCamera",
@@ -6309,7 +6845,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneEnergy": {
    "iri": "https://repolex.ai/ontology/pan/sceneEnergy",
@@ -6325,7 +6862,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneExpression": {
    "iri": "https://repolex.ai/ontology/pan/sceneExpression",
@@ -6341,7 +6879,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneFraming": {
    "iri": "https://repolex.ai/ontology/pan/sceneFraming",
@@ -6357,7 +6896,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneGaze": {
    "iri": "https://repolex.ai/ontology/pan/sceneGaze",
@@ -6373,7 +6913,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneLighting": {
    "iri": "https://repolex.ai/ontology/pan/sceneLighting",
@@ -6389,7 +6930,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneLocation": {
    "iri": "https://repolex.ai/ontology/pan/sceneLocation",
@@ -6405,7 +6947,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneMedium": {
    "iri": "https://repolex.ai/ontology/pan/sceneMedium",
@@ -6421,7 +6964,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneMood": {
    "iri": "https://repolex.ai/ontology/pan/sceneMood",
@@ -6437,7 +6981,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneObjects": {
    "iri": "https://repolex.ai/ontology/pan/sceneObjects",
@@ -6453,7 +6998,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:scenePosture": {
    "iri": "https://repolex.ai/ontology/pan/scenePosture",
@@ -6469,7 +7015,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneStyle": {
    "iri": "https://repolex.ai/ontology/pan/sceneStyle",
@@ -6485,7 +7032,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sceneSubjectOrientation": {
    "iri": "https://repolex.ai/ontology/pan/sceneSubjectOrientation",
@@ -6501,7 +7049,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:score": {
    "iri": "https://repolex.ai/ontology/pan/score",
@@ -6511,13 +7060,14 @@
    "label": "score",
    "comment": "Model confidence, 0..1.",
    "domain": [
-    "pan:Region"
+    "pan:Node"
    ],
    "range": [
     "xsd:decimal"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:shortCaption": {
    "iri": "https://repolex.ai/ontology/pan/shortCaption",
@@ -6533,7 +7083,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sourceFile": {
    "iri": "https://repolex.ai/ontology/pan/sourceFile",
@@ -6549,7 +7100,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:sourceFormat": {
    "iri": "https://repolex.ai/ontology/pan/sourceFormat",
@@ -6565,7 +7117,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:text": {
    "iri": "https://repolex.ai/ontology/pan/text",
@@ -6581,7 +7134,46 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "pan:title": {
+   "iri": "https://repolex.ai/ontology/pan/title",
+   "kit": "pan",
+   "name": "title",
+   "kind": "datatype",
+   "label": "title",
+   "comment": "One short line naming this Thing, as a listing shows it; Pan's spelling of subtexture:title. One value; overwrite it, do not repeat the key. Not the id, and not a caption.",
+   "domain": [
+    "pan:Node"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:title"
+   ]
+  },
+  "pan:updatedDate": {
+   "iri": "https://repolex.ai/ontology/pan/updatedDate",
+   "kit": "pan",
+   "name": "updatedDate",
+   "kind": "datatype",
+   "label": "updated date",
+   "comment": "When this record's own file was last written, RFC3339 system local time. pand writes it on every write of the file; never send it.",
+   "domain": [
+    "pan:Node"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:updatedDate"
+   ]
   },
   "pan:vectorPath": {
    "iri": "https://repolex.ai/ontology/pan/vectorPath",
@@ -6591,13 +7183,14 @@
    "label": "vector path",
    "comment": "Path to the .npy vector file, relative to pan:mediaRoot. The searchable copy lives in the index; this file is the rebuildable source.",
    "domain": [
-    "pan:Embedding"
+    "pan:Node"
    ],
    "range": [
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "pan:width": {
    "iri": "https://repolex.ai/ontology/pan/width",
@@ -6613,7 +7206,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:detectionType": {
    "iri": "https://repolex.ai/ontology/ravel/detectionType",
@@ -6627,7 +7221,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:detectorName": {
    "iri": "https://repolex.ai/ontology/ravel/detectorName",
@@ -6641,7 +7236,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:exhibits": {
    "iri": "https://repolex.ai/ontology/ravel/exhibits",
@@ -6655,7 +7251,144 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:logEnd": {
+   "iri": "https://repolex.ai/ontology/ravel/logEnd",
+   "kit": "ravel",
+   "name": "logEnd",
+   "kind": "datatype",
+   "label": "logEnd",
+   "comment": "Position in the soul's OptMem log of the last note under this memory, inclusive (its own position, for a note).",
+   "domain": [
+    "ravel:Memory"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:logStart": {
+   "iri": "https://repolex.ai/ontology/ravel/logStart",
+   "kit": "ravel",
+   "name": "logStart",
+   "kind": "datatype",
+   "label": "logStart",
+   "comment": "Position in the soul's OptMem log of the first note under this memory (its own position, for a note).",
+   "domain": [
+    "ravel:Memory"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:memoryId": {
+   "iri": "https://repolex.ai/ontology/ravel/memoryId",
+   "kit": "ravel",
+   "name": "memoryId",
+   "kind": "datatype",
+   "label": "memoryId",
+   "comment": "Unique identifier for this memory: 'm' plus a content hash for a note, OptMem's block id 'lo-hi' (inclusive positions, e.g. '16-31') for a block. Unique within the class.",
+   "domain": [
+    "ravel:Memory"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:memoryLevel": {
+   "iri": "https://repolex.ai/ontology/ravel/memoryLevel",
+   "kit": "ravel",
+   "name": "memoryLevel",
+   "kind": "datatype",
+   "label": "memoryLevel",
+   "comment": "0 for a note; k for the merge of a block of 2^k notes.",
+   "domain": [
+    "ravel:Memory"
+   ],
+   "range": [
+    "xsd:integer"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:memoryModel": {
+   "iri": "https://repolex.ai/ontology/ravel/memoryModel",
+   "kit": "ravel",
+   "name": "memoryModel",
+   "kind": "datatype",
+   "label": "memoryModel",
+   "comment": "The model id that wrote this line (e.g. 'claude-haiku-5-5').",
+   "domain": [
+    "ravel:Memory"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:memoryText": {
+   "iri": "https://repolex.ai/ontology/ravel/memoryText",
+   "kit": "ravel",
+   "name": "memoryText",
+   "kind": "datatype",
+   "label": "memoryText",
+   "comment": "The memory's one line of text, at most 280 bytes (OptMem's ENTRY_CHARS).",
+   "domain": [
+    "ravel:Memory"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:model": {
+   "iri": "https://repolex.ai/ontology/ravel/model",
+   "kit": "ravel",
+   "name": "model",
+   "kind": "datatype",
+   "label": "model",
+   "comment": "The model that answered this turn, as the record itself reports it (Claude Code: the API's own message.model, e.g. 'claude-opus-5-5'). Absent when the record names none: human turns, harness-written replies, the Claude desktop export.",
+   "domain": [
+    "ravel:Turn"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:modelSetting": {
+   "iri": "https://repolex.ai/ontology/ravel/modelSetting",
+   "kit": "ravel",
+   "name": "modelSetting",
+   "kind": "datatype",
+   "label": "modelSetting",
+   "comment": "The model setting in force for this turn, as the harness last announced it in this conversation (Antigravity's Model Selection notices, e.g. 'Gemini 4 Argon (Medium)'). A setting, not a report of what ran: a change made outside the conversation is not seen.",
+   "domain": [
+    "ravel:Turn"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:readerName": {
    "iri": "https://repolex.ai/ontology/ravel/readerName",
@@ -6669,7 +7402,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:role": {
    "iri": "https://repolex.ai/ontology/ravel/role",
@@ -6685,7 +7419,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:text": {
    "iri": "https://repolex.ai/ontology/ravel/text",
@@ -6701,7 +7436,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:textOrigin": {
    "iri": "https://repolex.ai/ontology/ravel/textOrigin",
@@ -6715,7 +7451,8 @@
     "ravel:TextOriginValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:timestamp": {
    "iri": "https://repolex.ai/ontology/ravel/timestamp",
@@ -6723,7 +7460,7 @@
    "name": "timestamp",
    "kind": "datatype",
    "label": "timestamp",
-   "comment": "When this turn happened. THE FEDERATION TIME ANCHOR: shared xsd:dateTime contract with pan:createdAt (and git2:xsdDateTimeDerived) — cross-store time-window joins depend on this staying xsd:dateTime. Do not 'improve' it.",
+   "comment": "When this turn happened. THE FEDERATION TIME ANCHOR: shared xsd:dateTime contract with pan:renderRequestDate and pan:mediaCreatedDate (and git2:xsdDateTimeDerived) — cross-store time-window joins depend on this staying xsd:dateTime. Do not 'improve' it.",
    "domain": [
     "ravel:Turn"
    ],
@@ -6731,7 +7468,8 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "ravel:turnId": {
    "iri": "https://repolex.ai/ontology/ravel/turnId",
@@ -6747,7 +7485,42 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:windowEnd": {
+   "iri": "https://repolex.ai/ontology/ravel/windowEnd",
+   "kit": "ravel",
+   "name": "windowEnd",
+   "kind": "datatype",
+   "label": "windowEnd",
+   "comment": "Time of the last note under this memory (equal to windowStart for a note).",
+   "domain": [
+    "ravel:Memory"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "ravel:windowStart": {
+   "iri": "https://repolex.ai/ontology/ravel/windowStart",
+   "kit": "ravel",
+   "name": "windowStart",
+   "kind": "datatype",
+   "label": "windowStart",
+   "comment": "Time of the first note under this memory: a note's earliest source turn.",
+   "domain": [
+    "ravel:Memory"
+   ],
+   "range": [
+    "xsd:dateTime"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:alignment": {
    "iri": "https://repolex.ai/ontology/soul/alignment",
@@ -6763,7 +7536,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:author": {
    "iri": "https://repolex.ai/ontology/soul/author",
@@ -6779,7 +7553,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:category": {
    "iri": "https://repolex.ai/ontology/soul/category",
@@ -6795,7 +7570,8 @@
     "soul:CategoryValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:confidence": {
    "iri": "https://repolex.ai/ontology/soul/confidence",
@@ -6811,7 +7587,8 @@
     "soul:ConfidenceValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:earthDate": {
    "iri": "https://repolex.ai/ontology/soul/earthDate",
@@ -6827,7 +7604,8 @@
     "xsd:date"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:emojimood": {
    "iri": "https://repolex.ai/ontology/soul/emojimood",
@@ -6843,7 +7621,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:expertise": {
    "iri": "https://repolex.ai/ontology/soul/expertise",
@@ -6859,7 +7638,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:explorationId": {
    "iri": "https://repolex.ai/ontology/soul/explorationId",
@@ -6875,7 +7655,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:explorationStatus": {
    "iri": "https://repolex.ai/ontology/soul/explorationStatus",
@@ -6891,7 +7672,8 @@
     "soul:ExplorationStatusValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:findings": {
    "iri": "https://repolex.ai/ontology/soul/findings",
@@ -6907,7 +7689,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:foundationId": {
    "iri": "https://repolex.ai/ontology/soul/foundationId",
@@ -6923,7 +7706,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:hypothesis": {
    "iri": "https://repolex.ai/ontology/soul/hypothesis",
@@ -6939,7 +7723,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:journalId": {
    "iri": "https://repolex.ai/ontology/soul/journalId",
@@ -6955,7 +7740,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:memoryId": {
    "iri": "https://repolex.ai/ontology/soul/memoryId",
@@ -6971,7 +7757,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:noteId": {
    "iri": "https://repolex.ai/ontology/soul/noteId",
@@ -6987,7 +7774,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:pursuitId": {
    "iri": "https://repolex.ai/ontology/soul/pursuitId",
@@ -7003,7 +7791,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:role": {
    "iri": "https://repolex.ai/ontology/soul/role",
@@ -7019,7 +7808,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:signatory": {
    "iri": "https://repolex.ai/ontology/soul/signatory",
@@ -7035,7 +7825,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:skillAllowedTools": {
    "iri": "https://repolex.ai/ontology/soul/skillAllowedTools",
@@ -7051,7 +7842,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:skillArgumentHint": {
    "iri": "https://repolex.ai/ontology/soul/skillArgumentHint",
@@ -7067,7 +7859,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:skillDescription": {
    "iri": "https://repolex.ai/ontology/soul/skillDescription",
@@ -7083,7 +7876,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:skillId": {
    "iri": "https://repolex.ai/ontology/soul/skillId",
@@ -7099,7 +7893,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:skillInvocability": {
    "iri": "https://repolex.ai/ontology/soul/skillInvocability",
@@ -7115,7 +7910,8 @@
     "soul:SkillInvocabilityValue"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:soulDay": {
    "iri": "https://repolex.ai/ontology/soul/soulDay",
@@ -7131,7 +7927,8 @@
     "xsd:integer"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:soulId": {
    "iri": "https://repolex.ai/ontology/soul/soulId",
@@ -7147,7 +7944,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:source": {
    "iri": "https://repolex.ai/ontology/soul/source",
@@ -7163,7 +7961,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:topic": {
    "iri": "https://repolex.ai/ontology/soul/topic",
@@ -7179,7 +7978,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "soul:visualSignature": {
    "iri": "https://repolex.ai/ontology/soul/visualSignature",
@@ -7195,7 +7995,27 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
+  },
+  "subtexture:abstract": {
+   "iri": "https://repolex.ai/ontology/subtexture/abstract",
+   "kit": "subtexture",
+   "name": "abstract",
+   "kind": "datatype",
+   "label": "abstract",
+   "comment": "GENERATED — machine summary automation may overwrite; for a curated summary use description.",
+   "domain": [
+    "subtexture:Thing"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:abstract"
+   ]
   },
   "subtexture:createdDate": {
    "iri": "https://repolex.ai/ontology/subtexture/createdDate",
@@ -7203,7 +8023,7 @@
    "name": "createdDate",
    "kind": "datatype",
    "label": "createdDate",
-   "comment": "When this entity was first created, ISO-8601 with offset.",
+   "comment": "When this Thing was first created, ISO-8601 dateTime with offset; do not write a bare date.",
    "domain": [
     "subtexture:Thing"
    ],
@@ -7211,7 +8031,70 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:createdDate",
+    "pan:createdDate"
+   ]
+  },
+  "subtexture:cue": {
+   "iri": "https://repolex.ai/ontology/subtexture/cue",
+   "kit": "subtexture",
+   "name": "cue",
+   "kind": "datatype",
+   "label": "cue",
+   "comment": "WHEN to reach for this Thing — name a moment with a verb, not a topic; do not repeat the key.",
+   "domain": [
+    "subtexture:Thing"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:cue"
+   ]
+  },
+  "subtexture:description": {
+   "iri": "https://repolex.ai/ontology/subtexture/description",
+   "kit": "subtexture",
+   "name": "description",
+   "kind": "datatype",
+   "label": "description",
+   "comment": "CURATED — a short deliberate summary software may read. Single-valued — do not repeat the key.",
+   "domain": [
+    "subtexture:Thing"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:description",
+    "pan:description"
+   ]
+  },
+  "subtexture:title": {
+   "iri": "https://repolex.ai/ontology/subtexture/title",
+   "kit": "subtexture",
+   "name": "title",
+   "kind": "datatype",
+   "label": "title",
+   "comment": "One short display name for this Thing. Single-valued — overwrite it, do not repeat the key.",
+   "domain": [
+    "subtexture:Thing"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:title",
+    "pan:title"
+   ]
   },
   "subtexture:updatedDate": {
    "iri": "https://repolex.ai/ontology/subtexture/updatedDate",
@@ -7219,7 +8102,7 @@
    "name": "updatedDate",
    "kind": "datatype",
    "label": "updatedDate",
-   "comment": "When this entity was last updated, ISO-8601 with offset.",
+   "comment": "When this Thing last changed, ISO-8601 dateTime with offset; maintained by the writer, do not hand-edit.",
    "domain": [
     "subtexture:Thing"
    ],
@@ -7227,7 +8110,11 @@
     "xsd:dateTime"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:updatedDate",
+    "pan:updatedDate"
+   ]
   },
   "copia:ordering": {
    "iri": "https://repolex.ai/ontology/copia/ordering",
@@ -7241,7 +8128,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:authoringGuidance": {
    "iri": "https://repolex.ai/ontology/git-lex/authoringGuidance",
@@ -7257,7 +8145,8 @@
     "xsd:string"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   },
   "git-lex:foldered": {
    "iri": "https://repolex.ai/ontology/git-lex/foldered",
@@ -7273,7 +8162,8 @@
     "xsd:boolean"
    ],
    "functional": false,
-   "subPropertyOf": []
+   "subPropertyOf": [],
+   "equivalentProperty": []
   }
  },
  "children": {
@@ -7310,8 +8200,6 @@
    "copia:Texture",
    "git-lex:Note",
    "git-lex:Skill",
-   "pan:Node",
-   "ravel:Turn",
    "soul:Exploration",
    "soul:Foundation",
    "soul:Journal",
@@ -7334,7 +8222,8 @@
    "pan:RegionData"
   ],
   "pan:Media": [
-   "pan:Image"
+   "pan:Image",
+   "pan:Video"
   ],
   "pan:MediaSet": [
    "pan:AudioSet",
@@ -7346,6 +8235,7 @@
    "pan:Depth",
    "pan:Embedding",
    "pan:Enrichment",
+   "pan:Face",
    "pan:Instance",
    "pan:Media",
    "pan:MediaSet",
@@ -7359,7 +8249,9 @@
    "subtexture:NamedGraph"
   ],
   "subtexture:NamedGraph": [
-   "git-lex:NamedGraph"
+   "git-lex:NamedGraph",
+   "pan:NamedGraph",
+   "ravel:NamedGraph"
   ],
   "subtexture:Set": [
    "copia:Set",
@@ -7368,7 +8260,8 @@
   "subtexture:Thing": [
    "git-lex:Thing",
    "pan:Node",
-   "subtexture:Sequence",
+   "ravel:Memory",
+   "ravel:Turn",
    "subtexture:Set"
   ]
  },
@@ -7412,16 +8305,6 @@
    "from": "copia:Outfit",
    "property": "copia:includesItemId",
    "to": "copia:Item"
-  },
-  {
-   "from": "copia:FamiliarLookNote",
-   "property": "copia:lookBeingId",
-   "to": "copia:Being"
-  },
-  {
-   "from": "copia:FamiliarLookNote",
-   "property": "copia:lookMomentId",
-   "to": "copia:Moment"
   },
   {
    "from": "copia:Moment",
@@ -7521,12 +8404,12 @@
   {
    "from": "git-lex:Thing",
    "property": "git-lex:id",
-   "to": "git-lex:Thing"
+   "to": "subtexture:Thing"
   },
   {
    "from": "git-lex:Thing",
    "property": "git-lex:relatedToId",
-   "to": "git-lex:Thing"
+   "to": "subtexture:Thing"
   },
   {
    "from": "git-lex:SpoEvent",
@@ -7544,14 +8427,19 @@
    "to": "pan:Enrichment"
   },
   {
+   "from": "pan:Image",
+   "property": "pan:faceData",
+   "to": "pan:Enrichment"
+  },
+  {
    "from": "pan:Node",
    "property": "pan:id",
-   "to": "git-lex:Thing"
+   "to": "subtexture:Thing"
   },
   {
    "from": "pan:Enrichment",
    "property": "pan:item",
-   "to": "git-lex:Thing"
+   "to": "subtexture:Thing"
   },
   {
    "from": "pan:Image",
@@ -7566,7 +8454,7 @@
   {
    "from": "pan:Media",
    "property": "pan:relatedToId",
-   "to": "git-lex:Thing"
+   "to": "subtexture:Thing"
   },
   {
    "from": "pan:Media",
@@ -7585,13 +8473,18 @@
   },
   {
    "from": "subtexture:Thing",
+   "property": "ravel:relatedToId",
+   "to": "subtexture:Thing"
+  },
+  {
+   "from": "subtexture:Thing",
    "property": "subtexture:id",
-   "to": "git-lex:Thing"
+   "to": "subtexture:Thing"
   },
   {
    "from": "subtexture:Thing",
    "property": "subtexture:relatedToId",
-   "to": "git-lex:Thing"
+   "to": "subtexture:Thing"
   }
  ]
 }
