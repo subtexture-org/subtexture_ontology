@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-16T11:30:23-08:00",
+ "generated": "2026-11-17T06:17:52-08:00",
  "generator": "subtexture_ontology/scripts/build_unified.py",
  "sources": [
   {
@@ -88,9 +88,9 @@
    "kit": "git-lex-kit-pan",
    "path": "ontology/pan/pan.ttl",
    "ontology": "https://repolex.ai/ontology/pan",
-   "version": "0.4.28",
-   "commit": "177a72a",
-   "triples": 922
+   "version": "0.4.29",
+   "commit": "cc81a9e",
+   "triples": 962
   }
  ],
  "prefixes": {
@@ -106,9 +106,9 @@
   "ravel": "https://repolex.ai/ontology/ravel/"
  },
  "counts": {
-  "triples": 3132,
-  "classes": 81,
-  "properties": 334,
+  "triples": 3172,
+  "classes": 82,
+  "properties": 335,
   "edges": 44
  },
  "classes": {
@@ -243,15 +243,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:lookEmotiveScore",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "copia:lookTechnicallySound",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookTechnicalScore",
      "maxCardinality": 1
     },
     {
@@ -263,11 +255,19 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookStandout",
+     "onProperty": "copia:lookTechnicalScore",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookDescription",
+     "onProperty": "copia:lookSubstrate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookAnatomyReject",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookStandout",
      "maxCardinality": 1
     },
     {
@@ -280,11 +280,11 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookAnatomyReject",
+     "onProperty": "copia:lookDescription",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookSubstrate",
+     "onProperty": "copia:lookEmotiveScore",
      "maxCardinality": 1
     }
    ],
@@ -346,23 +346,19 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:promptModel",
+     "onProperty": "copia:sceneFraming",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:renderRequest",
+     "onProperty": "copia:sceneMedium",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sceneNarrative",
+     "onProperty": "copia:sceneStyle",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:genSteps",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneMood",
+     "onProperty": "copia:pixelSourceMomentId",
      "maxCardinality": 1
     },
     {
@@ -370,15 +366,23 @@
      "maxCardinality": 1
     },
     {
+     "onProperty": "copia:soulDay",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneGaze",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "copia:sceneExpression",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sceneCamera",
+     "onProperty": "copia:promptFragment",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sceneAction",
+     "onProperty": "copia:height",
      "maxCardinality": 1
     },
     {
@@ -386,11 +390,63 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sceneFraming",
+     "onProperty": "copia:sceneCamera",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:promptModel",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderTimestamp",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:ernieImageAesScore",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:width",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:qwen35vl9bCaption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderPrompt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:gitBranch",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneLocation",
      "maxCardinality": 1
     },
     {
      "onProperty": "copia:sharedAt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:aestheticTechnical",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:seed",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:human",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneNarrative",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneLighting",
      "maxCardinality": 1
     },
     {
@@ -402,59 +458,7 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sharedBy",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:chevronString",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneLighting",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:qwenvl8bCaption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:height",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:renderTimestamp",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:renderPrompt",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:renderRequestDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneLocation",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:ernieImageAesScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneEnergy",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:private",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:promptFragment",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:soulDay",
+     "onProperty": "copia:sourceLines",
      "maxCardinality": 1
     },
     {
@@ -462,27 +466,11 @@
      "cardinality": 1
     },
     {
-     "onProperty": "copia:aestheticTechnical",
+     "onProperty": "copia:earthDay",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:genModel",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:gitBranch",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneGaze",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:action",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:seed",
+     "onProperty": "copia:genSteps",
      "maxCardinality": 1
     },
     {
@@ -490,31 +478,23 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sceneMedium",
+     "onProperty": "copia:private",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:earthDay",
+     "onProperty": "copia:sessionId",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:pixelSourceMomentId",
+     "onProperty": "copia:renderRequestDate",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:width",
+     "onProperty": "copia:chevronString",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:human",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sourceLines",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneStyle",
+     "onProperty": "copia:sceneAction",
      "maxCardinality": 1
     },
     {
@@ -522,11 +502,31 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:qwen35vl9bCaption",
+     "onProperty": "copia:sceneMood",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sessionId",
+     "onProperty": "copia:sceneEnergy",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:qwenvl8bCaption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderRequest",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:action",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:genModel",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sharedBy",
      "maxCardinality": 1
     }
    ],
@@ -722,11 +722,6 @@
     {
      "onProperty": "git-lex:relatedToId",
      "minQualifiedCardinality": 1,
-     "onClass": "copia:Outfit"
-    },
-    {
-     "onProperty": "git-lex:relatedToId",
-     "minQualifiedCardinality": 1,
      "onClass": "copia:Being"
     },
     {
@@ -738,6 +733,11 @@
      "onProperty": "git-lex:relatedToId",
      "qualifiedCardinality": 1,
      "onClass": "copia:Place"
+    },
+    {
+     "onProperty": "git-lex:relatedToId",
+     "minQualifiedCardinality": 1,
+     "onClass": "copia:Outfit"
     }
    ],
    "properties": [],
@@ -751,8 +751,8 @@
    "comment": "An UNORDERED group of Moments (a showcase, a study, a themed set). Members have no required order. Authored like Place/Item/Being/Outfit — Copia/Set/<setId>.md, body is the description. Renamed from copia:Bag at v0.16 (1ux's call) — the prior rdf:Bag superclass was symbolic-only and dropped with the rename.",
    "authoringGuidance": "",
    "subClassOf": [
-    "subtexture:Set",
-    "git-lex:Thing"
+    "git-lex:Thing",
+    "subtexture:Set"
    ],
    "foldered": true,
    "thing": true,
@@ -882,8 +882,8 @@
    "comment": "A saved read-only SPARQL 1.1 query document (single-store or Syrinx SERVICE federated). Kit-specific queries (soul:Query) subclass this.",
    "authoringGuidance": "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats.",
    "subClassOf": [
-    "git-lex:Thing",
-    "subtexture:Query"
+    "subtexture:Query",
+    "git-lex:Thing"
    ],
    "foldered": true,
    "thing": true,
@@ -969,19 +969,15 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "git-lex:createdDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:description",
-     "maxCardinality": 1
+     "onProperty": "git-lex:id",
+     "cardinality": 1
     },
     {
      "onProperty": "git-lex:updatedDate",
      "maxCardinality": 1
     },
     {
-     "onProperty": "git-lex:substrate",
+     "onProperty": "git-lex:createdDate",
      "maxCardinality": 1
     },
     {
@@ -989,15 +985,19 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "git-lex:id",
-     "cardinality": 1
-    },
-    {
      "onProperty": "git-lex:abstract",
      "maxCardinality": 1
     },
     {
+     "onProperty": "git-lex:substrate",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "git-lex:title",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:description",
      "maxCardinality": 1
     }
    ],
@@ -1404,15 +1404,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:producedDate",
-     "cardinality": 1
-    },
-    {
      "onProperty": "pan:text",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:model",
      "cardinality": 1
     },
     {
@@ -1422,6 +1414,14 @@
     {
      "onProperty": "pan:modelPromptPath",
      "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:model",
+     "cardinality": 1
     }
    ],
    "properties": [
@@ -1443,23 +1443,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:depthMin",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:width",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:height",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:model",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:depthMapPath",
      "cardinality": 1
     },
     {
@@ -1467,12 +1451,28 @@
      "cardinality": 1
     },
     {
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:depthMin",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:id",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:depthMapPath",
-     "cardinality": 1
+     "onProperty": "pan:height",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:width",
+     "maxCardinality": 1
     }
    ],
    "properties": [
@@ -1496,10 +1496,6 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:model",
-     "cardinality": 1
-    },
-    {
      "onProperty": "pan:producedDate",
      "cardinality": 1
     },
@@ -1513,6 +1509,10 @@
     },
     {
      "onProperty": "pan:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:model",
      "cardinality": 1
     }
    ],
@@ -1537,11 +1537,11 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:model",
+     "onProperty": "pan:path",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:model",
      "cardinality": 1
     },
     {
@@ -1549,7 +1549,7 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:path",
+     "onProperty": "pan:id",
      "cardinality": 1
     }
    ],
@@ -1573,11 +1573,23 @@
    "thing": true,
    "restrictions": [
     {
+     "onProperty": "pan:bbox",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:dim",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:landmarks",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:score",
      "cardinality": 1
     },
     {
@@ -1589,23 +1601,11 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:score",
-     "cardinality": 1
-    },
-    {
      "onProperty": "pan:vectorPath",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:bbox",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:producedDate",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:dim",
+     "onProperty": "pan:id",
      "cardinality": 1
     }
    ],
@@ -1739,59 +1739,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:sourceFile",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:renderPrompt",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "pan:imageTechnicalCritique",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:imageAnatomyCritique",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:imageTechnicalScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:mediaPath",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:thumbnail",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:imageAestheticCritique",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:renderRequestDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:enrichmentCompleteDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:imageAestheticScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:createdDate",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:mediaType",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:updatedDate",
      "maxCardinality": 1
     },
     {
@@ -1799,7 +1747,23 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:rating",
+     "onProperty": "pan:height",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:thumbnail",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:renderPrompt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:sourceFile",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:title",
      "maxCardinality": 1
     },
     {
@@ -1807,7 +1771,19 @@
      "maxCardinality": 1
     },
     {
+     "onProperty": "pan:imageTechnicalScore",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "pan:imageAnatomyScore",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:renderRequestDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:imageAnatomyCritique",
      "maxCardinality": 1
     },
     {
@@ -1815,27 +1791,51 @@
      "maxCardinality": 1
     },
     {
+     "onProperty": "pan:mediaCreatedDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:imageAestheticScore",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:mediaPath",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:enrichmentCompleteDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:createdDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:imageAestheticCritique",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "pan:isPicked",
      "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:rating",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:mediaType",
+     "cardinality": 1
     },
     {
      "onProperty": "pan:width",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:mediaCreatedDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:height",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:title",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "pan:isRejected",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:updatedDate",
      "maxCardinality": 1
     },
     {
@@ -1845,7 +1845,6 @@
    ],
    "properties": [
     "pan:captionData",
-    "pan:relatedToId",
     "pan:thumbnail",
     "pan:vectorData",
     "pan:enrichmentCompleteDate",
@@ -1879,19 +1878,24 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:id",
-     "cardinality": 1
+     "onProperty": "pan:title",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:relatedToId",
+     "maxQualifiedCardinality": 1,
+     "onClass": "pan:Query"
     },
     {
      "onProperty": "pan:updatedDate",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:title",
-     "maxCardinality": 1
+     "onProperty": "pan:createdDate",
+     "cardinality": 1
     },
     {
-     "onProperty": "pan:createdDate",
+     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
@@ -1938,6 +1942,7 @@
    ],
    "properties": [
     "pan:id",
+    "pan:relatedToId",
     "pan:bbox",
     "pan:createdDate",
     "pan:description",
@@ -1971,7 +1976,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:keypoints",
      "cardinality": 1
     },
     {
@@ -1979,11 +1984,11 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:keypoints",
+     "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
@@ -1994,6 +1999,50 @@
    "properties": [
     "pan:keypoints",
     "pan:overlayPath"
+   ],
+   "members": []
+  },
+  "pan:Query": {
+   "iri": "https://repolex.ai/ontology/pan/Query",
+   "kit": "pan",
+   "name": "Query",
+   "label": "Query",
+   "comment": "One saved read-only SPARQL query over this store. A set that links it is a smart set. Not yet written by pand.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "pan:Node",
+    "subtexture:Query"
+   ],
+   "foldered": false,
+   "thing": true,
+   "restrictions": [
+    {
+     "onProperty": "pan:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:updatedDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:createdDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:description",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:title",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:sparql",
+     "cardinality": 1
+    }
+   ],
+   "properties": [
+    "pan:sparql"
    ],
    "members": []
   },
@@ -2011,27 +2060,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:descriptor",
      "cardinality": 1
-    },
-    {
-     "onProperty": "pan:maskPath",
-     "maxCardinality": 1
     },
     {
      "onProperty": "pan:model",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:polygon",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:bbox",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
@@ -2039,7 +2072,23 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:descriptor",
+     "onProperty": "pan:bbox",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:maskPath",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:polygon",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:id",
      "cardinality": 1
     }
    ],
@@ -2068,7 +2117,7 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:requestMinConfidence",
+     "onProperty": "pan:requestNouns",
      "maxCardinality": 1
     },
     {
@@ -2076,7 +2125,7 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:requestNouns",
+     "onProperty": "pan:requestMinConfidence",
      "maxCardinality": 1
     }
    ],
@@ -2129,7 +2178,15 @@
    "thing": true,
    "restrictions": [
     {
+     "onProperty": "pan:id",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:width",
      "cardinality": 1
     },
     {
@@ -2137,15 +2194,7 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:id",
-     "cardinality": 1
-    },
-    {
      "onProperty": "pan:height",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:width",
      "cardinality": 1
     }
    ],
@@ -2166,11 +2215,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:frameRate",
+     "onProperty": "pan:duration",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:duration",
+     "onProperty": "pan:frameRate",
      "maxCardinality": 1
     }
    ],
@@ -2321,11 +2370,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "soul:soulDay",
+     "onProperty": "soul:earthDate",
      "minCardinality": 1
     },
     {
-     "onProperty": "soul:earthDate",
+     "onProperty": "soul:soulDay",
      "minCardinality": 1
     }
    ],
@@ -2426,11 +2475,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "soul:skillDescription",
+     "onProperty": "soul:skillId",
      "minCardinality": 1
     },
     {
-     "onProperty": "soul:skillId",
+     "onProperty": "soul:skillDescription",
      "minCardinality": 1
     }
    ],
@@ -2547,11 +2596,11 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "subtexture:title",
+     "onProperty": "subtexture:id",
      "maxCardinality": 1
     },
     {
-     "onProperty": "subtexture:id",
+     "onProperty": "subtexture:title",
      "maxCardinality": 1
     },
     {
@@ -3277,9 +3326,9 @@
    "name": "relatedToId",
    "kind": "object",
    "label": "relatedToId",
-   "comment": "The Thing this media relates to (its Moment), written <ns/Class/id>; Pan's spelling of subtexture:relatedToId. Never the bare token.",
+   "comment": "A Thing this one relates to, written <ns/Class/id>: on media, its Moment, its set, the image it was made from; on a set, its one query. Pan's spelling of subtexture:relatedToId. Never the bare token.",
    "domain": [
-    "pan:Media"
+    "pan:Node"
    ],
    "range": [
     "subtexture:Thing"
@@ -4508,7 +4557,7 @@
    "label": "scene expression",
    "comment": "Facial expression. On Being = default; on Moment = realized for this render.",
    "domain": [
-    "n41522ba0295d42f68e4c26a7909fd4dcb84"
+    "n441ef3f20eb645fb90c9d6a101f9a762b84"
    ],
    "range": [
     "xsd:string"
@@ -4542,7 +4591,7 @@
    "label": "scene gaze",
    "comment": "Gaze — direction and quality. On Being = default; on Moment = realized for this render.",
    "domain": [
-    "n41522ba0295d42f68e4c26a7909fd4dcb87"
+    "n441ef3f20eb645fb90c9d6a101f9a762b87"
    ],
    "range": [
     "xsd:string"
@@ -4559,7 +4608,7 @@
    "label": "scene lighting",
    "comment": "Quality/direction/colour of light. Matches Moment field 'lighting'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "n41522ba0295d42f68e4c26a7909fd4dcb69"
+    "n441ef3f20eb645fb90c9d6a101f9a762b69"
    ],
    "range": [
     "xsd:string"
@@ -4576,7 +4625,7 @@
    "label": "scene location",
    "comment": "WHERE — setting/environment. Matches Moment field 'location'. On Place = authored default; on Moment = realized for this render.",
    "domain": [
-    "n41522ba0295d42f68e4c26a7909fd4dcb66"
+    "n441ef3f20eb645fb90c9d6a101f9a762b66"
    ],
    "range": [
     "xsd:string"
@@ -4610,7 +4659,7 @@
    "label": "scene mood",
    "comment": "Emotional atmosphere. Matches Moment field 'mood'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "n41522ba0295d42f68e4c26a7909fd4dcb72"
+    "n441ef3f20eb645fb90c9d6a101f9a762b72"
    ],
    "range": [
     "xsd:string"
@@ -4644,7 +4693,7 @@
    "label": "scene objects",
    "comment": "Notable ambient objects. Matches Moment field 'objects'. Multi-valued on the Moment side (v0.18) — the eye emits a list of segment query-nouns; serializes as a Bag. On Place it's the authored default. (Cardinality is per-class: the Moment-side maxCardinality restriction was removed v0.18; Place untouched.)",
    "domain": [
-    "n41522ba0295d42f68e4c26a7909fd4dcb78"
+    "n441ef3f20eb645fb90c9d6a101f9a762b78"
    ],
    "range": [
     "xsd:string"
@@ -4661,7 +4710,7 @@
    "label": "scene posture",
    "comment": "DEPRECATED (v0.12) — vestigial freeform string; never projected into a prompt (verified Day 71). Superseded by copia:pose (-> copia:Pose individual, queryable). Kept for back-compat reading of pre-v0.12 renders; do not write going forward.",
    "domain": [
-    "n41522ba0295d42f68e4c26a7909fd4dcb81"
+    "n441ef3f20eb645fb90c9d6a101f9a762b81"
    ],
    "range": [
     "xsd:string"
@@ -4678,7 +4727,7 @@
    "label": "scene style",
    "comment": "Visual/artistic style. Matches Moment field 'style'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "n41522ba0295d42f68e4c26a7909fd4dcb75"
+    "n441ef3f20eb645fb90c9d6a101f9a762b75"
    ],
    "range": [
     "xsd:string"
@@ -4797,7 +4846,7 @@
    "label": "short description",
    "comment": "A tight geometric description of a Pose's body shape (angular configuration + curvature) — NO action verb, NO scene. The prompt-form the projector emits ('weight on one leg, hips and shoulders counter-tilted'). The id/label is the handle; THIS is what renders. (Also valid on an Action for a tight gloss.) Day 76: split out of the old over-stuffed rdfs:label.",
    "domain": [
-    "n41522ba0295d42f68e4c26a7909fd4dcb91"
+    "n441ef3f20eb645fb90c9d6a101f9a762b91"
    ],
    "range": [
     "xsd:string"
@@ -7209,6 +7258,25 @@
    "subPropertyOf": [],
    "equivalentProperty": []
   },
+  "pan:sparql": {
+   "iri": "https://repolex.ai/ontology/pan/sparql",
+   "kit": "pan",
+   "name": "sparql",
+   "kind": "datatype",
+   "label": "sparql",
+   "comment": "The query text, a SPARQL 1.1 read query, as written; Pan's spelling of subtexture:sparql. One value; no parameters.",
+   "domain": [
+    "pan:Query"
+   ],
+   "range": [
+    "xsd:string"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:sparql"
+   ]
+  },
   "pan:text": {
    "iri": "https://repolex.ai/ontology/pan/text",
    "kit": "pan",
@@ -8181,7 +8249,8 @@
    "functional": false,
    "subPropertyOf": [],
    "equivalentProperty": [
-    "git-lex:sparql"
+    "git-lex:sparql",
+    "pan:sparql"
    ]
   },
   "subtexture:title": {
@@ -8353,6 +8422,7 @@
    "pan:Media",
    "pan:MediaSet",
    "pan:Pose",
+   "pan:Query",
    "pan:Region",
    "pan:Store",
    "pan:Thumbnail"
@@ -8367,7 +8437,8 @@
    "ravel:NamedGraph"
   ],
   "subtexture:Query": [
-   "git-lex:Query"
+   "git-lex:Query",
+   "pan:Query"
   ],
   "subtexture:Set": [
    "copia:Set",
@@ -8569,7 +8640,7 @@
    "to": "pan:RegionData"
   },
   {
-   "from": "pan:Media",
+   "from": "pan:Node",
    "property": "pan:relatedToId",
    "to": "subtexture:Thing"
   },

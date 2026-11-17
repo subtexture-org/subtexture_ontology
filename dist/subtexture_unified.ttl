@@ -890,7 +890,7 @@ git-lex:version a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.28" .
+    owl:versionInfo "0.4.29" .
 
 pan:AudioSet a owl:Class ;
     rdfs:label "AudioSet" ;
@@ -985,13 +985,6 @@ pan:regionData a owl:ObjectProperty ;
     rdfs:comment "Reference to a segmentation output file holding this image's regions." ;
     rdfs:domain pan:Image ;
     rdfs:range pan:RegionData .
-
-pan:relatedToId a owl:ObjectProperty ;
-    rdfs:label "relatedToId" ;
-    rdfs:comment "The Thing this media relates to (its Moment), written <ns/Class/id>; Pan's spelling of subtexture:relatedToId. Never the bare token." ;
-    rdfs:domain pan:Media ;
-    rdfs:range subtexture:Thing ;
-    owl:equivalentProperty subtexture:relatedToId .
 
 pan:sceneAction a owl:DatatypeProperty ;
     rdfs:label "scene action" ;
@@ -2040,13 +2033,6 @@ pan:depthMin a owl:DatatypeProperty ;
     rdfs:domain pan:Depth ;
     rdfs:range xsd:decimal .
 
-pan:description a owl:DatatypeProperty ;
-    rdfs:label "description" ;
-    rdfs:comment "A short deliberate summary a person writes; Pan's spelling of subtexture:description. One value; overwrite it, do not repeat the key." ;
-    rdfs:domain pan:Node ;
-    rdfs:range xsd:string ;
-    owl:equivalentProperty subtexture:description .
-
 pan:descriptor a owl:DatatypeProperty ;
     rdfs:label "descriptor" ;
     rdfs:comment "What the model called the thing in this region (person, keyboard) — the prompt it answered. Description, never identity." ;
@@ -2227,6 +2213,13 @@ pan:rating a owl:DatatypeProperty ;
     rdfs:domain pan:Media ;
     rdfs:range pan:RatingValue .
 
+pan:relatedToId a owl:ObjectProperty ;
+    rdfs:label "relatedToId" ;
+    rdfs:comment "A Thing this one relates to, written <ns/Class/id>: on media, its Moment, its set, the image it was made from; on a set, its one query. Pan's spelling of subtexture:relatedToId. Never the bare token." ;
+    rdfs:domain pan:Node ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:relatedToId .
+
 pan:renderPrompt a owl:DatatypeProperty ;
     rdfs:label "render prompt" ;
     rdfs:comment "The prompt that asked for this media, as the person or agent gave it to the generator. One value; overwrite it, do not repeat the key. Not the generator's own request record: that is pan:renderRequestInformation." ;
@@ -2274,6 +2267,13 @@ pan:sourceFormat a owl:DatatypeProperty ;
     rdfs:comment "MIME type of managed source media, image/png in the managed mode. Do not list several; a managed store has one." ;
     rdfs:domain pan:Instance ;
     rdfs:range xsd:string .
+
+pan:sparql a owl:DatatypeProperty ;
+    rdfs:label "sparql" ;
+    rdfs:comment "The query text, a SPARQL 1.1 read query, as written; Pan's spelling of subtexture:sparql. One value; no parameters." ;
+    rdfs:domain pan:Query ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:sparql .
 
 pan:text a owl:DatatypeProperty ;
     rdfs:label "text" ;
@@ -2433,6 +2433,15 @@ pan:Face a owl:Class ;
     rdfs:comment "One detected face: its box, five landmarks, head orientation, confidence and identity vector. Not a person; nothing here says whose." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:cardinality 1 ;
+            owl:onProperty pan:id ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:model ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
             owl:onProperty pan:bbox ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
@@ -2449,15 +2458,6 @@ pan:Face a owl:Class ;
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:dim ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:id ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:model ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:producedDate ],
         pan:Node .
 
 pan:Pose a owl:Class ;
@@ -2480,6 +2480,30 @@ pan:Pose a owl:Class ;
             owl:onProperty pan:overlayPath ],
         pan:Node .
 
+pan:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "One saved read-only SPARQL query over this store. A set that links it is a smart set. Not yet written by pand." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:id ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:sparql ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:createdDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:updatedDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:description ],
+        pan:Node,
+        subtexture:Query .
+
 pan:Video a owl:Class ;
     rdfs:label "Video" ;
     rdfs:comment "Media whose bytes are a moving picture (MP4 or MOV), with or without sound: a clip, or a film stitched from clips. IRI <pan/Video/id>." ;
@@ -2497,12 +2521,12 @@ pan:bbox a owl:DatatypeProperty ;
     rdfs:domain pan:Node ;
     rdfs:range xsd:string .
 
-pan:createdDate a owl:DatatypeProperty ;
-    rdfs:label "created date" ;
-    rdfs:comment "When the Pan record was created, RFC3339 system local time; Pan's spelling of subtexture:createdDate. Not when the media was made; that is pan:mediaCreatedDate." ;
+pan:description a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    rdfs:comment "A short deliberate summary a person writes; Pan's spelling of subtexture:description. One value; overwrite it, do not repeat the key." ;
     rdfs:domain pan:Node ;
-    rdfs:range xsd:dateTime ;
-    owl:equivalentProperty subtexture:createdDate .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:description .
 
 pan:dim a owl:DatatypeProperty ;
     rdfs:label "dimension" ;
@@ -2527,20 +2551,6 @@ pan:score a owl:DatatypeProperty ;
     rdfs:comment "Model confidence, 0..1." ;
     rdfs:domain pan:Node ;
     rdfs:range xsd:decimal .
-
-pan:title a owl:DatatypeProperty ;
-    rdfs:label "title" ;
-    rdfs:comment "One short line naming this Thing, as a listing shows it; Pan's spelling of subtexture:title. One value; overwrite it, do not repeat the key. Not the id, and not a caption." ;
-    rdfs:domain pan:Node ;
-    rdfs:range xsd:string ;
-    owl:equivalentProperty subtexture:title .
-
-pan:updatedDate a owl:DatatypeProperty ;
-    rdfs:label "updated date" ;
-    rdfs:comment "When this record's own file was last written, RFC3339 system local time. pand writes it on every write of the file; never send it." ;
-    rdfs:domain pan:Node ;
-    rdfs:range xsd:dateTime ;
-    owl:equivalentProperty subtexture:updatedDate .
 
 pan:vectorPath a owl:DatatypeProperty ;
     rdfs:label "vector path" ;
@@ -2567,12 +2577,6 @@ subtexture:abstract a owl:DatatypeProperty ;
     rdfs:label "abstract" ;
     rdfs:comment "GENERATED — machine summary automation may overwrite; for a curated summary use description." ;
     rdfs:domain subtexture:Thing ;
-    rdfs:range xsd:string .
-
-subtexture:sparql a owl:DatatypeProperty ;
-    rdfs:label "sparql" ;
-    rdfs:comment "Executable SPARQL 1.1 query string verbatim, zero parameters; single-valued — do not repeat the key." ;
-    rdfs:domain subtexture:Query ;
     rdfs:range xsd:string .
 
 copia:LookScoreValue a rdfs:Datatype ;
@@ -2608,18 +2612,6 @@ pan:Depth a owl:Class ;
     rdfs:comment "One monocular depth estimate: a normalized depth map for the whole image, with the range it was normalized from." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:id ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:model ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:producedDate ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:depthMapPath ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
             owl:onProperty pan:depthMin ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
@@ -2630,6 +2622,18 @@ pan:Depth a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty pan:height ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:id ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:model ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:producedDate ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:depthMapPath ],
         pan:Node .
 
 pan:MediaSet a owl:Class ;
@@ -2650,6 +2654,10 @@ pan:MediaSet a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty pan:description ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality 1 ;
+            owl:onClass pan:Query ;
+            owl:onProperty pan:relatedToId ],
         pan:Node,
         subtexture:Set .
 
@@ -2686,11 +2694,32 @@ pan:ScoreValue a rdfs:Datatype ;
     owl:onDatatype xsd:decimal ;
     owl:withRestrictions ( [ xsd:minInclusive 0 ] [ xsd:maxInclusive 100 ] ) .
 
+pan:createdDate a owl:DatatypeProperty ;
+    rdfs:label "created date" ;
+    rdfs:comment "When the Pan record was created, RFC3339 system local time; Pan's spelling of subtexture:createdDate. Not when the media was made; that is pan:mediaCreatedDate." ;
+    rdfs:domain pan:Node ;
+    rdfs:range xsd:dateTime ;
+    owl:equivalentProperty subtexture:createdDate .
+
 pan:height a owl:DatatypeProperty ;
     rdfs:label "height" ;
     rdfs:comment "Pixel height." ;
     rdfs:domain pan:Node ;
     rdfs:range xsd:integer .
+
+pan:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:comment "One short line naming this Thing, as a listing shows it; Pan's spelling of subtexture:title. One value; overwrite it, do not repeat the key. Not the id, and not a caption." ;
+    rdfs:domain pan:Node ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:title .
+
+pan:updatedDate a owl:DatatypeProperty ;
+    rdfs:label "updated date" ;
+    rdfs:comment "When this record's own file was last written, RFC3339 system local time. pand writes it on every write of the file; never send it." ;
+    rdfs:domain pan:Node ;
+    rdfs:range xsd:dateTime ;
+    owl:equivalentProperty subtexture:updatedDate .
 
 pan:width a owl:DatatypeProperty ;
     rdfs:label "width" ;
@@ -2711,14 +2740,6 @@ subtexture:NamedGraph a owl:Class ;
     rdfs:comment "A named graph descriptor resource in a Subtexture store, anchored to W3C sd:NamedGraph." ;
     rdfs:subClassOf sd:NamedGraph .
 
-subtexture:Query a owl:Class ;
-    rdfs:label "Query" ;
-    rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, zero parameters in v1." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty subtexture:sparql ],
-        subtexture:Thing .
-
 subtexture:createdDate a owl:DatatypeProperty ;
     rdfs:label "createdDate" ;
     rdfs:comment "When this Thing was first created, ISO-8601 dateTime with offset; do not write a bare date." ;
@@ -2736,6 +2757,12 @@ subtexture:id a owl:ObjectProperty ;
     rdfs:comment "Which Thing this node IS, written <namespace/Class/identifier>; never write a bare token." ;
     rdfs:domain subtexture:Thing ;
     rdfs:range subtexture:Thing .
+
+subtexture:sparql a owl:DatatypeProperty ;
+    rdfs:label "sparql" ;
+    rdfs:comment "Executable SPARQL 1.1 query string verbatim, zero parameters; single-valued — do not repeat the key." ;
+    rdfs:domain subtexture:Query ;
+    rdfs:range xsd:string .
 
 subtexture:title a owl:DatatypeProperty ;
     rdfs:label "title" ;
@@ -2786,6 +2813,14 @@ soul:Memory a owl:Class ;
     rdfs:comment "A fact, observation, preference, or lesson learned. The core unit of personal knowledge." ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true .
+
+subtexture:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, zero parameters in v1." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty subtexture:sparql ],
+        subtexture:Thing .
 
 subtexture:relatedToId a owl:ObjectProperty ;
     rdfs:label "relatedToId" ;

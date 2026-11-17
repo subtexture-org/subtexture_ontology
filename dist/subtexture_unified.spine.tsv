@@ -8,7 +8,7 @@
 # source: soul 0.14.0 git-lex-kit-soul@83d3261
 # source: copia 0.44.0 git-lex-kit-copia@f31a6f1
 # source: ravel 0.7.0 git-lex-kit-ravel@65bd708
-# source: pan 0.4.28 git-lex-kit-pan@177a72a
+# source: pan 0.4.29 git-lex-kit-pan@cc81a9e
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -33,7 +33,7 @@
 <ontology/git-lex/>	owl:versionInfo	"0.20.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
-<ontology/pan>	owl:versionInfo	"0.4.28"
+<ontology/pan>	owl:versionInfo	"0.4.29"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
 <ontology/ravel>	owl:versionInfo	"0.7.0"
@@ -1136,6 +1136,10 @@ pan:Node	rdfs:subClassOf	subtexture:Thing
 pan:Pose	rdf:type	owl:Class
 pan:Pose	rdfs:label	"Pose"
 pan:Pose	rdfs:subClassOf	pan:Node
+pan:Query	rdf:type	owl:Class
+pan:Query	rdfs:label	"Query"
+pan:Query	rdfs:subClassOf	pan:Node
+pan:Query	rdfs:subClassOf	subtexture:Query
 pan:RatingValue	owl:onDatatype	xsd:integer
 pan:RatingValue	rdf:type	rdfs:Datatype
 pan:Region	rdf:type	owl:Class
@@ -1375,7 +1379,7 @@ pan:regionData	rdfs:label	"region data"
 pan:regionData	rdfs:range	pan:RegionData
 pan:relatedToId	owl:equivalentProperty	subtexture:relatedToId
 pan:relatedToId	rdf:type	owl:ObjectProperty
-pan:relatedToId	rdfs:domain	pan:Media
+pan:relatedToId	rdfs:domain	pan:Node
 pan:relatedToId	rdfs:label	"relatedToId"
 pan:relatedToId	rdfs:range	subtexture:Thing
 pan:renderPrompt	rdf:type	owl:DatatypeProperty
@@ -1474,6 +1478,11 @@ pan:sourceFormat	rdf:type	owl:DatatypeProperty
 pan:sourceFormat	rdfs:domain	pan:Instance
 pan:sourceFormat	rdfs:label	"source format"
 pan:sourceFormat	rdfs:range	xsd:string
+pan:sparql	owl:equivalentProperty	subtexture:sparql
+pan:sparql	rdf:type	owl:DatatypeProperty
+pan:sparql	rdfs:domain	pan:Query
+pan:sparql	rdfs:label	"sparql"
+pan:sparql	rdfs:range	xsd:string
 pan:text	rdf:type	owl:DatatypeProperty
 pan:text	rdfs:domain	pan:Caption
 pan:text	rdfs:label	"text"
