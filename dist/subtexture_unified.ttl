@@ -18,7 +18,15 @@
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
     owl:imports soul: ;
-    owl:versionInfo "0.44.0" .
+    owl:versionInfo "0.45.0" .
+
+copia:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query in Copia/Query/<id>.md — single-store or federated across Copia and Pan via Syrinx SERVICE blocks." ;
+    rdfs:subClassOf git-lex:Query,
+        git-lex:Thing ;
+    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats." ;
+    git-lex:foldered true .
 
 copia:ScenarioTake a owl:Class ;
     rdfs:label "ScenarioTake" ;
@@ -2409,17 +2417,6 @@ copia:t-stance a copia:Pose ;
     rdfs:label "t-stance" ;
     copia:shortDescription "one foot placed perpendicular ahead of the other forming a T, weight forward, a poised line" .
 
-git-lex:Query a owl:Class ;
-    rdfs:label "Query" ;
-    rdfs:comment "A saved read-only SPARQL 1.1 query document (single-store or Syrinx SERVICE federated). Kit-specific queries (soul:Query) subclass this." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty git-lex:sparql ],
-        git-lex:Thing,
-        subtexture:Query ;
-    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats." ;
-    git-lex:foldered true .
-
 git-lex:SpoEvent a owl:Class ;
     rdfs:label "SpoEvent" ;
     rdfs:comment "One temporal event in a statement's lifecycle: the statement (identified by the rdf:reifies triple term) entered the graph (assertedIn) or left it (retractedIn) in a specific commit. The assert and any later retract of the same statement are separate events; latest-event-wins gives current state. Instances live in the one graph, alongside the base facts they chronicle. The store maintains no separate 'now' graph: within the store, 'now' is a VIEW — a query, or a materialized graph, of the latest assertions that have not been retracted — derived from this one graph. (git-lex's direct query path — an ephemeral passthrough of git's current info, never stored — is a separate concern, outside this model.) Multivalued frontmatter is a SET of independent facts — each value is its own statement with its own independent lifecycle, diffed as resolved sets per commit; order and duplicates are not represented. Per-statement retraction is what makes multivalue work: a removed value has no superseding assertion, only its retraction event." .
@@ -2593,6 +2590,17 @@ copia:Set a owl:Class ;
             owl:onProperty copia:setId ],
         git-lex:Thing,
         subtexture:Set ;
+    git-lex:foldered true .
+
+git-lex:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query document (single-store or Syrinx SERVICE federated). Kit-specific queries (soul:Query) subclass this." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:sparql ],
+        git-lex:Thing,
+        subtexture:Query ;
+    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats." ;
     git-lex:foldered true .
 
 git:Changeset a owl:Class ;

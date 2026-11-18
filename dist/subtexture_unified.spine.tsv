@@ -6,7 +6,7 @@
 # source: git 0.3.0 git-lex-kit-base@d83881d
 # source: git2 0.3.0 git-lex-kit-base@d83881d
 # source: soul 0.14.0 git-lex-kit-soul@83d3261
-# source: copia 0.44.0 git-lex-kit-copia@f31a6f1
+# source: copia 0.45.0 git-lex-kit-copia@0b3bfeb
 # source: ravel 0.7.0 git-lex-kit-ravel@65bd708
 # source: pan 0.4.29 git-lex-kit-pan@cc81a9e
 @base <https://repolex.ai/>
@@ -27,7 +27,7 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.44.0"
+<ontology/copia>	owl:versionInfo	"0.45.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
 <ontology/git-lex/>	owl:versionInfo	"0.20.0"
@@ -93,6 +93,11 @@ copia:Place	rdfs:subClassOf	git-lex:Thing
 copia:Pose	rdf:type	owl:Class
 copia:Pose	rdfs:label	"Pose"
 copia:Pose	rdfs:subClassOf	git-lex:Thing
+copia:Query	git-lex:foldered	"true"^^xsd:boolean
+copia:Query	rdf:type	owl:Class
+copia:Query	rdfs:label	"Query"
+copia:Query	rdfs:subClassOf	git-lex:Query
+copia:Query	rdfs:subClassOf	git-lex:Thing
 copia:Scenario	git-lex:foldered	"true"^^xsd:boolean
 copia:Scenario	rdf:type	owl:Class
 copia:Scenario	rdfs:label	"Scenario"

@@ -1,4 +1,4 @@
-# subtexture shape — generated 2026-11-17 from the kits: subtexture 0.4.0, git-lex 0.20.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.14.0, copia 0.44.0, ravel 0.7.0, pan 0.4.29
+# subtexture shape — generated 2026-11-17 from the kits: subtexture 0.4.0, git-lex 0.20.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.14.0, copia 0.45.0, ravel 0.7.0, pan 0.4.29
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one, prop→Class? at most one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
@@ -66,7 +66,7 @@ ConfidenceValue = {certain | likely | hypothesis | hunch}
 ExplorationStatusValue = {exploring | active | paused | concluded}
 SkillInvocabilityValue = {user | agent | both}
 
-## copia 0.44.0
+## copia 0.45.0
 Action < git-lex:Thing  shortDescription suggestsPose→Pose  = {dancing | doing-yoga | lying | posing | sitting | standing | swimming | writing}
 Being < Depictable, git-lex:Thing ⌂  beingId! beingDepictedBy beingDescription beingName sceneExpression sceneGaze scenePosture
 Brief < git-lex:Thing ⌂
@@ -77,6 +77,7 @@ Moment < git-lex:Thing  momentId! action→Action aestheticAppeal:decimal aesthe
 Outfit < Depictable, git-lex:Thing ⌂  outfitId! includesItemId→Item outfitDepictedBy outfitDescription outfitName
 Place < Depictable, git-lex:Thing ⌂  placeId! connectsToPlaceId→Place depictedBy firstVisited:date lastVisited:date placeDescription placeName sceneLighting sceneLocation sceneMood sceneObjects* sceneStyle
 Pose < git-lex:Thing  shortDescription  = {arabesque | bent-over-desk | childs-pose | contrapposto | crossed-legs | diamond-legs | dive-streamline | down-dog | fetal | floating-supine | freestyle-reach | h-stance | hand-on-page | hip-pop | indian-style | leg-extension | open-body | over-the-shoulder | prone | s-curve | seated | split | spoon | straddle | supine | t-stance | treading | tree-pose | w-sit | warrior-2}
+Query < git-lex:Query, git-lex:Thing ⌂
 Scenario < git-lex:Thing ⌂  scenarioConcept!
 ScenarioTake < git-lex:Thing ⌂  relatedToId→Place! relatedToId→Scenario! relatedToId→Being+ relatedToId→Outfit+
 Set < git-lex:Thing, subtexture:Set ⌂  setId! setDescription
