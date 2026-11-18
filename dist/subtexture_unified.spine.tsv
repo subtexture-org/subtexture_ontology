@@ -1,12 +1,12 @@
 # ontology: subtexture_unified
-# source: subtexture 0.4.0 subtexture@340bc19
-# source: git-lex 0.20.0 git-lex-kit-base@d83881d
-# source: fm 0.1.0 git-lex-kit-base@d83881d
-# source: md 0.2 git-lex-kit-base@d83881d
-# source: git 0.3.0 git-lex-kit-base@d83881d
-# source: git2 0.3.0 git-lex-kit-base@d83881d
-# source: soul 0.14.0 git-lex-kit-soul@83d3261
-# source: copia 0.45.0 git-lex-kit-copia@0b3bfeb
+# source: subtexture 0.5.0 subtexture@6640754
+# source: git-lex 0.21.0 git-lex-kit-base@ddb5830
+# source: fm 0.1.0 git-lex-kit-base@ddb5830
+# source: md 0.2 git-lex-kit-base@ddb5830
+# source: git 0.3.0 git-lex-kit-base@ddb5830
+# source: git2 0.3.0 git-lex-kit-base@ddb5830
+# source: soul 0.14.1 git-lex-kit-soul@9ea6e31
+# source: copia 0.45.1 git-lex-kit-copia@1a657d7
 # source: ravel 0.7.0 git-lex-kit-ravel@65bd708
 # source: pan 0.4.29 git-lex-kit-pan@cc81a9e
 @base <https://repolex.ai/>
@@ -27,10 +27,10 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.45.0"
+<ontology/copia>	owl:versionInfo	"0.45.1"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
-<ontology/git-lex/>	owl:versionInfo	"0.20.0"
+<ontology/git-lex/>	owl:versionInfo	"0.21.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
 <ontology/pan>	owl:versionInfo	"0.4.29"
@@ -39,10 +39,10 @@
 <ontology/ravel>	owl:versionInfo	"0.7.0"
 <ontology/ravel>	rdf:type	owl:Ontology
 <ontology/ravel>	rdfs:label	"Ravel ontology"
-<ontology/soul>	owl:versionInfo	"0.14.0"
+<ontology/soul>	owl:versionInfo	"0.14.1"
 <ontology/soul>	rdf:type	owl:Ontology
 <ontology/soul>	rdfs:label	"Soul Kit Ontology"
-<ontology/subtexture>	owl:versionInfo	"0.4.0"
+<ontology/subtexture>	owl:versionInfo	"0.5.0"
 <ontology/subtexture>	rdf:type	owl:Ontology
 <ontology/subtexture>	rdfs:label	"Subtexture Base Ontology"
 copia:Action	rdf:type	owl:Class
@@ -778,6 +778,11 @@ git-lex:optionalKit	rdf:type	owl:DatatypeProperty
 git-lex:optionalKit	rdfs:domain	git-lex:Repo
 git-lex:optionalKit	rdfs:label	"optionalKit"
 git-lex:optionalKit	rdfs:range	xsd:string
+git-lex:parameter	owl:equivalentProperty	subtexture:parameter
+git-lex:parameter	rdf:type	owl:DatatypeProperty
+git-lex:parameter	rdfs:domain	git-lex:Query
+git-lex:parameter	rdfs:label	"parameter"
+git-lex:parameter	rdfs:range	xsd:string
 git-lex:relatedToId	owl:equivalentProperty	subtexture:relatedToId
 git-lex:relatedToId	rdf:type	owl:ObjectProperty
 git-lex:relatedToId	rdfs:domain	git-lex:Thing
@@ -1795,6 +1800,10 @@ subtexture:id	rdf:type	owl:ObjectProperty
 subtexture:id	rdfs:domain	subtexture:Thing
 subtexture:id	rdfs:label	"id"
 subtexture:id	rdfs:range	subtexture:Thing
+subtexture:parameter	rdf:type	owl:DatatypeProperty
+subtexture:parameter	rdfs:domain	subtexture:Query
+subtexture:parameter	rdfs:label	"parameter"
+subtexture:parameter	rdfs:range	xsd:string
 subtexture:relatedToId	rdf:type	owl:ObjectProperty
 subtexture:relatedToId	rdfs:domain	subtexture:Thing
 subtexture:relatedToId	rdfs:label	"relatedToId"

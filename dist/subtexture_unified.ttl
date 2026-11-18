@@ -18,14 +18,14 @@
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
     owl:imports soul: ;
-    owl:versionInfo "0.45.0" .
+    owl:versionInfo "0.45.1" .
 
 copia:Query a owl:Class ;
     rdfs:label "Query" ;
     rdfs:comment "A saved read-only SPARQL 1.1 query in Copia/Query/<id>.md — single-store or federated across Copia and Pan via Syrinx SERVICE blocks." ;
     rdfs:subClassOf git-lex:Query,
         git-lex:Thing ;
-    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats." ;
+    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; declare each parameter in parameter as name[:kind][=default] and use it in the query as ?name." ;
     git-lex:foldered true .
 
 copia:ScenarioTake a owl:Class ;
@@ -388,7 +388,7 @@ copia:writing a copia:Action ;
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.20.0" .
+    owl:versionInfo "0.21.0" .
 
 git-lex:LexHistoryGraph a owl:Class ;
     rdfs:label "LexHistoryGraph" ;
@@ -883,6 +883,13 @@ git-lex:optionalKit a owl:DatatypeProperty ;
     rdfs:domain git-lex:Repo ;
     rdfs:range xsd:string .
 
+git-lex:parameter a owl:DatatypeProperty ;
+    rdfs:label "parameter" ;
+    rdfs:comment "One query parameter as name[:kind][=default] (kinds: string, integer, decimal, boolean, date, dateTime, iri); list one per item." ;
+    rdfs:domain git-lex:Query ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:parameter .
+
 git-lex:retractedIn a owl:ObjectProperty ;
     rdfs:label "retracted in" ;
     rdfs:comment "The commit in which this statement left the graph. Nothing is deleted (events are append-only); this event records that the statement is no longer asserted as of this commit." ;
@@ -1230,14 +1237,14 @@ ravel:windowStart a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.14.0" .
+    owl:versionInfo "0.14.1" .
 
 soul:Query a owl:Class ;
     rdfs:label "Query" ;
     rdfs:comment "A saved read-only SPARQL 1.1 query in Soul/Query/<id>.md — single-store or federated across stores via Syrinx SERVICE blocks." ;
     rdfs:subClassOf git-lex:Query,
         git-lex:Thing ;
-    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats." ;
+    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; declare each parameter in parameter as name[:kind][=default] and use it in the query as ?name." ;
     git-lex:foldered true .
 
 soul:alignment a owl:DatatypeProperty ;
@@ -1379,7 +1386,7 @@ soul:visualSignature a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/subtexture> a owl:Ontology ;
     rdfs:label "Subtexture Base Ontology" ;
     rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
-    owl:versionInfo "0.4.0" .
+    owl:versionInfo "0.5.0" .
 
 copia:AffordanceValue a rdfs:Datatype ;
     owl:oneOf ( "wearable" "holdable" "prop" ) .
@@ -2358,6 +2365,12 @@ subtexture:cue a owl:DatatypeProperty ;
     rdfs:domain subtexture:Thing ;
     rdfs:range xsd:string .
 
+subtexture:parameter a owl:DatatypeProperty ;
+    rdfs:label "parameter" ;
+    rdfs:comment "One query parameter as name[:kind][=default] (kinds: string, integer, decimal, boolean, date, dateTime, iri); multi-valued." ;
+    rdfs:domain subtexture:Query ;
+    rdfs:range xsd:string .
+
 copia:Scenario a owl:Class ;
     rdfs:label "Scenario" ;
     rdfs:comment "One small piece of story told in one scene in great detail - and scene-independent, so the same story can be attempted anywhere. The story, the act outline and what a scene must provide are the document BODY, in prose." ;
@@ -2592,17 +2605,6 @@ copia:Set a owl:Class ;
         subtexture:Set ;
     git-lex:foldered true .
 
-git-lex:Query a owl:Class ;
-    rdfs:label "Query" ;
-    rdfs:comment "A saved read-only SPARQL 1.1 query document (single-store or Syrinx SERVICE federated). Kit-specific queries (soul:Query) subclass this." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty git-lex:sparql ],
-        git-lex:Thing,
-        subtexture:Query ;
-    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; prose outside that fence documents intent and caveats." ;
-    git-lex:foldered true .
-
 git:Changeset a owl:Class ;
     rdfs:label "Changeset" ;
     rdfs:comment "A file change within a commit (added, modified, deleted, renamed)." .
@@ -2768,7 +2770,7 @@ subtexture:id a owl:ObjectProperty ;
 
 subtexture:sparql a owl:DatatypeProperty ;
     rdfs:label "sparql" ;
-    rdfs:comment "Executable SPARQL 1.1 query string verbatim, zero parameters; single-valued — do not repeat the key." ;
+    rdfs:comment "Executable SPARQL 1.1 query string with parameters unbound; single-valued — overwrite it, do not repeat the key." ;
     rdfs:domain subtexture:Query ;
     rdfs:range xsd:string .
 
@@ -2788,6 +2790,17 @@ copia:Texture a owl:Class ;
     rdfs:label "Texture" ;
     rdfs:comment "A captured qualia — a sensory or emotional grain the agent noticed and wants to embody. Self, or self plus a moment's affect." ;
     rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true .
+
+git-lex:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query document (single-store or Syrinx SERVICE federated). Kit-specific queries (soul:Query, copia:Query) subclass this." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:sparql ],
+        git-lex:Thing,
+        subtexture:Query ;
+    git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; declare each parameter in parameter as name[:kind][=default] and use it in the query as ?name." ;
     git-lex:foldered true .
 
 git:Actor a owl:Class ;
@@ -2821,14 +2834,6 @@ soul:Memory a owl:Class ;
     rdfs:comment "A fact, observation, preference, or lesson learned. The core unit of personal knowledge." ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true .
-
-subtexture:Query a owl:Class ;
-    rdfs:label "Query" ;
-    rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, zero parameters in v1." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty subtexture:sparql ],
-        subtexture:Thing .
 
 subtexture:relatedToId a owl:ObjectProperty ;
     rdfs:label "relatedToId" ;
@@ -2892,6 +2897,14 @@ soul:Soul a owl:Class ;
             owl:cardinality 1 ;
             owl:onProperty soul:soulId ],
         git-lex:Thing .
+
+subtexture:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, optionally parameterized via parameter." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty subtexture:sparql ],
+        subtexture:Thing .
 
 copia:Depictable a owl:Class ;
     rdfs:label "Depictable" ;
