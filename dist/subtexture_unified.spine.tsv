@@ -1,5 +1,5 @@
 # ontology: subtexture_unified
-# source: subtexture 0.5.0 subtexture@190cc68
+# source: subtexture 0.5.0 subtexture@91b1a65
 # source: git-lex 0.21.0 git-lex-kit-base@ddb5830
 # source: fm 0.1.0 git-lex-kit-base@ddb5830
 # source: md 0.2 git-lex-kit-base@ddb5830
@@ -8,7 +8,7 @@
 # source: soul 0.15.0 git-lex-kit-soul@c4095ba
 # source: copia 0.46.0 git-lex-kit-copia@8813c1b
 # source: ravel 0.8.0 git-lex-kit-ravel@7491509
-# source: pan 0.4.29 git-lex-kit-pan@cc81a9e
+# source: pan 0.4.30 git-lex-kit-pan@1286611
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -33,7 +33,7 @@
 <ontology/git-lex/>	owl:versionInfo	"0.21.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
-<ontology/pan>	owl:versionInfo	"0.4.29"
+<ontology/pan>	owl:versionInfo	"0.4.30"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
 <ontology/ravel>	owl:versionInfo	"0.8.0"
@@ -1117,6 +1117,9 @@ md:mentions	rdfs:label	"mentions"
 md:unresolvedLink	rdf:type	owl:DatatypeProperty
 md:unresolvedLink	rdfs:label	"unresolved link"
 md:unresolvedLink	rdfs:range	xsd:string
+pan:Aesthetics	rdf:type	owl:Class
+pan:Aesthetics	rdfs:label	"Aesthetics"
+pan:Aesthetics	rdfs:subClassOf	pan:Node
 pan:AudioSet	rdf:type	owl:Class
 pan:AudioSet	rdfs:label	"AudioSet"
 pan:AudioSet	rdfs:subClassOf	pan:MediaSet
@@ -1144,6 +1147,9 @@ pan:ImageSet	rdfs:subClassOf	pan:MediaSet
 pan:Instance	rdf:type	owl:Class
 pan:Instance	rdfs:label	"Instance"
 pan:Instance	rdfs:subClassOf	pan:Node
+pan:Label	rdf:type	owl:Class
+pan:Label	rdfs:label	"Label"
+pan:Label	rdfs:subClassOf	pan:Node
 pan:Media	rdf:type	owl:Class
 pan:Media	rdfs:label	"Media"
 pan:Media	rdfs:subClassOf	pan:Node
@@ -1177,6 +1183,9 @@ pan:ScoreValue	rdf:type	rdfs:Datatype
 pan:Store	rdf:type	owl:Class
 pan:Store	rdfs:label	"Store"
 pan:Store	rdfs:subClassOf	pan:Node
+pan:TextLine	rdf:type	owl:Class
+pan:TextLine	rdfs:label	"Text line"
+pan:TextLine	rdfs:subClassOf	pan:Node
 pan:Thumbnail	rdf:type	owl:Class
 pan:Thumbnail	rdfs:label	"Thumbnail"
 pan:Thumbnail	rdfs:subClassOf	pan:Node
@@ -1186,6 +1195,14 @@ pan:Video	rdfs:subClassOf	pan:Media
 pan:VideoSet	rdf:type	owl:Class
 pan:VideoSet	rdfs:label	"VideoSet"
 pan:VideoSet	rdfs:subClassOf	pan:MediaSet
+pan:aestheticScore	rdf:type	owl:DatatypeProperty
+pan:aestheticScore	rdfs:domain	pan:Aesthetics
+pan:aestheticScore	rdfs:label	"aesthetic score"
+pan:aestheticScore	rdfs:range	xsd:decimal
+pan:aestheticsData	rdf:type	owl:ObjectProperty
+pan:aestheticsData	rdfs:domain	pan:Image
+pan:aestheticsData	rdfs:label	"aesthetics data"
+pan:aestheticsData	rdfs:range	pan:Enrichment
 pan:bbox	rdf:type	owl:DatatypeProperty
 pan:bbox	rdfs:domain	pan:Node
 pan:bbox	rdfs:label	"bounding box"
@@ -1225,7 +1242,7 @@ pan:description	rdfs:domain	pan:Node
 pan:description	rdfs:label	"description"
 pan:description	rdfs:range	xsd:string
 pan:descriptor	rdf:type	owl:DatatypeProperty
-pan:descriptor	rdfs:domain	pan:Region
+pan:descriptor	rdfs:domain	pan:Node
 pan:descriptor	rdfs:label	"descriptor"
 pan:descriptor	rdfs:range	xsd:string
 pan:dim	rdf:type	owl:DatatypeProperty
@@ -1305,6 +1322,10 @@ pan:isRejected	rdf:type	owl:DatatypeProperty
 pan:isRejected	rdfs:domain	pan:Media
 pan:isRejected	rdfs:label	"is rejected"
 pan:isRejected	rdfs:range	xsd:boolean
+pan:isUtility	rdf:type	owl:DatatypeProperty
+pan:isUtility	rdfs:domain	pan:Aesthetics
+pan:isUtility	rdfs:label	"is utility"
+pan:isUtility	rdfs:range	xsd:boolean
 pan:item	rdf:type	owl:ObjectProperty
 pan:item	rdfs:domain	pan:Enrichment
 pan:item	rdfs:label	"item"
@@ -1313,6 +1334,10 @@ pan:keypoints	rdf:type	owl:DatatypeProperty
 pan:keypoints	rdfs:domain	pan:Pose
 pan:keypoints	rdfs:label	"keypoints"
 pan:keypoints	rdfs:range	xsd:string
+pan:labelData	rdf:type	owl:ObjectProperty
+pan:labelData	rdfs:domain	pan:Image
+pan:labelData	rdfs:label	"label data"
+pan:labelData	rdfs:range	pan:Enrichment
 pan:landmarks	rdf:type	owl:DatatypeProperty
 pan:landmarks	rdfs:domain	pan:Face
 pan:landmarks	rdfs:label	"landmarks"
@@ -1361,6 +1386,10 @@ pan:modelReplyPath	rdf:type	owl:DatatypeProperty
 pan:modelReplyPath	rdfs:domain	pan:Enrichment
 pan:modelReplyPath	rdfs:label	"model reply path"
 pan:modelReplyPath	rdfs:range	xsd:string
+pan:modelRevision	rdf:type	owl:DatatypeProperty
+pan:modelRevision	rdfs:domain	pan:Enrichment
+pan:modelRevision	rdfs:label	"model revision"
+pan:modelRevision	rdfs:range	xsd:string
 pan:overlayPath	rdf:type	owl:DatatypeProperty
 pan:overlayPath	rdfs:domain	pan:Pose
 pan:overlayPath	rdfs:label	"overlay path"
@@ -1393,6 +1422,10 @@ pan:provider	rdf:type	owl:DatatypeProperty
 pan:provider	rdfs:domain	pan:Node
 pan:provider	rdfs:label	"provider"
 pan:provider	rdfs:range	xsd:string
+pan:providerVersion	rdf:type	owl:DatatypeProperty
+pan:providerVersion	rdfs:domain	pan:Enrichment
+pan:providerVersion	rdfs:label	"provider version"
+pan:providerVersion	rdfs:range	xsd:string
 pan:rating	rdf:type	owl:DatatypeProperty
 pan:rating	rdfs:domain	pan:Media
 pan:rating	rdfs:label	"rating"
@@ -1508,9 +1541,13 @@ pan:sparql	rdfs:domain	pan:Query
 pan:sparql	rdfs:label	"sparql"
 pan:sparql	rdfs:range	xsd:string
 pan:text	rdf:type	owl:DatatypeProperty
-pan:text	rdfs:domain	pan:Caption
+pan:text	rdfs:domain	pan:Node
 pan:text	rdfs:label	"text"
 pan:text	rdfs:range	xsd:string
+pan:textData	rdf:type	owl:ObjectProperty
+pan:textData	rdfs:domain	pan:Image
+pan:textData	rdfs:label	"text data"
+pan:textData	rdfs:range	pan:Enrichment
 pan:thumbnail	rdf:type	owl:ObjectProperty
 pan:thumbnail	rdfs:domain	pan:Media
 pan:thumbnail	rdfs:label	"thumbnail"
