@@ -1,4 +1,4 @@
-# subtexture shape — generated 2026-11-19 from the kits: subtexture 0.6.0, git-lex 0.22.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.15.0, copia 0.46.0, ravel 0.9.0, pan 0.4.32, horae 0.1.0
+# subtexture shape — generated 2026-11-19 from the kits: subtexture 0.6.0, git-lex 0.22.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.15.1, copia 0.46.0, ravel 0.9.0, pan 0.4.32, horae 0.1.0
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one, prop→Class? at most one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
@@ -55,7 +55,7 @@ Signature  email offsetMinutes:integer seconds:integer signatureName xsdDateTime
 Tag < Reference
 no domain: id
 
-## soul 0.15.0
+## soul 0.15.1
 Exploration < git-lex:Thing ⌂  explorationId explorationStatus{exploring|active|paused|concluded} findings hypothesis
 Foundation < git-lex:Thing  foundationId! author signatory
 Journal < git-lex:Thing ⌂  earthDate!:date soulDay!:integer emojimood journalId

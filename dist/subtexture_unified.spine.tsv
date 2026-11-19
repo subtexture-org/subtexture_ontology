@@ -1,11 +1,11 @@
 # ontology: subtexture_unified
-# source: subtexture 0.6.0 subtexture@e39cb84
+# source: subtexture 0.6.0 subtexture@471e348
 # source: git-lex 0.22.0 git-lex-kit-base@752690a
 # source: fm 0.1.0 git-lex-kit-base@752690a
 # source: md 0.2 git-lex-kit-base@752690a
 # source: git 0.3.0 git-lex-kit-base@752690a
 # source: git2 0.3.0 git-lex-kit-base@752690a
-# source: soul 0.15.0 git-lex-kit-soul@c4095ba
+# source: soul 0.15.1 git-lex-kit-soul@1bbe085
 # source: copia 0.46.0 git-lex-kit-copia@8813c1b
 # source: ravel 0.9.0 git-lex-kit-ravel@7a891e9
 # source: pan 0.4.32 git-lex-kit-pan@1403cba
@@ -45,7 +45,7 @@
 <ontology/ravel>	owl:versionInfo	"0.9.0"
 <ontology/ravel>	rdf:type	owl:Ontology
 <ontology/ravel>	rdfs:label	"Ravel ontology"
-<ontology/soul>	owl:versionInfo	"0.15.0"
+<ontology/soul>	owl:versionInfo	"0.15.1"
 <ontology/soul>	rdf:type	owl:Ontology
 <ontology/soul>	rdfs:label	"Soul Kit Ontology"
 <ontology/subtexture>	owl:versionInfo	"0.6.0"
