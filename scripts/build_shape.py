@@ -26,7 +26,7 @@ from rdflib.collection import Collection
 sys.path.insert(0, str(Path(__file__).parent))
 from build_unified import load, DIST, GL, ST, is_thing
 
-KITS = ["subtexture", "git-lex", "fm", "md", "git", "git2", "soul", "copia", "ravel", "pan"]
+KITS = ["subtexture", "git-lex", "fm", "md", "git", "git2", "soul", "copia", "ravel", "pan", "horae"]
 COPIA_ORDER = Literal  # placeholder to keep imports tidy
 
 

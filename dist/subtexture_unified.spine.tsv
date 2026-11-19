@@ -1,5 +1,5 @@
 # ontology: subtexture_unified
-# source: subtexture 0.6.0 subtexture@72fde8d
+# source: subtexture 0.6.0 subtexture@e39cb84
 # source: git-lex 0.22.0 git-lex-kit-base@752690a
 # source: fm 0.1.0 git-lex-kit-base@752690a
 # source: md 0.2 git-lex-kit-base@752690a
@@ -9,6 +9,7 @@
 # source: copia 0.46.0 git-lex-kit-copia@8813c1b
 # source: ravel 0.9.0 git-lex-kit-ravel@7a891e9
 # source: pan 0.4.32 git-lex-kit-pan@1403cba
+# source: horae 0.1.0 horae2@af911f6
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -20,6 +21,7 @@
 @prefix git-lex: <https://repolex.ai/ontology/git-lex/>
 @prefix copia: <https://repolex.ai/ontology/copia/>
 @prefix ravel: <https://repolex.ai/ontology/ravel/>
+@prefix horae: <https://repolex.ai/ontology/horae/>
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#>
 @prefix soul: <https://repolex.ai/ontology/soul/>
 @prefix pan: <https://repolex.ai/ontology/pan/>
@@ -33,6 +35,10 @@
 <ontology/git-lex/>	owl:versionInfo	"0.22.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
+<ontology/horae>	owl:imports	<ontology/subtexture>
+<ontology/horae>	owl:versionInfo	"0.1.0"
+<ontology/horae>	rdf:type	owl:Ontology
+<ontology/horae>	rdfs:label	"Horae Ontology"
 <ontology/pan>	owl:versionInfo	"0.4.32"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
@@ -1128,6 +1134,102 @@ git:type	rdf:type	owl:DatatypeProperty
 git:type	rdfs:domain	git:Blob
 git:type	rdfs:label	"type"
 git:type	rdfs:range	xsd:string
+horae:NamedGraph	rdf:type	owl:Class
+horae:NamedGraph	rdfs:label	"NamedGraph"
+horae:NamedGraph	rdfs:subClassOf	subtexture:DefaultGraph
+horae:NamedGraph	rdfs:subClassOf	subtexture:NamedGraph
+horae:OriginValue	rdf:type	rdfs:Datatype
+horae:ProcessValue	rdf:type	rdfs:Datatype
+horae:QueueItem	rdf:type	owl:Class
+horae:QueueItem	rdfs:label	"Queue item"
+horae:QueueItem	rdfs:subClassOf	subtexture:Thing
+horae:StatusValue	rdf:type	rdfs:Datatype
+horae:StepValue	rdf:type	rdfs:Datatype
+horae:attempts	rdf:type	owl:DatatypeProperty
+horae:attempts	rdfs:domain	horae:QueueItem
+horae:attempts	rdfs:label	"attempts"
+horae:attempts	rdfs:range	xsd:integer
+horae:claimedBy	rdf:type	owl:DatatypeProperty
+horae:claimedBy	rdfs:domain	horae:QueueItem
+horae:claimedBy	rdfs:label	"claimedBy"
+horae:claimedBy	rdfs:range	xsd:string
+horae:claimedDate	rdf:type	owl:DatatypeProperty
+horae:claimedDate	rdfs:domain	horae:QueueItem
+horae:claimedDate	rdfs:label	"claimedDate"
+horae:claimedDate	rdfs:range	xsd:dateTime
+horae:createdDate	owl:equivalentProperty	subtexture:createdDate
+horae:createdDate	rdf:type	owl:DatatypeProperty
+horae:createdDate	rdfs:domain	horae:QueueItem
+horae:createdDate	rdfs:label	"createdDate"
+horae:createdDate	rdfs:range	xsd:dateTime
+horae:description	owl:equivalentProperty	subtexture:description
+horae:description	rdf:type	owl:DatatypeProperty
+horae:description	rdfs:domain	horae:QueueItem
+horae:description	rdfs:label	"description"
+horae:description	rdfs:range	xsd:string
+horae:id	owl:equivalentProperty	subtexture:id
+horae:id	rdf:type	owl:ObjectProperty
+horae:id	rdfs:domain	horae:QueueItem
+horae:id	rdfs:label	"id"
+horae:id	rdfs:range	subtexture:Thing
+horae:lastError	rdf:type	owl:DatatypeProperty
+horae:lastError	rdfs:domain	horae:QueueItem
+horae:lastError	rdfs:label	"lastError"
+horae:lastError	rdfs:range	xsd:string
+horae:origin	rdf:type	owl:DatatypeProperty
+horae:origin	rdfs:domain	horae:QueueItem
+horae:origin	rdfs:label	"origin"
+horae:origin	rdfs:range	horae:OriginValue
+horae:owner	owl:equivalentProperty	subtexture:owner
+horae:owner	rdf:type	owl:ObjectProperty
+horae:owner	rdfs:domain	horae:NamedGraph
+horae:owner	rdfs:label	"owner"
+horae:owner	rdfs:range	subtexture:Thing
+horae:payload	rdf:type	owl:DatatypeProperty
+horae:payload	rdfs:domain	horae:QueueItem
+horae:payload	rdfs:label	"payload"
+horae:payload	rdfs:range	xsd:string
+horae:priority	rdf:type	owl:DatatypeProperty
+horae:priority	rdfs:domain	horae:QueueItem
+horae:priority	rdfs:label	"priority"
+horae:priority	rdfs:range	xsd:integer
+horae:process	rdf:type	owl:DatatypeProperty
+horae:process	rdfs:domain	horae:QueueItem
+horae:process	rdfs:label	"process"
+horae:process	rdfs:range	horae:ProcessValue
+horae:readableBy	owl:equivalentProperty	subtexture:readableBy
+horae:readableBy	rdf:type	owl:ObjectProperty
+horae:readableBy	rdfs:domain	horae:NamedGraph
+horae:readableBy	rdfs:label	"readableBy"
+horae:readableBy	rdfs:range	subtexture:Thing
+horae:relatedToId	owl:equivalentProperty	subtexture:relatedToId
+horae:relatedToId	rdf:type	owl:ObjectProperty
+horae:relatedToId	rdfs:domain	horae:QueueItem
+horae:relatedToId	rdfs:label	"relatedToId"
+horae:relatedToId	rdfs:range	subtexture:Thing
+horae:status	rdf:type	owl:DatatypeProperty
+horae:status	rdfs:domain	horae:QueueItem
+horae:status	rdfs:label	"status"
+horae:status	rdfs:range	horae:StatusValue
+horae:step	rdf:type	owl:DatatypeProperty
+horae:step	rdfs:domain	horae:QueueItem
+horae:step	rdfs:label	"step"
+horae:step	rdfs:range	horae:StepValue
+horae:title	owl:equivalentProperty	subtexture:title
+horae:title	rdf:type	owl:DatatypeProperty
+horae:title	rdfs:domain	horae:QueueItem
+horae:title	rdfs:label	"title"
+horae:title	rdfs:range	xsd:string
+horae:updatedDate	owl:equivalentProperty	subtexture:updatedDate
+horae:updatedDate	rdf:type	owl:DatatypeProperty
+horae:updatedDate	rdfs:domain	horae:QueueItem
+horae:updatedDate	rdfs:label	"updatedDate"
+horae:updatedDate	rdfs:range	xsd:dateTime
+horae:visibility	owl:equivalentProperty	subtexture:visibility
+horae:visibility	rdf:type	owl:DatatypeProperty
+horae:visibility	rdfs:domain	horae:NamedGraph
+horae:visibility	rdfs:label	"visibility"
+horae:visibility	rdfs:range	subtexture:VisibilityValue
 md:externalLink	rdf:type	owl:DatatypeProperty
 md:externalLink	rdfs:label	"external link"
 md:externalLink	rdfs:range	xsd:anyURI

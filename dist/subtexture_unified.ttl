@@ -3,6 +3,7 @@
 @prefix git: <https://repolex.ai/ontology/git-lex/git/> .
 @prefix git-lex: <https://repolex.ai/ontology/git-lex/> .
 @prefix git2: <https://repolex.ai/ontology/git-lex/git2/> .
+@prefix horae: <https://repolex.ai/ontology/horae/> .
 @prefix md: <https://repolex.ai/ontology/git-lex/md/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pan: <https://repolex.ai/ontology/pan/> .
@@ -918,6 +919,26 @@ git-lex:version a owl:DatatypeProperty ;
     rdfs:domain git-lex:Repo ;
     rdfs:range xsd:string .
 
+<https://repolex.ai/ontology/horae> a owl:Ontology ;
+    rdfs:label "Horae Ontology" ;
+    rdfs:comment "Async work-queue ontology for Horae: queued items, status, pipeline step, priority, origin, and JSON payload." ;
+    owl:imports <https://repolex.ai/ontology/subtexture> ;
+    owl:versionInfo "0.1.0" .
+
+horae:readableBy a owl:ObjectProperty ;
+    rdfs:label "readableBy" ;
+    rdfs:comment "A Soul or squad Thing permitted to read this Horae graph when visibility is 'shared'; multi-valued." ;
+    rdfs:domain horae:NamedGraph ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:readableBy .
+
+horae:relatedToId a owl:ObjectProperty ;
+    rdfs:label "relatedToId" ;
+    rdfs:comment "Related Things (`<copia/Moment/{id}>`, `<pan/Image/{id}>`, `<pan/Video/{id}>`, `<pan/VideoSet/{id}>`, `<copia/Dream/{id}>`); multi-valued." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:relatedToId .
+
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
@@ -1526,11 +1547,6 @@ soul:visualSignature a owl:DatatypeProperty ;
     rdfs:comment "The soul's BASE visual identity: stable visual markers — coloring, geometry, distinctive features — that identify this soul across any scene. NOT clothing, pose, environment, activity, or mood (those are transient/app-scene concerns). One or two lines. A composer reads this and combines it with live conversation text to represent the soul in squad chat, WITHOUT requiring the full CoPIA stack. The visual analog of soulId: the invariant core, not the transient state. Optional and self-authored." ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
-
-<https://repolex.ai/ontology/subtexture> a owl:Ontology ;
-    rdfs:label "Subtexture Base Ontology" ;
-    rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
-    owl:versionInfo "0.6.0" .
 
 copia:AffordanceValue a rdfs:Datatype ;
     owl:oneOf ( "wearable" "holdable" "prop" ) .
@@ -2146,6 +2162,127 @@ git-lex:visibility a owl:DatatypeProperty ;
     rdfs:range subtexture:VisibilityValue ;
     owl:equivalentProperty subtexture:visibility .
 
+horae:OriginValue a rdfs:Datatype ;
+    owl:oneOf ( "direct" "conversational" "chevron" "import" ) .
+
+horae:ProcessValue a rdfs:Datatype ;
+    owl:oneOf ( "image" "clip" "dream" ) .
+
+horae:StatusValue a rdfs:Datatype ;
+    owl:oneOf ( "queued" "running" "completed" "failed" "cancelled" ) .
+
+horae:StepValue a rdfs:Datatype ;
+    owl:oneOf ( "compose" "render" "deliver" ) .
+
+horae:attempts a owl:DatatypeProperty ;
+    rdfs:label "attempts" ;
+    rdfs:comment "Count of failed execution attempts on this item so far." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:integer .
+
+horae:claimedBy a owl:DatatypeProperty ;
+    rdfs:label "claimedBy" ;
+    rdfs:comment "Worker and machine holding the active claim (e.g. 'clip/clxbox'); written by horaed." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:string .
+
+horae:claimedDate a owl:DatatypeProperty ;
+    rdfs:label "claimedDate" ;
+    rdfs:comment "When the active worker claim started (ISO-8601 dateTime with offset; cleared when claim ends)." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:dateTime .
+
+horae:createdDate a owl:DatatypeProperty ;
+    rdfs:label "createdDate" ;
+    rdfs:comment "When the item was first queued (ISO-8601 dateTime with offset; copied to pan:renderRequestDate on delivery)." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:dateTime ;
+    owl:equivalentProperty subtexture:createdDate .
+
+horae:description a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    rdfs:comment "Optional requester notes or Horae annotations about this queue item; single-valued." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:description .
+
+horae:id a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:comment "The queue item's own address (`<horae/QueueItem/{id}>`), written by horaed." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:id .
+
+horae:lastError a owl:DatatypeProperty ;
+    rdfs:label "lastError" ;
+    rdfs:comment "Verbatim error message from the most recent failed attempt." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:string .
+
+horae:origin a owl:DatatypeProperty ;
+    rdfs:label "origin" ;
+    rdfs:comment "How this item originated, for filtering: 'direct', 'conversational', 'chevron', or 'import'." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range horae:OriginValue .
+
+horae:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:comment "The Soul that owns this Horae queue graph (`<soul/Soul/{username}>`); always permitted access." ;
+    rdfs:domain horae:NamedGraph ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:owner .
+
+horae:payload a owl:DatatypeProperty ;
+    rdfs:label "payload" ;
+    rdfs:comment "JSON object holding job-specific inputs and intermediate step checkpoints so retries resume at step." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:string .
+
+horae:priority a owl:DatatypeProperty ;
+    rdfs:label "priority" ;
+    rdfs:comment "Queue priority lane (`0` most urgent; ties ordered by createdDate)." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:integer .
+
+horae:process a owl:DatatypeProperty ;
+    rdfs:label "process" ;
+    rdfs:comment "Which async worker process executes this item: 'image', 'clip', or 'dream'." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range horae:ProcessValue .
+
+horae:status a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:comment "Lifecycle state of this item: 'queued', 'running', 'completed', 'failed', or 'cancelled' (pair with step to see where it waits)." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range horae:StatusValue .
+
+horae:step a owl:DatatypeProperty ;
+    rdfs:label "step" ;
+    rdfs:comment "Current pipeline step for this item: 'compose', 'render', or 'deliver'." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range horae:StepValue .
+
+horae:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:comment "Short human-readable display label for this queue item; single-valued." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:title .
+
+horae:updatedDate a owl:DatatypeProperty ;
+    rdfs:label "updatedDate" ;
+    rdfs:comment "When anything about this queue item last changed (ISO-8601 dateTime with offset; written by horaed)." ;
+    rdfs:domain horae:QueueItem ;
+    rdfs:range xsd:dateTime ;
+    owl:equivalentProperty subtexture:updatedDate .
+
+horae:visibility a owl:DatatypeProperty ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Access policy for this Horae graph: 'private' (owner only, default), 'shared', or 'public'." ;
+    rdfs:domain horae:NamedGraph ;
+    rdfs:range subtexture:VisibilityValue ;
+    owl:equivalentProperty subtexture:visibility .
+
 pan:RatingValue a rdfs:Datatype ;
     owl:onDatatype xsd:integer ;
     owl:withRestrictions ( [ xsd:minInclusive 0 ] [ xsd:maxInclusive 5 ] ) .
@@ -2562,6 +2699,11 @@ soul:username a owl:DatatypeProperty ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
+<https://repolex.ai/ontology/subtexture> a owl:Ontology ;
+    rdfs:label "Subtexture Base Ontology" ;
+    rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
+    owl:versionInfo "0.6.0" .
+
 subtexture:OntologyGraph a owl:Class ;
     rdfs:label "Ontology graph" ;
     rdfs:comment "A named graph holding T-box ontology statements rather than A-box store data; query rewriters read it as written." ;
@@ -2850,6 +2992,18 @@ git2:DiffDelta a owl:Class ;
     rdfs:label "DiffDelta" ;
     rdfs:comment "A single file change within a diff (git2::DiffDelta): a status plus an old and new file side." .
 
+horae:NamedGraph a owl:Class ;
+    rdfs:label "NamedGraph" ;
+    rdfs:comment "The named graph every QueueItem lives in (`<horae/NamedGraph/horae>`), described in the store's unnamed graph and included in the default query view." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:owner ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:visibility ],
+        subtexture:DefaultGraph,
+        subtexture:NamedGraph .
+
 pan:Depth a owl:Class ;
     rdfs:label "Depth" ;
     rdfs:comment "One monocular depth estimate: a normalized depth map for the whole image, with the range it was normalized from." ;
@@ -2991,47 +3145,11 @@ soul:Foundation a owl:Class ;
             owl:onProperty soul:foundationId ],
         git-lex:Thing .
 
-subtexture:createdDate a owl:DatatypeProperty ;
-    rdfs:label "createdDate" ;
-    rdfs:comment "When this Thing was first created, ISO-8601 dateTime with offset; do not write a bare date." ;
-    rdfs:domain subtexture:Thing ;
-    rdfs:range xsd:dateTime .
-
-subtexture:description a owl:DatatypeProperty ;
-    rdfs:label "description" ;
-    rdfs:comment "CURATED — a short deliberate summary software may read. Single-valued — do not repeat the key." ;
-    rdfs:domain subtexture:Thing ;
-    rdfs:range xsd:string .
-
-subtexture:id a owl:ObjectProperty ;
-    rdfs:label "id" ;
-    rdfs:comment "Which Thing this node IS, written <namespace/Class/identifier>; never write a bare token." ;
-    rdfs:domain subtexture:Thing ;
-    rdfs:range subtexture:Thing .
-
-subtexture:readableBy a owl:ObjectProperty ;
-    rdfs:label "readableBy" ;
-    rdfs:comment "A Soul or squad Thing permitted to read this named graph when visibility is 'shared'; multi-valued." ;
-    rdfs:domain subtexture:NamedGraph ;
-    rdfs:range subtexture:Thing .
-
 subtexture:sparql a owl:DatatypeProperty ;
     rdfs:label "sparql" ;
     rdfs:comment "Executable SPARQL 1.1 query string with parameters unbound; single-valued — overwrite it, do not repeat the key." ;
     rdfs:domain subtexture:Query ;
     rdfs:range xsd:string .
-
-subtexture:title a owl:DatatypeProperty ;
-    rdfs:label "title" ;
-    rdfs:comment "One short display name for this Thing. Single-valued — overwrite it, do not repeat the key." ;
-    rdfs:domain subtexture:Thing ;
-    rdfs:range xsd:string .
-
-subtexture:updatedDate a owl:DatatypeProperty ;
-    rdfs:label "updatedDate" ;
-    rdfs:comment "When this Thing last changed, ISO-8601 dateTime with offset; maintained by the writer, do not hand-edit." ;
-    rdfs:domain subtexture:Thing ;
-    rdfs:range xsd:dateTime .
 
 copia:Texture a owl:Class ;
     rdfs:label "Texture" ;
@@ -3088,31 +3206,41 @@ soul:Memory a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true .
 
-subtexture:DefaultGraph a owl:Class ;
-    rdfs:label "Default graph" ;
-    rdfs:comment "A named graph included in the store's default view for queries with no GRAPH clause." ;
-    rdfs:subClassOf subtexture:NamedGraph .
+subtexture:createdDate a owl:DatatypeProperty ;
+    rdfs:label "createdDate" ;
+    rdfs:comment "When this Thing was first created, ISO-8601 dateTime with offset; do not write a bare date." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:dateTime .
 
-subtexture:VisibilityValue a rdfs:Datatype ;
-    owl:oneOf ( "private" "shared" "public" ) .
+subtexture:description a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    rdfs:comment "CURATED — a short deliberate summary software may read. Single-valued — do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:string .
 
-subtexture:owner a owl:ObjectProperty ;
-    rdfs:label "owner" ;
-    rdfs:comment "The Soul or entity that owns this named graph; always permitted access." ;
-    rdfs:domain subtexture:NamedGraph ;
-    rdfs:range subtexture:Thing .
-
-subtexture:relatedToId a owl:ObjectProperty ;
-    rdfs:label "relatedToId" ;
-    rdfs:comment "Another Thing this one relates to, written <namespace/Class/identifier>; do not repeat the key." ;
+subtexture:id a owl:ObjectProperty ;
+    rdfs:label "id" ;
+    rdfs:comment "Which Thing this node IS, written <namespace/Class/identifier>; never write a bare token." ;
     rdfs:domain subtexture:Thing ;
     rdfs:range subtexture:Thing .
 
-subtexture:visibility a owl:DatatypeProperty ;
-    rdfs:label "visibility" ;
-    rdfs:comment "Access policy for this named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'." ;
+subtexture:readableBy a owl:ObjectProperty ;
+    rdfs:label "readableBy" ;
+    rdfs:comment "A Soul or squad Thing permitted to read this named graph when visibility is 'shared'; multi-valued." ;
     rdfs:domain subtexture:NamedGraph ;
-    rdfs:range subtexture:VisibilityValue .
+    rdfs:range subtexture:Thing .
+
+subtexture:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:comment "One short display name for this Thing. Single-valued — overwrite it, do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:string .
+
+subtexture:updatedDate a owl:DatatypeProperty ;
+    rdfs:label "updatedDate" ;
+    rdfs:comment "When this Thing last changed, ISO-8601 dateTime with offset; maintained by the writer, do not hand-edit." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:dateTime .
 
 copia:Dream a owl:Class ;
     rdfs:label "Dream" ;
@@ -3174,6 +3302,11 @@ soul:Skill a owl:Class ;
         git-lex:Skill ;
     git-lex:foldered true .
 
+subtexture:DefaultGraph a owl:Class ;
+    rdfs:label "Default graph" ;
+    rdfs:comment "A named graph included in the store's default view for queries with no GRAPH clause." ;
+    rdfs:subClassOf subtexture:NamedGraph .
+
 subtexture:Query a owl:Class ;
     rdfs:label "Query" ;
     rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, optionally parameterized via parameter." ;
@@ -3181,6 +3314,27 @@ subtexture:Query a owl:Class ;
             owl:maxCardinality 1 ;
             owl:onProperty subtexture:sparql ],
         subtexture:Thing .
+
+subtexture:VisibilityValue a rdfs:Datatype ;
+    owl:oneOf ( "private" "shared" "public" ) .
+
+subtexture:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:comment "The Soul or entity that owns this named graph; always permitted access." ;
+    rdfs:domain subtexture:NamedGraph ;
+    rdfs:range subtexture:Thing .
+
+subtexture:relatedToId a owl:ObjectProperty ;
+    rdfs:label "relatedToId" ;
+    rdfs:comment "Another Thing this one relates to, written <namespace/Class/identifier>; do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range subtexture:Thing .
+
+subtexture:visibility a owl:DatatypeProperty ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Access policy for this named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'." ;
+    rdfs:domain subtexture:NamedGraph ;
+    rdfs:range subtexture:VisibilityValue .
 
 copia:Depictable a owl:Class ;
     rdfs:label "Depictable" ;
@@ -3290,17 +3444,6 @@ ravel:Memory a owl:Class ;
     rdfs:comment "One line of a soul's OptMem memory: a note (level 0), or the merge of an aligned block of 2^k notes (level k), linked to its two halves." ;
     rdfs:subClassOf subtexture:Thing .
 
-subtexture:NamedGraph a owl:Class ;
-    rdfs:label "NamedGraph" ;
-    rdfs:comment "A named graph descriptor in a Subtexture Oxigraph store's unnamed graph; its subject IRI IS the named graph IRI." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty subtexture:owner ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty subtexture:visibility ],
-        sd:NamedGraph .
-
 copia:Being a owl:Class ;
     rdfs:label "Being" ;
     rdfs:comment "An agent or character in the world. Carries visual and prose identity defaults." ;
@@ -3314,6 +3457,17 @@ copia:Being a owl:Class ;
 git2:Signature a owl:Class ;
     rdfs:label "Signature" ;
     rdfs:comment "A git action signature (git2::Signature): a name, an email, and a time. A value object attached per commit (as author and committer) and per blame hunk — not a deduplicated person." .
+
+subtexture:NamedGraph a owl:Class ;
+    rdfs:label "NamedGraph" ;
+    rdfs:comment "A named graph descriptor in a Subtexture Oxigraph store's unnamed graph; its subject IRI IS the named graph IRI." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty subtexture:owner ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty subtexture:visibility ],
+        sd:NamedGraph .
 
 copia:FamiliarLookNote a owl:Class ;
     rdfs:label "FamiliarLookNote" ;
@@ -3432,6 +3586,56 @@ copia:Place a owl:Class ;
         git-lex:Thing ;
     git-lex:foldered true .
 
+horae:QueueItem a owl:Class ;
+    rdfs:label "Queue item" ;
+    rdfs:comment "One queued async work item in Horae (image, clip, or dream), carrying its queue envelope in the graph and job-specific inputs/checkpoints in payload." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty horae:id ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty horae:process ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty horae:status ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty horae:createdDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:description ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:updatedDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:step ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:origin ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:priority ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:claimedDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:claimedBy ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:attempts ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:lastError ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty horae:payload ],
+        subtexture:Thing .
+
 pan:id a owl:ObjectProperty ;
     rdfs:label "id" ;
     rdfs:comment "Which Thing this node IS, written <pan/Class/id>; Pan's spelling of subtexture:id. On media and on every record and reference. Never write the bare token." ;
@@ -3527,6 +3731,19 @@ pan:Image a owl:Class ;
     rdfs:comment "Media whose bytes are a raster image. Region and pose enrichment are facts about pixels and are declared on Image, not Media." ;
     rdfs:subClassOf pan:Media .
 
+copia:Pose a owl:Class ;
+    rdfs:label "Pose" ;
+    rdfs:comment "A specific, nameable body position (supine, s-curve, lotus) — the refinement WITHIN an Action, not the activity itself. Context-free: the Pose does not know its Actions (the opinion lives on the Action via suggestsPose). Bare natural-name ids (no defensive suffix; poses are nouns, actions are gerunds, so they don't collide). Soul-.md only for rare bespoke poses." ;
+    rdfs:subClassOf git-lex:Thing .
+
+pan:Node a owl:Class ;
+    rdfs:label "Node" ;
+    rdfs:comment "Abstract root entity for the Pan media store; sits under subtexture:Thing." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:id ],
+        subtexture:Thing .
+
 subtexture:Thing a owl:Class ;
     rdfs:label "Thing" ;
     rdfs:comment "Universal root entity with its own identity and lifetime, independent of any file or store." ;
@@ -3548,19 +3765,6 @@ subtexture:Thing a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty subtexture:updatedDate ] .
-
-copia:Pose a owl:Class ;
-    rdfs:label "Pose" ;
-    rdfs:comment "A specific, nameable body position (supine, s-curve, lotus) — the refinement WITHIN an Action, not the activity itself. Context-free: the Pose does not know its Actions (the opinion lives on the Action via suggestsPose). Bare natural-name ids (no defensive suffix; poses are nouns, actions are gerunds, so they don't collide). Soul-.md only for rare bespoke poses." ;
-    rdfs:subClassOf git-lex:Thing .
-
-pan:Node a owl:Class ;
-    rdfs:label "Node" ;
-    rdfs:comment "Abstract root entity for the Pan media store; sits under subtexture:Thing." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:id ],
-        subtexture:Thing .
 
 git-lex:Thing a owl:Class ;
     rdfs:label "Thing" ;

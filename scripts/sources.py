@@ -20,6 +20,7 @@ SOURCES = [
     ("copia",   "git-lex-kit-copia", "ontology/copia/copia.ttl"),
     ("ravel",   "git-lex-kit-ravel", "ontology/ravel/ravel.ttl"),
     ("pan",     "git-lex-kit-pan",  "ontology/pan/pan.ttl"),
+    ("horae",   "horae2",           "ontology/horae.ttl"),
 ]
 
 def source_paths():
