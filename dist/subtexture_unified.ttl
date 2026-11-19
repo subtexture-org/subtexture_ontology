@@ -385,12 +385,24 @@ copia:writing a copia:Action ;
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.21.0" .
+    owl:versionInfo "0.22.0" .
+
+git-lex:CurrentGraph a owl:Class ;
+    rdfs:label "CurrentGraph" ;
+    rdfs:comment "The named graph holding the repository's current live statements (`NamedGraph/now`), included in the store's default query view." ;
+    rdfs:subClassOf git-lex:NamedGraph,
+        subtexture:DefaultGraph .
 
 git-lex:LexHistoryGraph a owl:Class ;
     rdfs:label "LexHistoryGraph" ;
-    rdfs:comment "The one graph: a repo's statement history as a named graph — base facts alongside the SpoEvents that record their lifecycle. 'Now' is a view derived from it (see git-lex:SpoEvent). Each repo's store holds exactly one, named https://repolex.ai/git-lex/LexHistoryGraph (a per-store singleton — no instance segment needed). Distinct by name from the retired legacy history graph. Event ordering within the graph follows git2:ordinalDerived." ;
+    rdfs:comment "The repository's statement history named graph — base facts alongside the SpoEvents that record their lifecycle (`NamedGraph/now` is the current view derived from it). Event ordering within the graph follows git2:ordinalDerived." ;
     rdfs:subClassOf git-lex:NamedGraph .
+
+git-lex:OntologyGraph a owl:Class ;
+    rdfs:label "OntologyGraph" ;
+    rdfs:comment "The named graph holding the repository's merged kit ontologies (`NamedGraph/repo-ontology`); query rewriters read it as written." ;
+    rdfs:subClassOf git-lex:NamedGraph,
+        subtexture:OntologyGraph .
 
 git-lex:agentEmail a owl:DatatypeProperty ;
     rdfs:label "agentEmail" ;
@@ -887,6 +899,13 @@ git-lex:parameter a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     owl:equivalentProperty subtexture:parameter .
 
+git-lex:readableBy a owl:ObjectProperty ;
+    rdfs:label "readableBy" ;
+    rdfs:comment "A Soul or squad Thing permitted to read this named graph when visibility is 'shared'; multi-valued." ;
+    rdfs:domain git-lex:NamedGraph ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:readableBy .
+
 git-lex:retractedIn a owl:ObjectProperty ;
     rdfs:label "retracted in" ;
     rdfs:comment "The commit in which this statement left the graph. Nothing is deleted (events are append-only); this event records that the statement is no longer asserted as of this commit." ;
@@ -902,7 +921,7 @@ git-lex:version a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.30" .
+    owl:versionInfo "0.4.31" .
 
 pan:AudioSet a owl:Class ;
     rdfs:label "AudioSet" ;
@@ -973,11 +992,6 @@ pan:Label a owl:Class ;
             owl:cardinality 1 ;
             owl:onProperty pan:score ],
         pan:Node .
-
-pan:NamedGraph a owl:Class ;
-    rdfs:label "NamedGraph" ;
-    rdfs:comment "The named graph every Pan fact is written into: <pan/NamedGraph/pan>, the same in every store. Written by pand; never authored." ;
-    rdfs:subClassOf subtexture:NamedGraph .
 
 pan:TextLine a owl:Class ;
     rdfs:label "Text line" ;
@@ -1066,6 +1080,13 @@ pan:provider a owl:DatatypeProperty ;
     rdfs:comment "Where the model ran (salad, phala, mac), as the server reported it. Data; never part of the index name." ;
     rdfs:domain pan:Node ;
     rdfs:range xsd:string .
+
+pan:readableBy a owl:ObjectProperty ;
+    rdfs:label "readableBy" ;
+    rdfs:comment "A Soul or squad Thing permitted to read this Pan named graph when visibility is 'shared'; multi-valued." ;
+    rdfs:domain pan:NamedGraph ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:readableBy .
 
 pan:regionData a owl:ObjectProperty ;
     rdfs:label "region data" ;
@@ -1178,12 +1199,19 @@ pan:vectorData a owl:ObjectProperty ;
 <https://repolex.ai/ontology/ravel> a owl:Ontology ;
     rdfs:label "Ravel ontology" ;
     rdfs:comment "Transcript-graph vocabulary: conversational turns and the reader-annotation layer over them. Graph-only — no authored documents." ;
-    owl:versionInfo "0.8.0" .
+    owl:versionInfo "0.9.0" .
 
-ravel:NamedGraph a owl:Class ;
-    rdfs:label "NamedGraph" ;
-    rdfs:comment "One named graph in a soul's ravel store, one per transcript plus memory-v1; no node carries this type yet, so match graphs with GRAPH ?g and not by type." ;
-    rdfs:subClassOf subtexture:NamedGraph .
+ravel:MemoryGraph a owl:Class ;
+    rdfs:label "MemoryGraph" ;
+    rdfs:comment "A named graph holding a soul's OptMem memory tree and links to source turns, included in the store's default query view." ;
+    rdfs:subClassOf ravel:NamedGraph,
+        subtexture:DefaultGraph .
+
+ravel:TranscriptGraph a owl:Class ;
+    rdfs:label "TranscriptGraph" ;
+    rdfs:comment "A named graph holding the turns of one conversation transcript, included in the store's default query view." ;
+    rdfs:subClassOf ravel:NamedGraph,
+        subtexture:DefaultGraph .
 
 ravel:atTurn a owl:ObjectProperty ;
     rdfs:label "atTurn" ;
@@ -1282,6 +1310,13 @@ ravel:parentTurn a owl:ObjectProperty ;
     rdfs:comment "The turn this one replies to — the reply-to spine. Absent at a conversation root or compaction break." ;
     rdfs:domain ravel:Turn ;
     rdfs:range ravel:Turn .
+
+ravel:readableBy a owl:ObjectProperty ;
+    rdfs:label "readableBy" ;
+    rdfs:comment "A Soul or squad Thing permitted to read this ravel named graph when visibility is 'shared'; multi-valued." ;
+    rdfs:domain ravel:NamedGraph ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:readableBy .
 
 ravel:readerName a owl:DatatypeProperty ;
     rdfs:label "readerName" ;
@@ -1488,7 +1523,7 @@ soul:visualSignature a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/subtexture> a owl:Ontology ;
     rdfs:label "Subtexture Base Ontology" ;
     rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
-    owl:versionInfo "0.5.0" .
+    owl:versionInfo "0.6.0" .
 
 copia:AffordanceValue a rdfs:Datatype ;
     owl:oneOf ( "wearable" "holdable" "prop" ) .
@@ -2009,12 +2044,6 @@ git-lex:File a owl:Class ;
     rdfs:label "File" ;
     rdfs:comment "A file at a repo-relative path, through time. Its id IS the path, so a File node is an address, not a lifetime: content changes, deletions, and later unrelated files at the same path are all states of the address, recorded in history. IRI: git-lex/File/<path>. File-plane facts live here: prose links (wikilinks follow paths, by the path law) and free-form fm: frontmatter keys. Facts about the Thing a file expresses live on the Thing node instead (see fileId). Superseded git-lex:Document at the re-anchor release (Document retired with the train)." .
 
-git-lex:NamedGraph a owl:Class ;
-    rdfs:label "NamedGraph" ;
-    rdfs:comment "A named graph git-lex maintains in a repo's knowledge base. Instance IRIs are derived under the git-lex application slug and typed against this class in the default graph for zero-knowledge discovery. Note the two-resources distinction: the NamedGraph OBJECT (this IRI) is the queryable thing that describes the graph; the graph it names is carried via sd:name. Anchored to the W3C SPARQL Service Description sd:NamedGraph — the one external supertype git-lex adopts, because it is a real standard class, not an invented layer." ;
-    rdfs:subClassOf sd:NamedGraph,
-        subtexture:NamedGraph .
-
 git-lex:Note a owl:Class ;
     rdfs:label "Note" ;
     rdfs:comment "The universal structured note: a scratchpad, capture, or thinking document with title, description, cues, tags, and links. Kit-specific notes (soul:Note, copia:Note, squad:Note) subclass this." ;
@@ -2069,6 +2098,13 @@ git-lex:kitManaged a owl:DatatypeProperty ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:boolean .
 
+git-lex:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:comment "The Soul or entity that owns this named graph; maintained by git-lex in the unnamed graph." ;
+    rdfs:domain git-lex:NamedGraph ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:owner .
+
 git-lex:sparql a owl:DatatypeProperty ;
     rdfs:label "sparql" ;
     rdfs:comment "DERIVED from the first fenced code block in the body at save — write the query in the body fence, do not hand-edit here." ;
@@ -2095,6 +2131,13 @@ git-lex:updatedDate a owl:DatatypeProperty ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:dateTime ;
     owl:equivalentProperty subtexture:updatedDate .
+
+git-lex:visibility a owl:DatatypeProperty ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Access policy for this named graph: 'private' (default when omitted), 'shared', or 'public'." ;
+    rdfs:domain git-lex:NamedGraph ;
+    rdfs:range subtexture:VisibilityValue ;
+    owl:equivalentProperty subtexture:visibility .
 
 pan:RatingValue a rdfs:Datatype ;
     owl:onDatatype xsd:integer ;
@@ -2329,6 +2372,13 @@ pan:overlayPath a owl:DatatypeProperty ;
     rdfs:domain pan:Pose ;
     rdfs:range xsd:string .
 
+pan:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:comment "The Soul or entity that owns this Pan named graph; always permitted access." ;
+    rdfs:domain pan:NamedGraph ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:owner .
+
 pan:polygon a owl:DatatypeProperty ;
     rdfs:label "polygon" ;
     rdfs:comment "Outline as 'x,y;x,y;…' in pixel coordinates." ;
@@ -2421,8 +2471,29 @@ pan:thumbnail a owl:ObjectProperty ;
     rdfs:domain pan:Media ;
     rdfs:range pan:Thumbnail .
 
+pan:visibility a owl:DatatypeProperty ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Access policy for this Pan named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'." ;
+    rdfs:domain pan:NamedGraph ;
+    rdfs:range subtexture:VisibilityValue ;
+    owl:equivalentProperty subtexture:visibility .
+
 ravel:TextOriginValue a rdfs:Datatype ;
     owl:oneOf ( "authored" "tool_result" ) .
+
+ravel:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:comment "The Soul or entity that owns this ravel named graph; always permitted access." ;
+    rdfs:domain ravel:NamedGraph ;
+    rdfs:range subtexture:Thing ;
+    owl:equivalentProperty subtexture:owner .
+
+ravel:visibility a owl:DatatypeProperty ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Access policy for this ravel named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'." ;
+    rdfs:domain ravel:NamedGraph ;
+    rdfs:range subtexture:VisibilityValue ;
+    owl:equivalentProperty subtexture:visibility .
 
 soul:CategoryValue a rdfs:Datatype ;
     owl:oneOf ( "fact" "preference" "skill" "observation" "lesson" "reference" "decision" ) .
@@ -2483,6 +2554,11 @@ soul:username a owl:DatatypeProperty ;
     rdfs:comment "Canonical one-word lowercase handle (a-z and 0-9 only, no hyphens, dots, or slashes, e.g. '4m41th34', 's3lk13', 'tr1pl3x') matching the repo folder." ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
+
+subtexture:OntologyGraph a owl:Class ;
+    rdfs:label "Ontology graph" ;
+    rdfs:comment "A named graph holding T-box ontology statements rather than A-box store data; query rewriters read it as written." ;
+    rdfs:subClassOf subtexture:NamedGraph .
 
 subtexture:cue a owl:DatatypeProperty ;
     rdfs:label "cue" ;
@@ -2845,6 +2921,18 @@ pan:MediaSet a owl:Class ;
         pan:Node,
         subtexture:Set .
 
+pan:NamedGraph a owl:Class ;
+    rdfs:label "NamedGraph" ;
+    rdfs:comment "The named graph every Pan fact is written into (`<pan/NamedGraph/pan>`), described in the store's unnamed graph and included in the default query view. Written by pand; never authored." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:owner ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:visibility ],
+        subtexture:DefaultGraph,
+        subtexture:NamedGraph .
+
 pan:ScoreValue a rdfs:Datatype ;
     owl:onDatatype xsd:decimal ;
     owl:withRestrictions ( [ xsd:minInclusive 0 ] [ xsd:maxInclusive 100 ] ) .
@@ -2896,11 +2984,6 @@ soul:Foundation a owl:Class ;
             owl:onProperty soul:foundationId ],
         git-lex:Thing .
 
-subtexture:NamedGraph a owl:Class ;
-    rdfs:label "NamedGraph" ;
-    rdfs:comment "A named graph descriptor resource in a Subtexture store, anchored to W3C sd:NamedGraph." ;
-    rdfs:subClassOf sd:NamedGraph .
-
 subtexture:createdDate a owl:DatatypeProperty ;
     rdfs:label "createdDate" ;
     rdfs:comment "When this Thing was first created, ISO-8601 dateTime with offset; do not write a bare date." ;
@@ -2917,6 +3000,12 @@ subtexture:id a owl:ObjectProperty ;
     rdfs:label "id" ;
     rdfs:comment "Which Thing this node IS, written <namespace/Class/identifier>; never write a bare token." ;
     rdfs:domain subtexture:Thing ;
+    rdfs:range subtexture:Thing .
+
+subtexture:readableBy a owl:ObjectProperty ;
+    rdfs:label "readableBy" ;
+    rdfs:comment "A Soul or squad Thing permitted to read this named graph when visibility is 'shared'; multi-valued." ;
+    rdfs:domain subtexture:NamedGraph ;
     rdfs:range subtexture:Thing .
 
 subtexture:sparql a owl:DatatypeProperty ;
@@ -2992,11 +3081,31 @@ soul:Memory a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true .
 
+subtexture:DefaultGraph a owl:Class ;
+    rdfs:label "Default graph" ;
+    rdfs:comment "A named graph included in the store's default view for queries with no GRAPH clause." ;
+    rdfs:subClassOf subtexture:NamedGraph .
+
+subtexture:VisibilityValue a rdfs:Datatype ;
+    owl:oneOf ( "private" "shared" "public" ) .
+
+subtexture:owner a owl:ObjectProperty ;
+    rdfs:label "owner" ;
+    rdfs:comment "The Soul or entity that owns this named graph; always permitted access." ;
+    rdfs:domain subtexture:NamedGraph ;
+    rdfs:range subtexture:Thing .
+
 subtexture:relatedToId a owl:ObjectProperty ;
     rdfs:label "relatedToId" ;
     rdfs:comment "Another Thing this one relates to, written <namespace/Class/identifier>; do not repeat the key." ;
     rdfs:domain subtexture:Thing ;
     rdfs:range subtexture:Thing .
+
+subtexture:visibility a owl:DatatypeProperty ;
+    rdfs:label "visibility" ;
+    rdfs:comment "Access policy for this named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'." ;
+    rdfs:domain subtexture:NamedGraph ;
+    rdfs:range subtexture:VisibilityValue .
 
 copia:Dream a owl:Class ;
     rdfs:label "Dream" ;
@@ -3034,6 +3143,17 @@ pan:RegionData a owl:Class ;
             owl:maxCardinality 1 ;
             owl:onProperty pan:requestPolygonVerts ],
         pan:Enrichment .
+
+ravel:NamedGraph a owl:Class ;
+    rdfs:label "NamedGraph" ;
+    rdfs:comment "A named graph in a soul's ravel store, described in the store's unnamed graph with the graph's own IRI as subject." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty ravel:owner ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty ravel:visibility ],
+        subtexture:NamedGraph .
 
 soul:Skill a owl:Class ;
     rdfs:label "Skill" ;
@@ -3078,6 +3198,18 @@ Not in the body. The Being goes in relatedToId, in angle brackets: <copia/Being/
 The hour, weather or mood this look is for, if it has one. A garment that only makes sense at the waterline should say so.
 """ ;
     git-lex:foldered true .
+
+git-lex:NamedGraph a owl:Class ;
+    rdfs:label "NamedGraph" ;
+    rdfs:comment "A named graph git-lex maintains in a repo's Oxigraph store (`https://repolex.ai/{squad}/{user}/git-lex/NamedGraph/{id}`). Described in the store's unnamed graph using the graph's own IRI as the subject (no sd:name indirection)." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:owner ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:visibility ],
+        sd:NamedGraph,
+        subtexture:NamedGraph .
 
 git:Blob a owl:Class ;
     rdfs:label "Blob" ;
@@ -3150,6 +3282,17 @@ ravel:Memory a owl:Class ;
     rdfs:label "Memory" ;
     rdfs:comment "One line of a soul's OptMem memory: a note (level 0), or the merge of an aligned block of 2^k notes (level k), linked to its two halves." ;
     rdfs:subClassOf subtexture:Thing .
+
+subtexture:NamedGraph a owl:Class ;
+    rdfs:label "NamedGraph" ;
+    rdfs:comment "A named graph descriptor in a Subtexture Oxigraph store's unnamed graph; its subject IRI IS the named graph IRI." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty subtexture:owner ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty subtexture:visibility ],
+        sd:NamedGraph .
 
 copia:Being a owl:Class ;
     rdfs:label "Being" ;
@@ -3372,6 +3515,11 @@ pan:Media a owl:Class ;
             owl:onProperty pan:isRejected ],
         pan:Node .
 
+pan:Image a owl:Class ;
+    rdfs:label "Image" ;
+    rdfs:comment "Media whose bytes are a raster image. Region and pose enrichment are facts about pixels and are declared on Image, not Media." ;
+    rdfs:subClassOf pan:Media .
+
 subtexture:Thing a owl:Class ;
     rdfs:label "Thing" ;
     rdfs:comment "Universal root entity with its own identity and lifetime, independent of any file or store." ;
@@ -3393,11 +3541,6 @@ subtexture:Thing a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty subtexture:updatedDate ] .
-
-pan:Image a owl:Class ;
-    rdfs:label "Image" ;
-    rdfs:comment "Media whose bytes are a raster image. Region and pose enrichment are facts about pixels and are declared on Image, not Media." ;
-    rdfs:subClassOf pan:Media .
 
 copia:Pose a owl:Class ;
     rdfs:label "Pose" ;

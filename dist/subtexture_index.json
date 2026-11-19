@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-19T03:15:06-08:00",
+ "generated": "2026-11-19T05:30:49-08:00",
  "generator": "subtexture_ontology/scripts/build_unified.py",
  "sources": [
   {
@@ -7,18 +7,18 @@
    "kit": "subtexture",
    "path": "ontology/subtexture.ttl",
    "ontology": "https://repolex.ai/ontology/subtexture",
-   "version": "0.5.0",
-   "commit": "91b1a65",
-   "triples": 102
+   "version": "0.6.0",
+   "commit": "33b19d8",
+   "triples": 141
   },
   {
    "name": "git-lex",
    "kit": "git-lex-kit-base",
    "path": "ontology/git-lex/git-lex.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/",
-   "version": "0.21.0",
-   "commit": "ddb5830",
-   "triples": 214
+   "version": "0.22.0",
+   "commit": "752690a",
+   "triples": 250
   },
   {
    "name": "fm",
@@ -26,7 +26,7 @@
    "path": "ontology/git-lex/fm/fm.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/fm/",
    "version": "0.1.0",
-   "commit": "ddb5830",
+   "commit": "752690a",
    "triples": 4
   },
   {
@@ -35,7 +35,7 @@
    "path": "ontology/git-lex/md/md.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/md",
    "version": "0.2",
-   "commit": "ddb5830",
+   "commit": "752690a",
    "triples": 21
   },
   {
@@ -44,7 +44,7 @@
    "path": "ontology/git-lex/git/git.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/git/",
    "version": "0.3.0",
-   "commit": "ddb5830",
+   "commit": "752690a",
    "triples": 158
   },
   {
@@ -53,7 +53,7 @@
    "path": "ontology/git-lex/git2/git2.ttl",
    "ontology": "https://repolex.ai/ontology/git-lex/git2/",
    "version": "0.3.0",
-   "commit": "ddb5830",
+   "commit": "752690a",
    "triples": 205
   },
   {
@@ -79,18 +79,18 @@
    "kit": "git-lex-kit-ravel",
    "path": "ontology/ravel/ravel.ttl",
    "ontology": "https://repolex.ai/ontology/ravel",
-   "version": "0.8.0",
-   "commit": "7491509",
-   "triples": 147
+   "version": "0.9.0",
+   "commit": "1a08505",
+   "triples": 183
   },
   {
    "name": "pan",
    "kit": "git-lex-kit-pan",
    "path": "ontology/pan/pan.ttl",
    "ontology": "https://repolex.ai/ontology/pan",
-   "version": "0.4.30",
-   "commit": "1286611",
-   "triples": 1081
+   "version": "0.4.31",
+   "commit": "49005c5",
+   "triples": 1108
   }
  ],
  "prefixes": {
@@ -106,10 +106,10 @@
   "ravel": "https://repolex.ai/ontology/ravel/"
  },
  "counts": {
-  "triples": 3361,
-  "classes": 86,
-  "properties": 352,
-  "edges": 47
+  "triples": 3499,
+  "classes": 92,
+  "properties": 364,
+  "edges": 55
  },
  "classes": {
   "copia:Action": {
@@ -149,8 +149,8 @@
    "comment": "An agent or character in the world. Carries visual and prose identity defaults.",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing",
-    "copia:Depictable"
+    "copia:Depictable",
+    "git-lex:Thing"
    ],
    "foldered": true,
    "thing": true,
@@ -245,7 +245,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:lookSubstrate",
+     "onProperty": "copia:lookTechnicalScore",
      "maxCardinality": 1
     },
     {
@@ -253,16 +253,15 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "git-lex:relatedToId",
-     "minQualifiedCardinality": 1,
-     "onClass": "pan:Image"
-    },
-    {
-     "onProperty": "copia:lookTechnicallySound",
+     "onProperty": "copia:lookBeingMatchScore",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookFeelsLikeBeing",
+     "onProperty": "copia:lookAnatomyReject",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:lookTechnicallySound",
      "maxCardinality": 1
     },
     {
@@ -274,19 +273,20 @@
      "maxCardinality": 1
     },
     {
+     "onProperty": "git-lex:relatedToId",
+     "minQualifiedCardinality": 1,
+     "onClass": "pan:Image"
+    },
+    {
+     "onProperty": "copia:lookFeelsLikeBeing",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "copia:lookStandout",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:lookTechnicalScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookBeingMatchScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:lookAnatomyReject",
+     "onProperty": "copia:lookSubstrate",
      "maxCardinality": 1
     }
    ],
@@ -312,8 +312,8 @@
    "comment": "A thing. Its look is its description; affordance says how it appears in a scene (wearable/holdable/prop).",
    "authoringGuidance": "",
    "subClassOf": [
-    "git-lex:Thing",
-    "copia:Depictable"
+    "copia:Depictable",
+    "git-lex:Thing"
    ],
    "foldered": true,
    "thing": true,
@@ -348,147 +348,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "copia:sceneLocation",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:genSteps",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sessionId",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:chevronString",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:aestheticTechnical",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sharedBy",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:pixelSourceMomentId",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "copia:earthDay",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:genModel",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:renderRequestDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneGaze",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneEnergy",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:ernieImageAesScore",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:gitBranch",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:familiar",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:renderRequest",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:caption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:human",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:seed",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:aestheticAppeal",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneMedium",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneExpression",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:origin",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sharedAt",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:height",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:scenePosture",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:momentId",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "copia:renderTimestamp",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:qwen35vl9bCaption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:promptFragment",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneStyle",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sourceLines",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:qwenvl8bCaption",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneCamera",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:pose",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:sceneFraming",
      "maxCardinality": 1
     },
     {
@@ -496,27 +356,15 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sceneNarrative",
+     "onProperty": "copia:renderTimestamp",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:renderPrompt",
+     "onProperty": "copia:pixelSourceMomentId",
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:sceneMood",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:action",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:promptModel",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "copia:private",
+     "onProperty": "copia:sessionId",
      "maxCardinality": 1
     },
     {
@@ -524,11 +372,163 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "copia:width",
+     "onProperty": "copia:ernieImageAesScore",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneLocation",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sharedBy",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sharedAt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sourceLines",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneEnergy",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderPrompt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:aestheticTechnical",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:caption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:promptModel",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:action",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:height",
      "maxCardinality": 1
     },
     {
      "onProperty": "copia:soulDay",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneNarrative",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:genSteps",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:qwenvl8bCaption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:origin",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneMedium",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:genModel",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:familiar",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:aestheticAppeal",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:width",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:pose",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneMood",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:momentId",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "copia:scenePosture",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:private",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderRequestDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneCamera",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneGaze",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneExpression",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneFraming",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:qwen35vl9bCaption",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:sceneStyle",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:promptFragment",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:chevronString",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:human",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:renderRequest",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:seed",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "copia:gitBranch",
      "maxCardinality": 1
     }
    ],
@@ -693,8 +693,8 @@
    "comment": "A saved read-only SPARQL 1.1 query in Copia/Query/<id>.md — single-store or federated across Copia and Pan via Syrinx SERVICE blocks.",
    "authoringGuidance": "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; declare each parameter in parameter as name[:kind][=default] and use it in the query as ?name.",
    "subClassOf": [
-    "git-lex:Thing",
-    "git-lex:Query"
+    "git-lex:Query",
+    "git-lex:Thing"
    ],
    "foldered": true,
    "thing": true,
@@ -745,8 +745,8 @@
     },
     {
      "onProperty": "git-lex:relatedToId",
-     "minQualifiedCardinality": 1,
-     "onClass": "copia:Being"
+     "qualifiedCardinality": 1,
+     "onClass": "copia:Scenario"
     },
     {
      "onProperty": "git-lex:relatedToId",
@@ -755,8 +755,8 @@
     },
     {
      "onProperty": "git-lex:relatedToId",
-     "qualifiedCardinality": 1,
-     "onClass": "copia:Scenario"
+     "minQualifiedCardinality": 1,
+     "onClass": "copia:Being"
     }
    ],
    "properties": [],
@@ -770,8 +770,8 @@
    "comment": "An UNORDERED group of Moments (a showcase, a study, a themed set). Members have no required order. Authored like Place/Item/Being/Outfit — Copia/Set/<setId>.md, body is the description. Renamed from copia:Bag at v0.16 (1ux's call) — the prior rdf:Bag superclass was symbolic-only and dropped with the rename.",
    "authoringGuidance": "",
    "subClassOf": [
-    "subtexture:Set",
-    "git-lex:Thing"
+    "git-lex:Thing",
+    "subtexture:Set"
    ],
    "foldered": true,
    "thing": true,
@@ -832,6 +832,23 @@
    ],
    "members": []
   },
+  "git-lex:CurrentGraph": {
+   "iri": "https://repolex.ai/ontology/git-lex/CurrentGraph",
+   "kit": "git-lex",
+   "name": "CurrentGraph",
+   "label": "CurrentGraph",
+   "comment": "The named graph holding the repository's current live statements (`NamedGraph/now`), included in the store's default query view.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "git-lex:NamedGraph",
+    "subtexture:DefaultGraph"
+   ],
+   "foldered": false,
+   "thing": false,
+   "restrictions": [],
+   "properties": [],
+   "members": []
+  },
   "git-lex:File": {
    "iri": "https://repolex.ai/ontology/git-lex/File",
    "kit": "git-lex",
@@ -851,7 +868,7 @@
    "kit": "git-lex",
    "name": "LexHistoryGraph",
    "label": "LexHistoryGraph",
-   "comment": "The one graph: a repo's statement history as a named graph — base facts alongside the SpoEvents that record their lifecycle. 'Now' is a view derived from it (see git-lex:SpoEvent). Each repo's store holds exactly one, named https://repolex.ai/git-lex/LexHistoryGraph (a per-store singleton — no instance segment needed). Distinct by name from the retired legacy history graph. Event ordering within the graph follows git2:ordinalDerived.",
+   "comment": "The repository's statement history named graph — base facts alongside the SpoEvents that record their lifecycle (`NamedGraph/now` is the current view derived from it). Event ordering within the graph follows git2:ordinalDerived.",
    "authoringGuidance": "",
    "subClassOf": [
     "git-lex:NamedGraph"
@@ -867,7 +884,7 @@
    "kit": "git-lex",
    "name": "NamedGraph",
    "label": "NamedGraph",
-   "comment": "A named graph git-lex maintains in a repo's knowledge base. Instance IRIs are derived under the git-lex application slug and typed against this class in the default graph for zero-knowledge discovery. Note the two-resources distinction: the NamedGraph OBJECT (this IRI) is the queryable thing that describes the graph; the graph it names is carried via sd:name. Anchored to the W3C SPARQL Service Description sd:NamedGraph — the one external supertype git-lex adopts, because it is a real standard class, not an invented layer.",
+   "comment": "A named graph git-lex maintains in a repo's Oxigraph store (`https://repolex.ai/{squad}/{user}/git-lex/NamedGraph/{id}`). Described in the store's unnamed graph using the graph's own IRI as the subject (no sd:name indirection).",
    "authoringGuidance": "",
    "subClassOf": [
     "sd:NamedGraph",
@@ -875,8 +892,21 @@
    ],
    "foldered": false,
    "thing": false,
-   "restrictions": [],
-   "properties": [],
+   "restrictions": [
+    {
+     "onProperty": "git-lex:visibility",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:owner",
+     "maxCardinality": 1
+    }
+   ],
+   "properties": [
+    "git-lex:owner",
+    "git-lex:readableBy",
+    "git-lex:visibility"
+   ],
    "members": []
   },
   "git-lex:Note": {
@@ -891,6 +921,23 @@
    ],
    "foldered": true,
    "thing": true,
+   "restrictions": [],
+   "properties": [],
+   "members": []
+  },
+  "git-lex:OntologyGraph": {
+   "iri": "https://repolex.ai/ontology/git-lex/OntologyGraph",
+   "kit": "git-lex",
+   "name": "OntologyGraph",
+   "label": "OntologyGraph",
+   "comment": "The named graph holding the repository's merged kit ontologies (`NamedGraph/repo-ontology`); query rewriters read it as written.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "git-lex:NamedGraph",
+    "subtexture:OntologyGraph"
+   ],
+   "foldered": false,
+   "thing": false,
    "restrictions": [],
    "properties": [],
    "members": []
@@ -991,7 +1038,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "git-lex:createdDate",
+     "onProperty": "git-lex:description",
      "maxCardinality": 1
     },
     {
@@ -999,19 +1046,7 @@
      "cardinality": 1
     },
     {
-     "onProperty": "git-lex:kitManaged",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:description",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:title",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "git-lex:abstract",
+     "onProperty": "git-lex:updatedDate",
      "maxCardinality": 1
     },
     {
@@ -1019,7 +1054,19 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "git-lex:updatedDate",
+     "onProperty": "git-lex:createdDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:abstract",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:title",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "git-lex:kitManaged",
      "maxCardinality": 1
     }
    ],
@@ -1410,11 +1457,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:isUtility",
-     "maxCardinality": 1
+     "onProperty": "pan:model",
+     "cardinality": 1
     },
     {
-     "onProperty": "pan:model",
+     "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
@@ -1422,11 +1469,11 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:id",
-     "cardinality": 1
+     "onProperty": "pan:isUtility",
+     "maxCardinality": 1
     },
     {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:id",
      "cardinality": 1
     }
    ],
@@ -1466,11 +1513,15 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
      "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
@@ -1479,10 +1530,6 @@
     },
     {
      "onProperty": "pan:text",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:id",
      "cardinality": 1
     }
    ],
@@ -1503,23 +1550,15 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:depthMapPath",
-     "cardinality": 1
-    },
-    {
      "onProperty": "pan:depthMax",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:depthMin",
-     "cardinality": 1
+     "onProperty": "pan:width",
+     "maxCardinality": 1
     },
     {
-     "onProperty": "pan:id",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:model",
+     "onProperty": "pan:depthMapPath",
      "cardinality": 1
     },
     {
@@ -1527,12 +1566,20 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:width",
-     "maxCardinality": 1
+     "onProperty": "pan:depthMin",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
     }
    ],
    "properties": [
@@ -1556,11 +1603,15 @@
    "thing": true,
    "restrictions": [
     {
+     "onProperty": "pan:dim",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:model",
      "cardinality": 1
     },
     {
@@ -1568,11 +1619,7 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:dim",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:model",
+     "onProperty": "pan:id",
      "cardinality": 1
     }
    ],
@@ -1593,19 +1640,19 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:model",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:path",
-     "cardinality": 1
+     "onProperty": "pan:modelReplyPath",
+     "maxCardinality": 1
     },
     {
      "onProperty": "pan:id",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:modelReplyPath",
+     "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:modelRevision",
      "maxCardinality": 1
     },
     {
@@ -1613,11 +1660,11 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:modelRevision",
-     "maxCardinality": 1
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
     },
     {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:path",
      "cardinality": 1
     }
    ],
@@ -1643,27 +1690,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:model",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:vectorPath",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:bbox",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:headPose",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "pan:score",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:dim",
+     "onProperty": "pan:vectorPath",
      "cardinality": 1
     },
     {
@@ -1675,8 +1706,24 @@
      "cardinality": 1
     },
     {
+     "onProperty": "pan:bbox",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
      "onProperty": "pan:id",
      "cardinality": 1
+    },
+    {
+     "onProperty": "pan:dim",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:headPose",
+     "maxCardinality": 1
     }
    ],
    "properties": [
@@ -1760,19 +1807,15 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:primaryGraph",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:id",
+     "onProperty": "pan:listenPort",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:sourceFormat",
-     "maxCardinality": 1
+     "onProperty": "pan:instanceMode",
+     "cardinality": 1
     },
     {
-     "onProperty": "pan:listenPort",
+     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
@@ -1780,12 +1823,16 @@
      "maxCardinality": 1
     },
     {
+     "onProperty": "pan:sourceFormat",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "pan:fsRoot",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:instanceMode",
-     "cardinality": 1
+     "onProperty": "pan:primaryGraph",
+     "maxCardinality": 1
     }
    ],
    "properties": [
@@ -1812,7 +1859,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:score",
+     "onProperty": "pan:producedDate",
      "cardinality": 1
     },
     {
@@ -1820,15 +1867,15 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:producedDate",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:model",
+     "onProperty": "pan:score",
      "cardinality": 1
     },
     {
      "onProperty": "pan:descriptor",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:model",
      "cardinality": 1
     }
    ],
@@ -1849,11 +1896,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:imageAestheticScore",
+     "onProperty": "pan:imageTechnicalCritique",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:imageAnatomyScore",
+     "onProperty": "pan:width",
      "maxCardinality": 1
     },
     {
@@ -1861,8 +1908,64 @@
      "cardinality": 1
     },
     {
+     "onProperty": "pan:isPicked",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:updatedDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:renderRequestDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:mediaCreatedDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:height",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:imageAnatomyScore",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:modelPromptPath",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "pan:createdDate",
      "cardinality": 1
+    },
+    {
+     "onProperty": "pan:imageAnatomyCritique",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:sourceFile",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:enrichmentCompleteDate",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:renderRequestInformation",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:renderPrompt",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:thumbnail",
+     "maxCardinality": 1
     },
     {
      "onProperty": "pan:isRejected",
@@ -1873,19 +1976,11 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:renderPrompt",
+     "onProperty": "pan:rating",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:isPicked",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:renderRequestDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:imageAnatomyCritique",
+     "onProperty": "pan:imageAestheticCritique",
      "maxCardinality": 1
     },
     {
@@ -1893,63 +1988,15 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:enrichmentCompleteDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:updatedDate",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "pan:mediaType",
      "cardinality": 1
     },
     {
+     "onProperty": "pan:imageAestheticScore",
+     "maxCardinality": 1
+    },
+    {
      "onProperty": "pan:imageSha256Hash",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:imageTechnicalCritique",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:modelPromptPath",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:sourceFile",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:height",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:width",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:renderRequestInformation",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:thumbnail",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:rating",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:mediaCreatedDate",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:id",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:imageAestheticCritique",
      "maxCardinality": 1
     }
    ],
@@ -1988,17 +2035,16 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:relatedToId",
-     "maxQualifiedCardinality": 1,
-     "onClass": "pan:Query"
+     "onProperty": "pan:createdDate",
+     "cardinality": 1
     },
     {
      "onProperty": "pan:updatedDate",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:createdDate",
-     "cardinality": 1
+     "onProperty": "pan:title",
+     "maxCardinality": 1
     },
     {
      "onProperty": "pan:id",
@@ -2009,8 +2055,9 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:title",
-     "maxCardinality": 1
+     "onProperty": "pan:relatedToId",
+     "maxQualifiedCardinality": 1,
+     "onClass": "pan:Query"
     }
    ],
    "properties": [],
@@ -2021,15 +2068,29 @@
    "kit": "pan",
    "name": "NamedGraph",
    "label": "NamedGraph",
-   "comment": "The named graph every Pan fact is written into: <pan/NamedGraph/pan>, the same in every store. Written by pand; never authored.",
+   "comment": "The named graph every Pan fact is written into (`<pan/NamedGraph/pan>`), described in the store's unnamed graph and included in the default query view. Written by pand; never authored.",
    "authoringGuidance": "",
    "subClassOf": [
+    "subtexture:DefaultGraph",
     "subtexture:NamedGraph"
    ],
    "foldered": false,
    "thing": false,
-   "restrictions": [],
-   "properties": [],
+   "restrictions": [
+    {
+     "onProperty": "pan:owner",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:visibility",
+     "maxCardinality": 1
+    }
+   ],
+   "properties": [
+    "pan:owner",
+    "pan:readableBy",
+    "pan:visibility"
+   ],
    "members": []
   },
   "pan:Node": {
@@ -2088,14 +2149,6 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:producedDate",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:keypoints",
-     "cardinality": 1
-    },
-    {
      "onProperty": "pan:id",
      "cardinality": 1
     },
@@ -2105,6 +2158,14 @@
     },
     {
      "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:producedDate",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:keypoints",
      "cardinality": 1
     }
    ],
@@ -2122,8 +2183,8 @@
    "comment": "One saved read-only SPARQL query over this store. A set that links it is a smart set. Not yet written by pand.",
    "authoringGuidance": "",
    "subClassOf": [
-    "subtexture:Query",
-    "pan:Node"
+    "pan:Node",
+    "subtexture:Query"
    ],
    "foldered": false,
    "thing": true,
@@ -2133,12 +2194,16 @@
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:description",
+     "onProperty": "pan:sparql",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:title",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:sparql",
-     "cardinality": 1
+     "onProperty": "pan:description",
+     "maxCardinality": 1
     },
     {
      "onProperty": "pan:createdDate",
@@ -2147,10 +2212,6 @@
     {
      "onProperty": "pan:id",
      "cardinality": 1
-    },
-    {
-     "onProperty": "pan:title",
-     "maxCardinality": 1
     }
    ],
    "properties": [
@@ -2172,11 +2233,23 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:score",
+     "onProperty": "pan:bbox",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:bbox",
+     "onProperty": "pan:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:maskPath",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "pan:model",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:polygon",
      "maxCardinality": 1
     },
     {
@@ -2188,20 +2261,8 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:maskPath",
+     "onProperty": "pan:score",
      "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:polygon",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "pan:id",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:model",
-     "cardinality": 1
     }
    ],
    "properties": [
@@ -2224,10 +2285,6 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:requestPolygonVerts",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "pan:requestNouns",
      "maxCardinality": 1
     },
@@ -2238,6 +2295,10 @@
     {
      "onProperty": "pan:count",
      "cardinality": 1
+    },
+    {
+     "onProperty": "pan:requestPolygonVerts",
+     "maxCardinality": 1
     }
    ],
    "properties": [
@@ -2262,11 +2323,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:mediaRoot",
+     "onProperty": "pan:id",
      "cardinality": 1
     },
     {
-     "onProperty": "pan:id",
+     "onProperty": "pan:mediaRoot",
      "cardinality": 1
     }
    ],
@@ -2289,15 +2350,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:score",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "pan:bbox",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:producedDate",
+     "onProperty": "pan:text",
      "cardinality": 1
     },
     {
@@ -2309,8 +2366,12 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:text",
+     "onProperty": "pan:producedDate",
      "cardinality": 1
+    },
+    {
+     "onProperty": "pan:score",
+     "maxCardinality": 1
     }
    ],
    "properties": [],
@@ -2330,15 +2391,7 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:id",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:producedDate",
-     "cardinality": 1
-    },
-    {
-     "onProperty": "pan:width",
+     "onProperty": "pan:height",
      "cardinality": 1
     },
     {
@@ -2346,7 +2399,15 @@
      "cardinality": 1
     },
     {
-     "onProperty": "pan:height",
+     "onProperty": "pan:width",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:id",
+     "cardinality": 1
+    },
+    {
+     "onProperty": "pan:producedDate",
      "cardinality": 1
     }
    ],
@@ -2367,11 +2428,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "pan:duration",
+     "onProperty": "pan:frameRate",
      "maxCardinality": 1
     },
     {
-     "onProperty": "pan:frameRate",
+     "onProperty": "pan:duration",
      "maxCardinality": 1
     }
    ],
@@ -2422,15 +2483,62 @@
    ],
    "members": []
   },
+  "ravel:MemoryGraph": {
+   "iri": "https://repolex.ai/ontology/ravel/MemoryGraph",
+   "kit": "ravel",
+   "name": "MemoryGraph",
+   "label": "MemoryGraph",
+   "comment": "A named graph holding a soul's OptMem memory tree and links to source turns, included in the store's default query view.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "ravel:NamedGraph",
+    "subtexture:DefaultGraph"
+   ],
+   "foldered": false,
+   "thing": false,
+   "restrictions": [],
+   "properties": [],
+   "members": []
+  },
   "ravel:NamedGraph": {
    "iri": "https://repolex.ai/ontology/ravel/NamedGraph",
    "kit": "ravel",
    "name": "NamedGraph",
    "label": "NamedGraph",
-   "comment": "One named graph in a soul's ravel store, one per transcript plus memory-v1; no node carries this type yet, so match graphs with GRAPH ?g and not by type.",
+   "comment": "A named graph in a soul's ravel store, described in the store's unnamed graph with the graph's own IRI as subject.",
    "authoringGuidance": "",
    "subClassOf": [
     "subtexture:NamedGraph"
+   ],
+   "foldered": false,
+   "thing": false,
+   "restrictions": [
+    {
+     "onProperty": "ravel:owner",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "ravel:visibility",
+     "maxCardinality": 1
+    }
+   ],
+   "properties": [
+    "ravel:owner",
+    "ravel:readableBy",
+    "ravel:visibility"
+   ],
+   "members": []
+  },
+  "ravel:TranscriptGraph": {
+   "iri": "https://repolex.ai/ontology/ravel/TranscriptGraph",
+   "kit": "ravel",
+   "name": "TranscriptGraph",
+   "label": "TranscriptGraph",
+   "comment": "A named graph holding the turns of one conversation transcript, included in the store's default query view.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "ravel:NamedGraph",
+    "subtexture:DefaultGraph"
    ],
    "foldered": false,
    "thing": false,
@@ -2526,11 +2634,11 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "soul:soulDay",
+     "onProperty": "soul:earthDate",
      "minCardinality": 1
     },
     {
-     "onProperty": "soul:earthDate",
+     "onProperty": "soul:soulDay",
      "minCardinality": 1
     }
    ],
@@ -2662,12 +2770,12 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "soul:soulId",
-     "cardinality": 1
-    },
-    {
      "onProperty": "soul:username",
      "maxCardinality": 1
+    },
+    {
+     "onProperty": "soul:soulId",
+     "cardinality": 1
     }
    ],
    "properties": [
@@ -2680,15 +2788,60 @@
    ],
    "members": []
   },
+  "subtexture:DefaultGraph": {
+   "iri": "https://repolex.ai/ontology/subtexture/DefaultGraph",
+   "kit": "subtexture",
+   "name": "DefaultGraph",
+   "label": "Default graph",
+   "comment": "A named graph included in the store's default view for queries with no GRAPH clause.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "subtexture:NamedGraph"
+   ],
+   "foldered": false,
+   "thing": false,
+   "restrictions": [],
+   "properties": [],
+   "members": []
+  },
   "subtexture:NamedGraph": {
    "iri": "https://repolex.ai/ontology/subtexture/NamedGraph",
    "kit": "subtexture",
    "name": "NamedGraph",
    "label": "NamedGraph",
-   "comment": "A named graph descriptor resource in a Subtexture store, anchored to W3C sd:NamedGraph.",
+   "comment": "A named graph descriptor in a Subtexture Oxigraph store's unnamed graph; its subject IRI IS the named graph IRI.",
    "authoringGuidance": "",
    "subClassOf": [
     "sd:NamedGraph"
+   ],
+   "foldered": false,
+   "thing": false,
+   "restrictions": [
+    {
+     "onProperty": "subtexture:owner",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "subtexture:visibility",
+     "maxCardinality": 1
+    }
+   ],
+   "properties": [
+    "subtexture:owner",
+    "subtexture:readableBy",
+    "subtexture:visibility"
+   ],
+   "members": []
+  },
+  "subtexture:OntologyGraph": {
+   "iri": "https://repolex.ai/ontology/subtexture/OntologyGraph",
+   "kit": "subtexture",
+   "name": "OntologyGraph",
+   "label": "Ontology graph",
+   "comment": "A named graph holding T-box ontology statements rather than A-box store data; query rewriters read it as written.",
+   "authoringGuidance": "",
+   "subClassOf": [
+    "subtexture:NamedGraph"
    ],
    "foldered": false,
    "thing": false,
@@ -2754,14 +2907,6 @@
    "thing": true,
    "restrictions": [
     {
-     "onProperty": "subtexture:title",
-     "maxCardinality": 1
-    },
-    {
-     "onProperty": "subtexture:abstract",
-     "maxCardinality": 1
-    },
-    {
      "onProperty": "subtexture:updatedDate",
      "maxCardinality": 1
     },
@@ -2771,6 +2916,14 @@
     },
     {
      "onProperty": "subtexture:id",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "subtexture:title",
+     "maxCardinality": 1
+    },
+    {
+     "onProperty": "subtexture:abstract",
      "maxCardinality": 1
     },
     {
@@ -3325,6 +3478,44 @@
    "subPropertyOf": [],
    "equivalentProperty": []
   },
+  "git-lex:owner": {
+   "iri": "https://repolex.ai/ontology/git-lex/owner",
+   "kit": "git-lex",
+   "name": "owner",
+   "kind": "object",
+   "label": "owner",
+   "comment": "The Soul or entity that owns this named graph; maintained by git-lex in the unnamed graph.",
+   "domain": [
+    "git-lex:NamedGraph"
+   ],
+   "range": [
+    "subtexture:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:owner"
+   ]
+  },
+  "git-lex:readableBy": {
+   "iri": "https://repolex.ai/ontology/git-lex/readableBy",
+   "kit": "git-lex",
+   "name": "readableBy",
+   "kind": "object",
+   "label": "readableBy",
+   "comment": "A Soul or squad Thing permitted to read this named graph when visibility is 'shared'; multi-valued.",
+   "domain": [
+    "git-lex:NamedGraph"
+   ],
+   "range": [
+    "subtexture:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:readableBy"
+   ]
+  },
   "git-lex:relatedToId": {
    "iri": "https://repolex.ai/ontology/git-lex/relatedToId",
    "kit": "git-lex",
@@ -3482,6 +3673,25 @@
    "subPropertyOf": [],
    "equivalentProperty": []
   },
+  "pan:owner": {
+   "iri": "https://repolex.ai/ontology/pan/owner",
+   "kit": "pan",
+   "name": "owner",
+   "kind": "object",
+   "label": "owner",
+   "comment": "The Soul or entity that owns this Pan named graph; always permitted access.",
+   "domain": [
+    "pan:NamedGraph"
+   ],
+   "range": [
+    "subtexture:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:owner"
+   ]
+  },
   "pan:poseData": {
    "iri": "https://repolex.ai/ontology/pan/poseData",
    "kit": "pan",
@@ -3498,6 +3708,25 @@
    "functional": false,
    "subPropertyOf": [],
    "equivalentProperty": []
+  },
+  "pan:readableBy": {
+   "iri": "https://repolex.ai/ontology/pan/readableBy",
+   "kit": "pan",
+   "name": "readableBy",
+   "kind": "object",
+   "label": "readableBy",
+   "comment": "A Soul or squad Thing permitted to read this Pan named graph when visibility is 'shared'; multi-valued.",
+   "domain": [
+    "pan:NamedGraph"
+   ],
+   "range": [
+    "subtexture:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:readableBy"
+   ]
   },
   "pan:regionData": {
    "iri": "https://repolex.ai/ontology/pan/regionData",
@@ -3601,6 +3830,25 @@
    "subPropertyOf": [],
    "equivalentProperty": []
   },
+  "ravel:owner": {
+   "iri": "https://repolex.ai/ontology/ravel/owner",
+   "kit": "ravel",
+   "name": "owner",
+   "kind": "object",
+   "label": "owner",
+   "comment": "The Soul or entity that owns this ravel named graph; always permitted access.",
+   "domain": [
+    "ravel:NamedGraph"
+   ],
+   "range": [
+    "subtexture:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:owner"
+   ]
+  },
   "ravel:parentTurn": {
    "iri": "https://repolex.ai/ontology/ravel/parentTurn",
    "kit": "ravel",
@@ -3617,6 +3865,25 @@
    "functional": false,
    "subPropertyOf": [],
    "equivalentProperty": []
+  },
+  "ravel:readableBy": {
+   "iri": "https://repolex.ai/ontology/ravel/readableBy",
+   "kit": "ravel",
+   "name": "readableBy",
+   "kind": "object",
+   "label": "readableBy",
+   "comment": "A Soul or squad Thing permitted to read this ravel named graph when visibility is 'shared'; multi-valued.",
+   "domain": [
+    "ravel:NamedGraph"
+   ],
+   "range": [
+    "subtexture:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:readableBy"
+   ]
   },
   "ravel:relatedToId": {
    "iri": "https://repolex.ai/ontology/ravel/relatedToId",
@@ -3668,6 +3935,48 @@
    "equivalentProperty": [
     "git-lex:id",
     "pan:id"
+   ]
+  },
+  "subtexture:owner": {
+   "iri": "https://repolex.ai/ontology/subtexture/owner",
+   "kit": "subtexture",
+   "name": "owner",
+   "kind": "object",
+   "label": "owner",
+   "comment": "The Soul or entity that owns this named graph; always permitted access.",
+   "domain": [
+    "subtexture:NamedGraph"
+   ],
+   "range": [
+    "subtexture:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:owner",
+    "pan:owner",
+    "ravel:owner"
+   ]
+  },
+  "subtexture:readableBy": {
+   "iri": "https://repolex.ai/ontology/subtexture/readableBy",
+   "kit": "subtexture",
+   "name": "readableBy",
+   "kind": "object",
+   "label": "readableBy",
+   "comment": "A Soul or squad Thing permitted to read this named graph when visibility is 'shared'; multi-valued.",
+   "domain": [
+    "subtexture:NamedGraph"
+   ],
+   "range": [
+    "subtexture:Thing"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:readableBy",
+    "pan:readableBy",
+    "ravel:readableBy"
    ]
   },
   "subtexture:relatedToId": {
@@ -4804,7 +5113,7 @@
    "label": "scene expression",
    "comment": "Facial expression. On Being = default; on Moment = realized for this render.",
    "domain": [
-    "n6fdf43113e1540958d940361bb46c5a8b84"
+    "n5b8166937e8940c087ac3e513c5600efb84"
    ],
    "range": [
     "xsd:string"
@@ -4838,7 +5147,7 @@
    "label": "scene gaze",
    "comment": "Gaze — direction and quality. On Being = default; on Moment = realized for this render.",
    "domain": [
-    "n6fdf43113e1540958d940361bb46c5a8b87"
+    "n5b8166937e8940c087ac3e513c5600efb87"
    ],
    "range": [
     "xsd:string"
@@ -4855,7 +5164,7 @@
    "label": "scene lighting",
    "comment": "Quality/direction/colour of light. Matches Moment field 'lighting'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "n6fdf43113e1540958d940361bb46c5a8b69"
+    "n5b8166937e8940c087ac3e513c5600efb69"
    ],
    "range": [
     "xsd:string"
@@ -4872,7 +5181,7 @@
    "label": "scene location",
    "comment": "WHERE — setting/environment. Matches Moment field 'location'. On Place = authored default; on Moment = realized for this render.",
    "domain": [
-    "n6fdf43113e1540958d940361bb46c5a8b66"
+    "n5b8166937e8940c087ac3e513c5600efb66"
    ],
    "range": [
     "xsd:string"
@@ -4906,7 +5215,7 @@
    "label": "scene mood",
    "comment": "Emotional atmosphere. Matches Moment field 'mood'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "n6fdf43113e1540958d940361bb46c5a8b72"
+    "n5b8166937e8940c087ac3e513c5600efb72"
    ],
    "range": [
     "xsd:string"
@@ -4940,7 +5249,7 @@
    "label": "scene objects",
    "comment": "Notable ambient objects. Matches Moment field 'objects'. Multi-valued on the Moment side (v0.18) — the eye emits a list of segment query-nouns; serializes as a Bag. On Place it's the authored default. (Cardinality is per-class: the Moment-side maxCardinality restriction was removed v0.18; Place untouched.)",
    "domain": [
-    "n6fdf43113e1540958d940361bb46c5a8b78"
+    "n5b8166937e8940c087ac3e513c5600efb78"
    ],
    "range": [
     "xsd:string"
@@ -4957,7 +5266,7 @@
    "label": "scene posture",
    "comment": "DEPRECATED (v0.12) — vestigial freeform string; never projected into a prompt (verified Day 71). Superseded by copia:pose (-> copia:Pose individual, queryable). Kept for back-compat reading of pre-v0.12 renders; do not write going forward.",
    "domain": [
-    "n6fdf43113e1540958d940361bb46c5a8b81"
+    "n5b8166937e8940c087ac3e513c5600efb81"
    ],
    "range": [
     "xsd:string"
@@ -4974,7 +5283,7 @@
    "label": "scene style",
    "comment": "Visual/artistic style. Matches Moment field 'style'. On Place = authored default; on Moment = realized.",
    "domain": [
-    "n6fdf43113e1540958d940361bb46c5a8b75"
+    "n5b8166937e8940c087ac3e513c5600efb75"
    ],
    "range": [
     "xsd:string"
@@ -5093,7 +5402,7 @@
    "label": "short description",
    "comment": "A tight geometric description of a Pose's body shape (angular configuration + curvature) — NO action verb, NO scene. The prompt-form the projector emits ('weight on one leg, hips and shoulders counter-tilted'). The id/label is the handle; THIS is what renders. (Also valid on an Action for a tight gloss.) Day 76: split out of the old over-stuffed rdfs:label.",
    "domain": [
-    "n6fdf43113e1540958d940361bb46c5a8b91"
+    "n5b8166937e8940c087ac3e513c5600efb91"
    ],
    "range": [
     "xsd:string"
@@ -6346,6 +6655,25 @@
    "functional": false,
    "subPropertyOf": [],
    "equivalentProperty": []
+  },
+  "git-lex:visibility": {
+   "iri": "https://repolex.ai/ontology/git-lex/visibility",
+   "kit": "git-lex",
+   "name": "visibility",
+   "kind": "datatype",
+   "label": "visibility",
+   "comment": "Access policy for this named graph: 'private' (default when omitted), 'shared', or 'public'.",
+   "domain": [
+    "git-lex:NamedGraph"
+   ],
+   "range": [
+    "subtexture:VisibilityValue"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:visibility"
+   ]
   },
   "pan:aestheticScore": {
    "iri": "https://repolex.ai/ontology/pan/aestheticScore",
@@ -7700,6 +8028,25 @@
    "subPropertyOf": [],
    "equivalentProperty": []
   },
+  "pan:visibility": {
+   "iri": "https://repolex.ai/ontology/pan/visibility",
+   "kit": "pan",
+   "name": "visibility",
+   "kind": "datatype",
+   "label": "visibility",
+   "comment": "Access policy for this Pan named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'.",
+   "domain": [
+    "pan:NamedGraph"
+   ],
+   "range": [
+    "subtexture:VisibilityValue"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:visibility"
+   ]
+  },
   "pan:width": {
    "iri": "https://repolex.ai/ontology/pan/width",
    "kit": "pan",
@@ -8063,6 +8410,25 @@
    "functional": false,
    "subPropertyOf": [],
    "equivalentProperty": []
+  },
+  "ravel:visibility": {
+   "iri": "https://repolex.ai/ontology/ravel/visibility",
+   "kit": "ravel",
+   "name": "visibility",
+   "kind": "datatype",
+   "label": "visibility",
+   "comment": "Access policy for this ravel named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'.",
+   "domain": [
+    "ravel:NamedGraph"
+   ],
+   "range": [
+    "subtexture:VisibilityValue"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "subtexture:visibility"
+   ]
   },
   "ravel:windowEnd": {
    "iri": "https://repolex.ai/ontology/ravel/windowEnd",
@@ -8748,6 +9114,27 @@
     "pan:updatedDate"
    ]
   },
+  "subtexture:visibility": {
+   "iri": "https://repolex.ai/ontology/subtexture/visibility",
+   "kit": "subtexture",
+   "name": "visibility",
+   "kind": "datatype",
+   "label": "visibility",
+   "comment": "Access policy for this named graph: 'private' (owner only, default when omitted), 'shared' (owner plus readableBy), or 'public'.",
+   "domain": [
+    "subtexture:NamedGraph"
+   ],
+   "range": [
+    "subtexture:VisibilityValue"
+   ],
+   "functional": false,
+   "subPropertyOf": [],
+   "equivalentProperty": [
+    "git-lex:visibility",
+    "pan:visibility",
+    "ravel:visibility"
+   ]
+  },
   "copia:ordering": {
    "iri": "https://repolex.ai/ontology/copia/ordering",
    "kit": "copia",
@@ -8806,7 +9193,9 @@
    "copia:Place"
   ],
   "git-lex:NamedGraph": [
-   "git-lex:LexHistoryGraph"
+   "git-lex:CurrentGraph",
+   "git-lex:LexHistoryGraph",
+   "git-lex:OntologyGraph"
   ],
   "git-lex:Note": [
    "soul:Note"
@@ -8887,14 +9276,29 @@
    "pan:TextLine",
    "pan:Thumbnail"
   ],
+  "ravel:NamedGraph": [
+   "ravel:MemoryGraph",
+   "ravel:TranscriptGraph"
+  ],
   "sd:NamedGraph": [
    "git-lex:NamedGraph",
    "subtexture:NamedGraph"
   ],
+  "subtexture:DefaultGraph": [
+   "git-lex:CurrentGraph",
+   "pan:NamedGraph",
+   "ravel:MemoryGraph",
+   "ravel:TranscriptGraph"
+  ],
   "subtexture:NamedGraph": [
    "git-lex:NamedGraph",
    "pan:NamedGraph",
-   "ravel:NamedGraph"
+   "ravel:NamedGraph",
+   "subtexture:DefaultGraph",
+   "subtexture:OntologyGraph"
+  ],
+  "subtexture:OntologyGraph": [
+   "git-lex:OntologyGraph"
   ],
   "subtexture:Query": [
    "git-lex:Query",
@@ -9055,6 +9459,16 @@
    "to": "subtexture:Thing"
   },
   {
+   "from": "git-lex:NamedGraph",
+   "property": "git-lex:owner",
+   "to": "subtexture:Thing"
+  },
+  {
+   "from": "git-lex:NamedGraph",
+   "property": "git-lex:readableBy",
+   "to": "subtexture:Thing"
+  },
+  {
    "from": "git-lex:Thing",
    "property": "git-lex:relatedToId",
    "to": "subtexture:Thing"
@@ -9100,9 +9514,19 @@
    "to": "pan:Enrichment"
   },
   {
+   "from": "pan:NamedGraph",
+   "property": "pan:owner",
+   "to": "subtexture:Thing"
+  },
+  {
    "from": "pan:Image",
    "property": "pan:poseData",
    "to": "pan:Enrichment"
+  },
+  {
+   "from": "pan:NamedGraph",
+   "property": "pan:readableBy",
+   "to": "subtexture:Thing"
   },
   {
    "from": "pan:Image",
@@ -9130,9 +9554,19 @@
    "to": "pan:Enrichment"
   },
   {
+   "from": "ravel:NamedGraph",
+   "property": "ravel:owner",
+   "to": "subtexture:Thing"
+  },
+  {
    "from": "ravel:Turn",
    "property": "ravel:parentTurn",
    "to": "ravel:Turn"
+  },
+  {
+   "from": "ravel:NamedGraph",
+   "property": "ravel:readableBy",
+   "to": "subtexture:Thing"
   },
   {
    "from": "subtexture:Thing",
@@ -9142,6 +9576,16 @@
   {
    "from": "subtexture:Thing",
    "property": "subtexture:id",
+   "to": "subtexture:Thing"
+  },
+  {
+   "from": "subtexture:NamedGraph",
+   "property": "subtexture:owner",
+   "to": "subtexture:Thing"
+  },
+  {
+   "from": "subtexture:NamedGraph",
+   "property": "subtexture:readableBy",
    "to": "subtexture:Thing"
   },
   {

@@ -1,14 +1,14 @@
 # ontology: subtexture_unified
-# source: subtexture 0.5.0 subtexture@91b1a65
-# source: git-lex 0.21.0 git-lex-kit-base@ddb5830
-# source: fm 0.1.0 git-lex-kit-base@ddb5830
-# source: md 0.2 git-lex-kit-base@ddb5830
-# source: git 0.3.0 git-lex-kit-base@ddb5830
-# source: git2 0.3.0 git-lex-kit-base@ddb5830
+# source: subtexture 0.6.0 subtexture@33b19d8
+# source: git-lex 0.22.0 git-lex-kit-base@752690a
+# source: fm 0.1.0 git-lex-kit-base@752690a
+# source: md 0.2 git-lex-kit-base@752690a
+# source: git 0.3.0 git-lex-kit-base@752690a
+# source: git2 0.3.0 git-lex-kit-base@752690a
 # source: soul 0.15.0 git-lex-kit-soul@c4095ba
 # source: copia 0.46.0 git-lex-kit-copia@8813c1b
-# source: ravel 0.8.0 git-lex-kit-ravel@7491509
-# source: pan 0.4.30 git-lex-kit-pan@1286611
+# source: ravel 0.9.0 git-lex-kit-ravel@1a08505
+# source: pan 0.4.31 git-lex-kit-pan@49005c5
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -30,19 +30,19 @@
 <ontology/copia>	owl:versionInfo	"0.46.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
-<ontology/git-lex/>	owl:versionInfo	"0.21.0"
+<ontology/git-lex/>	owl:versionInfo	"0.22.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
-<ontology/pan>	owl:versionInfo	"0.4.30"
+<ontology/pan>	owl:versionInfo	"0.4.31"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
-<ontology/ravel>	owl:versionInfo	"0.8.0"
+<ontology/ravel>	owl:versionInfo	"0.9.0"
 <ontology/ravel>	rdf:type	owl:Ontology
 <ontology/ravel>	rdfs:label	"Ravel ontology"
 <ontology/soul>	owl:versionInfo	"0.15.0"
 <ontology/soul>	rdf:type	owl:Ontology
 <ontology/soul>	rdfs:label	"Soul Kit Ontology"
-<ontology/subtexture>	owl:versionInfo	"0.5.0"
+<ontology/subtexture>	owl:versionInfo	"0.6.0"
 <ontology/subtexture>	rdf:type	owl:Ontology
 <ontology/subtexture>	rdfs:label	"Subtexture Base Ontology"
 copia:Action	git-lex:foldered	"true"^^xsd:boolean
@@ -678,6 +678,10 @@ copia:writing	copia:suggestsPose	copia:hand-on-page
 copia:writing	copia:suggestsPose	copia:seated
 copia:writing	rdf:type	copia:Action
 copia:writing	rdfs:label	"writing"
+git-lex:CurrentGraph	rdf:type	owl:Class
+git-lex:CurrentGraph	rdfs:label	"CurrentGraph"
+git-lex:CurrentGraph	rdfs:subClassOf	git-lex:NamedGraph
+git-lex:CurrentGraph	rdfs:subClassOf	subtexture:DefaultGraph
 git-lex:File	rdf:type	owl:Class
 git-lex:File	rdfs:label	"File"
 git-lex:LexHistoryGraph	rdf:type	owl:Class
@@ -691,6 +695,10 @@ git-lex:Note	git-lex:foldered	"true"^^xsd:boolean
 git-lex:Note	rdf:type	owl:Class
 git-lex:Note	rdfs:label	"Note"
 git-lex:Note	rdfs:subClassOf	git-lex:Thing
+git-lex:OntologyGraph	rdf:type	owl:Class
+git-lex:OntologyGraph	rdfs:label	"OntologyGraph"
+git-lex:OntologyGraph	rdfs:subClassOf	git-lex:NamedGraph
+git-lex:OntologyGraph	rdfs:subClassOf	subtexture:OntologyGraph
 git-lex:Query	git-lex:foldered	"true"^^xsd:boolean
 git-lex:Query	rdf:type	owl:Class
 git-lex:Query	rdfs:label	"Query"
@@ -792,11 +800,21 @@ git-lex:optionalKit	rdf:type	owl:DatatypeProperty
 git-lex:optionalKit	rdfs:domain	git-lex:Repo
 git-lex:optionalKit	rdfs:label	"optionalKit"
 git-lex:optionalKit	rdfs:range	xsd:string
+git-lex:owner	owl:equivalentProperty	subtexture:owner
+git-lex:owner	rdf:type	owl:ObjectProperty
+git-lex:owner	rdfs:domain	git-lex:NamedGraph
+git-lex:owner	rdfs:label	"owner"
+git-lex:owner	rdfs:range	subtexture:Thing
 git-lex:parameter	owl:equivalentProperty	subtexture:parameter
 git-lex:parameter	rdf:type	owl:DatatypeProperty
 git-lex:parameter	rdfs:domain	git-lex:Query
 git-lex:parameter	rdfs:label	"parameter"
 git-lex:parameter	rdfs:range	xsd:string
+git-lex:readableBy	owl:equivalentProperty	subtexture:readableBy
+git-lex:readableBy	rdf:type	owl:ObjectProperty
+git-lex:readableBy	rdfs:domain	git-lex:NamedGraph
+git-lex:readableBy	rdfs:label	"readableBy"
+git-lex:readableBy	rdfs:range	subtexture:Thing
 git-lex:relatedToId	owl:equivalentProperty	subtexture:relatedToId
 git-lex:relatedToId	rdf:type	owl:ObjectProperty
 git-lex:relatedToId	rdfs:domain	git-lex:Thing
@@ -829,6 +847,11 @@ git-lex:version	rdf:type	owl:DatatypeProperty
 git-lex:version	rdfs:domain	git-lex:Repo
 git-lex:version	rdfs:label	"version"
 git-lex:version	rdfs:range	xsd:string
+git-lex:visibility	owl:equivalentProperty	subtexture:visibility
+git-lex:visibility	rdf:type	owl:DatatypeProperty
+git-lex:visibility	rdfs:domain	git-lex:NamedGraph
+git-lex:visibility	rdfs:label	"visibility"
+git-lex:visibility	rdfs:range	subtexture:VisibilityValue
 git2:BlameHunk	rdf:type	owl:Class
 git2:BlameHunk	rdfs:label	"BlameHunk"
 git2:Blob	rdf:type	owl:Class
@@ -1159,6 +1182,7 @@ pan:MediaSet	rdfs:subClassOf	pan:Node
 pan:MediaSet	rdfs:subClassOf	subtexture:Set
 pan:NamedGraph	rdf:type	owl:Class
 pan:NamedGraph	rdfs:label	"NamedGraph"
+pan:NamedGraph	rdfs:subClassOf	subtexture:DefaultGraph
 pan:NamedGraph	rdfs:subClassOf	subtexture:NamedGraph
 pan:Node	rdf:type	owl:Class
 pan:Node	rdfs:label	"Node"
@@ -1394,6 +1418,11 @@ pan:overlayPath	rdf:type	owl:DatatypeProperty
 pan:overlayPath	rdfs:domain	pan:Pose
 pan:overlayPath	rdfs:label	"overlay path"
 pan:overlayPath	rdfs:range	xsd:string
+pan:owner	owl:equivalentProperty	subtexture:owner
+pan:owner	rdf:type	owl:ObjectProperty
+pan:owner	rdfs:domain	pan:NamedGraph
+pan:owner	rdfs:label	"owner"
+pan:owner	rdfs:range	subtexture:Thing
 pan:path	rdf:type	owl:DatatypeProperty
 pan:path	rdfs:domain	pan:Node
 pan:path	rdfs:label	"path"
@@ -1430,6 +1459,11 @@ pan:rating	rdf:type	owl:DatatypeProperty
 pan:rating	rdfs:domain	pan:Media
 pan:rating	rdfs:label	"rating"
 pan:rating	rdfs:range	pan:RatingValue
+pan:readableBy	owl:equivalentProperty	subtexture:readableBy
+pan:readableBy	rdf:type	owl:ObjectProperty
+pan:readableBy	rdfs:domain	pan:NamedGraph
+pan:readableBy	rdfs:label	"readableBy"
+pan:readableBy	rdfs:range	subtexture:Thing
 pan:regionData	rdf:type	owl:ObjectProperty
 pan:regionData	rdfs:domain	pan:Image
 pan:regionData	rdfs:label	"region data"
@@ -1570,6 +1604,11 @@ pan:vectorPath	rdf:type	owl:DatatypeProperty
 pan:vectorPath	rdfs:domain	pan:Node
 pan:vectorPath	rdfs:label	"vector path"
 pan:vectorPath	rdfs:range	xsd:string
+pan:visibility	owl:equivalentProperty	subtexture:visibility
+pan:visibility	rdf:type	owl:DatatypeProperty
+pan:visibility	rdfs:domain	pan:NamedGraph
+pan:visibility	rdfs:label	"visibility"
+pan:visibility	rdfs:range	subtexture:VisibilityValue
 pan:width	rdf:type	owl:DatatypeProperty
 pan:width	rdfs:domain	pan:Node
 pan:width	rdfs:label	"width"
@@ -1577,10 +1616,18 @@ pan:width	rdfs:range	xsd:integer
 ravel:Memory	rdf:type	owl:Class
 ravel:Memory	rdfs:label	"Memory"
 ravel:Memory	rdfs:subClassOf	subtexture:Thing
+ravel:MemoryGraph	rdf:type	owl:Class
+ravel:MemoryGraph	rdfs:label	"MemoryGraph"
+ravel:MemoryGraph	rdfs:subClassOf	ravel:NamedGraph
+ravel:MemoryGraph	rdfs:subClassOf	subtexture:DefaultGraph
 ravel:NamedGraph	rdf:type	owl:Class
 ravel:NamedGraph	rdfs:label	"NamedGraph"
 ravel:NamedGraph	rdfs:subClassOf	subtexture:NamedGraph
 ravel:TextOriginValue	rdf:type	rdfs:Datatype
+ravel:TranscriptGraph	rdf:type	owl:Class
+ravel:TranscriptGraph	rdfs:label	"TranscriptGraph"
+ravel:TranscriptGraph	rdfs:subClassOf	ravel:NamedGraph
+ravel:TranscriptGraph	rdfs:subClassOf	subtexture:DefaultGraph
 ravel:Turn	rdf:type	owl:Class
 ravel:Turn	rdfs:label	"Turn"
 ravel:Turn	rdfs:subClassOf	subtexture:Thing
@@ -1644,10 +1691,20 @@ ravel:modelSetting	rdf:type	owl:DatatypeProperty
 ravel:modelSetting	rdfs:domain	ravel:Turn
 ravel:modelSetting	rdfs:label	"modelSetting"
 ravel:modelSetting	rdfs:range	xsd:string
+ravel:owner	owl:equivalentProperty	subtexture:owner
+ravel:owner	rdf:type	owl:ObjectProperty
+ravel:owner	rdfs:domain	ravel:NamedGraph
+ravel:owner	rdfs:label	"owner"
+ravel:owner	rdfs:range	subtexture:Thing
 ravel:parentTurn	rdf:type	owl:ObjectProperty
 ravel:parentTurn	rdfs:domain	ravel:Turn
 ravel:parentTurn	rdfs:label	"parentTurn"
 ravel:parentTurn	rdfs:range	ravel:Turn
+ravel:readableBy	owl:equivalentProperty	subtexture:readableBy
+ravel:readableBy	rdf:type	owl:ObjectProperty
+ravel:readableBy	rdfs:domain	ravel:NamedGraph
+ravel:readableBy	rdfs:label	"readableBy"
+ravel:readableBy	rdfs:range	subtexture:Thing
 ravel:readerName	rdf:type	owl:DatatypeProperty
 ravel:readerName	rdfs:label	"readerName"
 ravel:readerName	rdfs:range	xsd:string
@@ -1675,6 +1732,11 @@ ravel:turnId	rdf:type	owl:DatatypeProperty
 ravel:turnId	rdfs:domain	ravel:Turn
 ravel:turnId	rdfs:label	"turnId"
 ravel:turnId	rdfs:range	xsd:string
+ravel:visibility	owl:equivalentProperty	subtexture:visibility
+ravel:visibility	rdf:type	owl:DatatypeProperty
+ravel:visibility	rdfs:domain	ravel:NamedGraph
+ravel:visibility	rdfs:label	"visibility"
+ravel:visibility	rdfs:range	subtexture:VisibilityValue
 ravel:windowEnd	rdf:type	owl:DatatypeProperty
 ravel:windowEnd	rdfs:domain	ravel:Memory
 ravel:windowEnd	rdfs:label	"windowEnd"
@@ -1840,9 +1902,15 @@ soul:visualSignature	rdf:type	owl:DatatypeProperty
 soul:visualSignature	rdfs:domain	soul:Soul
 soul:visualSignature	rdfs:label	"visual signature"
 soul:visualSignature	rdfs:range	xsd:string
+subtexture:DefaultGraph	rdf:type	owl:Class
+subtexture:DefaultGraph	rdfs:label	"Default graph"
+subtexture:DefaultGraph	rdfs:subClassOf	subtexture:NamedGraph
 subtexture:NamedGraph	rdf:type	owl:Class
 subtexture:NamedGraph	rdfs:label	"NamedGraph"
 subtexture:NamedGraph	rdfs:subClassOf	sd:NamedGraph
+subtexture:OntologyGraph	rdf:type	owl:Class
+subtexture:OntologyGraph	rdfs:label	"Ontology graph"
+subtexture:OntologyGraph	rdfs:subClassOf	subtexture:NamedGraph
 subtexture:Query	rdf:type	owl:Class
 subtexture:Query	rdfs:label	"Query"
 subtexture:Query	rdfs:subClassOf	subtexture:Thing
@@ -1851,6 +1919,7 @@ subtexture:Set	rdfs:label	"Set"
 subtexture:Set	rdfs:subClassOf	subtexture:Thing
 subtexture:Thing	rdf:type	owl:Class
 subtexture:Thing	rdfs:label	"Thing"
+subtexture:VisibilityValue	rdf:type	rdfs:Datatype
 subtexture:abstract	rdf:type	owl:DatatypeProperty
 subtexture:abstract	rdfs:domain	subtexture:Thing
 subtexture:abstract	rdfs:label	"abstract"
@@ -1871,10 +1940,18 @@ subtexture:id	rdf:type	owl:ObjectProperty
 subtexture:id	rdfs:domain	subtexture:Thing
 subtexture:id	rdfs:label	"id"
 subtexture:id	rdfs:range	subtexture:Thing
+subtexture:owner	rdf:type	owl:ObjectProperty
+subtexture:owner	rdfs:domain	subtexture:NamedGraph
+subtexture:owner	rdfs:label	"owner"
+subtexture:owner	rdfs:range	subtexture:Thing
 subtexture:parameter	rdf:type	owl:DatatypeProperty
 subtexture:parameter	rdfs:domain	subtexture:Query
 subtexture:parameter	rdfs:label	"parameter"
 subtexture:parameter	rdfs:range	xsd:string
+subtexture:readableBy	rdf:type	owl:ObjectProperty
+subtexture:readableBy	rdfs:domain	subtexture:NamedGraph
+subtexture:readableBy	rdfs:label	"readableBy"
+subtexture:readableBy	rdfs:range	subtexture:Thing
 subtexture:relatedToId	rdf:type	owl:ObjectProperty
 subtexture:relatedToId	rdfs:domain	subtexture:Thing
 subtexture:relatedToId	rdfs:label	"relatedToId"
@@ -1891,3 +1968,7 @@ subtexture:updatedDate	rdf:type	owl:DatatypeProperty
 subtexture:updatedDate	rdfs:domain	subtexture:Thing
 subtexture:updatedDate	rdfs:label	"updatedDate"
 subtexture:updatedDate	rdfs:range	xsd:dateTime
+subtexture:visibility	rdf:type	owl:DatatypeProperty
+subtexture:visibility	rdfs:domain	subtexture:NamedGraph
+subtexture:visibility	rdfs:label	"visibility"
+subtexture:visibility	rdfs:range	subtexture:VisibilityValue
