@@ -921,7 +921,7 @@ git-lex:version a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.31" .
+    owl:versionInfo "0.4.32" .
 
 pan:AudioSet a owl:Class ;
     rdfs:label "AudioSet" ;
@@ -1062,6 +1062,13 @@ pan:longCaption a owl:DatatypeProperty ;
     rdfs:comment "A detailed, literal caption of everything the media shows. The embedding is built from the image and this text together. Written by the caption stage." ;
     rdfs:domain pan:Media ;
     rdfs:range xsd:string .
+
+pan:parameter a owl:DatatypeProperty ;
+    rdfs:label "parameter" ;
+    rdfs:comment "One query parameter as name[:kind][=default] (kinds: string, integer, decimal, boolean, date, dateTime, iri); multi-valued." ;
+    rdfs:domain pan:Query ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:parameter .
 
 pan:poseData a owl:ObjectProperty ;
     rdfs:label "pose data" ;
@@ -2460,7 +2467,7 @@ pan:sourceFormat a owl:DatatypeProperty ;
 
 pan:sparql a owl:DatatypeProperty ;
     rdfs:label "sparql" ;
-    rdfs:comment "The query text, a SPARQL 1.1 read query, as written; Pan's spelling of subtexture:sparql. One value; no parameters." ;
+    rdfs:comment "The query text, a SPARQL 1.1 read query with parameters unbound; Pan's spelling of subtexture:sparql. Single-valued." ;
     rdfs:domain pan:Query ;
     rdfs:range xsd:string ;
     owl:equivalentProperty subtexture:sparql .
@@ -2564,12 +2571,6 @@ subtexture:cue a owl:DatatypeProperty ;
     rdfs:label "cue" ;
     rdfs:comment "WHEN to reach for this Thing — name a moment with a verb, not a topic; do not repeat the key." ;
     rdfs:domain subtexture:Thing ;
-    rdfs:range xsd:string .
-
-subtexture:parameter a owl:DatatypeProperty ;
-    rdfs:label "parameter" ;
-    rdfs:comment "One query parameter as name[:kind][=default] (kinds: string, integer, decimal, boolean, date, dateTime, iri); multi-valued." ;
-    rdfs:domain subtexture:Query ;
     rdfs:range xsd:string .
 
 copia:Scenario a owl:Class ;
@@ -2711,30 +2712,6 @@ pan:Pose a owl:Class ;
             owl:onProperty pan:overlayPath ],
         pan:Node .
 
-pan:Query a owl:Class ;
-    rdfs:label "Query" ;
-    rdfs:comment "One saved read-only SPARQL query over this store. A set that links it is a smart set. Not yet written by pand." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:id ],
-        [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty pan:sparql ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty pan:createdDate ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty pan:updatedDate ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty pan:title ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty pan:description ],
-        pan:Node,
-        subtexture:Query .
-
 pan:Region a owl:Class ;
     rdfs:label "Region" ;
     rdfs:comment "One segmented region: an outline around one detected thing, with the model's own word for it in pan:descriptor." ;
@@ -2839,6 +2816,12 @@ subtexture:abstract a owl:DatatypeProperty ;
     rdfs:domain subtexture:Thing ;
     rdfs:range xsd:string .
 
+subtexture:parameter a owl:DatatypeProperty ;
+    rdfs:label "parameter" ;
+    rdfs:comment "One query parameter as name[:kind][=default] (kinds: string, integer, decimal, boolean, date, dateTime, iri); multi-valued." ;
+    rdfs:domain subtexture:Query ;
+    rdfs:range xsd:string .
+
 copia:LookScoreValue a rdfs:Datatype ;
     rdfs:label "look score value" ;
     rdfs:comment "An integer 1-5 on the look ladder: 5 emphatic yes · 4 yes · 3 — · 2 nah · 1 NO! The formal statement of the bound; the three look scores range here." ;
@@ -2932,6 +2915,30 @@ pan:NamedGraph a owl:Class ;
             owl:onProperty pan:visibility ],
         subtexture:DefaultGraph,
         subtexture:NamedGraph .
+
+pan:Query a owl:Class ;
+    rdfs:label "Query" ;
+    rdfs:comment "One saved read-only SPARQL query over this store. A set that links it is a smart set. Not yet written by pand." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:id ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty pan:sparql ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:createdDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:updatedDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:title ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty pan:description ],
+        pan:Node,
+        subtexture:Query .
 
 pan:ScoreValue a rdfs:Datatype ;
     owl:onDatatype xsd:decimal ;

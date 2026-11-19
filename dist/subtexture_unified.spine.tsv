@@ -1,5 +1,5 @@
 # ontology: subtexture_unified
-# source: subtexture 0.6.0 subtexture@33b19d8
+# source: subtexture 0.6.0 subtexture@72fde8d
 # source: git-lex 0.22.0 git-lex-kit-base@752690a
 # source: fm 0.1.0 git-lex-kit-base@752690a
 # source: md 0.2 git-lex-kit-base@752690a
@@ -7,8 +7,8 @@
 # source: git2 0.3.0 git-lex-kit-base@752690a
 # source: soul 0.15.0 git-lex-kit-soul@c4095ba
 # source: copia 0.46.0 git-lex-kit-copia@8813c1b
-# source: ravel 0.9.0 git-lex-kit-ravel@1a08505
-# source: pan 0.4.31 git-lex-kit-pan@49005c5
+# source: ravel 0.9.0 git-lex-kit-ravel@7a891e9
+# source: pan 0.4.32 git-lex-kit-pan@1403cba
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -33,7 +33,7 @@
 <ontology/git-lex/>	owl:versionInfo	"0.22.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
-<ontology/pan>	owl:versionInfo	"0.4.31"
+<ontology/pan>	owl:versionInfo	"0.4.32"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
 <ontology/ravel>	owl:versionInfo	"0.9.0"
@@ -1423,6 +1423,11 @@ pan:owner	rdf:type	owl:ObjectProperty
 pan:owner	rdfs:domain	pan:NamedGraph
 pan:owner	rdfs:label	"owner"
 pan:owner	rdfs:range	subtexture:Thing
+pan:parameter	owl:equivalentProperty	subtexture:parameter
+pan:parameter	rdf:type	owl:DatatypeProperty
+pan:parameter	rdfs:domain	pan:Query
+pan:parameter	rdfs:label	"parameter"
+pan:parameter	rdfs:range	xsd:string
 pan:path	rdf:type	owl:DatatypeProperty
 pan:path	rdfs:domain	pan:Node
 pan:path	rdfs:label	"path"
