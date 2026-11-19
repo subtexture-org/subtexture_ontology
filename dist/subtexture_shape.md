@@ -1,4 +1,4 @@
-# subtexture shape — generated 2026-11-17 from the kits: subtexture 0.5.0, git-lex 0.21.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.14.1, copia 0.45.1, ravel 0.7.0, pan 0.4.29
+# subtexture shape — generated 2026-11-18 from the kits: subtexture 0.5.0, git-lex 0.21.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.14.1, copia 0.46.0, ravel 0.8.0, pan 0.4.29
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one, prop→Class? at most one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
@@ -66,8 +66,8 @@ ConfidenceValue = {certain | likely | hypothesis | hunch}
 ExplorationStatusValue = {exploring | active | paused | concluded}
 SkillInvocabilityValue = {user | agent | both}
 
-## copia 0.45.1
-Action < git-lex:Thing  shortDescription suggestsPose→Pose  = {dancing | doing-yoga | lying | posing | sitting | standing | swimming | writing}
+## copia 0.46.0
+Action < git-lex:Thing ⌂  actionDescription actionPrompt shortDescription suggestsPose→Pose  = {dancing | doing-yoga | lying | posing | sitting | standing | swimming | writing}
 Being < Depictable, git-lex:Thing ⌂  beingId! beingDepictedBy beingDescription beingName sceneExpression sceneGaze scenePosture
 Brief < git-lex:Thing ⌂
 Dream < git-lex:Thing ⌂  dreamId! fromSoulDay!:integer dreamComposedAt:dateTime dreamConsumed:boolean dreamMomentId→Moment
@@ -81,17 +81,18 @@ Query < git-lex:Query, git-lex:Thing ⌂
 Scenario < git-lex:Thing ⌂  scenarioConcept!
 ScenarioTake < git-lex:Thing ⌂  relatedToId→Place! relatedToId→Scenario! relatedToId→Being+ relatedToId→Outfit+
 Set < git-lex:Thing, subtexture:Set ⌂  setId! setDescription
-Shotlist < git-lex:Thing ⌂  relatedToId→Brief!
+Shotlist < git-lex:Thing ⌂  shotlistMedium{image|video}  relatedToId→Brief!
 Texture < git-lex:Thing ⌂  dateNoticed:date spark textureId textureKind
 Depictable  renderRule
 AffordanceValue = {wearable | holdable | prop}
 LookScoreValue = {1..5}
+MediumValue = {image | video}
 OriginValue = {conversational | conversational-private | nocturne | dream | ui-request | direct-prompt | direct-chevron | direct-raw | composed-chevron | composed-prompt | claude-code-share | import}
 
-## ravel 0.7.0
+## ravel 0.8.0
 any Thing: relatedToId→subtexture:Thing
 Memory < subtexture:Thing  logEnd:integer logStart:integer memoryId memoryLevel:integer memoryModel memoryText windowEnd:dateTime windowStart:dateTime
-Turn < subtexture:Thing  model modelSetting parentTurn→Turn role text timestamp:dateTime turnId
+Turn < subtexture:Thing  claimedSender claimedSenderPane claimedSenderSession claimedSenderSoul model modelSetting parentTurn→Turn role text timestamp:dateTime turnId
 NamedGraph < subtexture:NamedGraph
 no domain: atTurn→Turn detectionType detectorName exhibits readerName textOrigin{authored|tool_result}
 TextOriginValue = {authored | tool_result}

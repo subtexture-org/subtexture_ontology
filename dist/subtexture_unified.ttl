@@ -18,7 +18,7 @@
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
     owl:imports soul: ;
-    owl:versionInfo "0.45.1" .
+    owl:versionInfo "0.46.0" .
 
 copia:Query a owl:Class ;
     rdfs:label "Query" ;
@@ -72,26 +72,17 @@ After the frames land: where it told the story, where it drifted, and the shot n
 """ ;
     git-lex:foldered true .
 
-copia:Shotlist a owl:Class ;
-    rdfs:label "Shotlist" ;
-    rdfs:comment "The lines that were fired, in fired order, kept in the body. Every shot list comes from a brief; naming which one is what makes the pair worth keeping." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onClass copia:Brief ;
-            owl:onProperty git-lex:relatedToId ;
-            owl:qualifiedCardinality 1 ],
-        git-lex:Thing ;
-    git-lex:authoringGuidance """
-## References (required — a shot list will not save without one)
-Name the Brief this list was fired from in `relatedToId`, angle-bracket form:
-<copia/Brief/identifier>. There is no relatedToBriefId any more.
+copia:actionDescription a owl:DatatypeProperty ;
+    rdfs:label "action description" ;
+    rdfs:comment "What she does, in plain words any model could take: ONE activity or motion. Model-tuned wording goes in actionPrompt." ;
+    rdfs:domain copia:Action ;
+    rdfs:range xsd:string .
 
-## The lines
-A numbered markdown list, one prompt per line, in the order fired. The list number is the shot number - it is how a frame that went wrong is traced back to the line that made it.
-
-## Notes
-Anything about this firing - what departed from the brief, and why.
-""" ;
-    git-lex:foldered true .
+copia:actionPrompt a owl:DatatypeProperty ;
+    rdfs:label "action prompt" ;
+    rdfs:comment "Wording that works for ONE model family, quoted: \"LTX: she walks away\". One list item per family; do not repeat the key." ;
+    rdfs:domain copia:Action ;
+    rdfs:range xsd:string .
 
 copia:affordance a owl:DatatypeProperty ;
     rdfs:label "affordance" ;
@@ -320,6 +311,12 @@ copia:shortDescription a owl:DatatypeProperty ;
             owl:unionOf ( copia:Pose copia:Action ) ] ;
     rdfs:range xsd:string .
 
+copia:shotlistMedium a owl:DatatypeProperty ;
+    rdfs:label "shotlist medium" ;
+    rdfs:comment "One of: image, video. What the lines make. Leave it out for an image list. A list of clip lines MUST say video, or its lines are sent as picture prompts." ;
+    rdfs:domain copia:Shotlist ;
+    rdfs:range copia:MediumValue .
+
 copia:sitting a copia:Action ;
     rdfs:label "sitting" ;
     copia:suggestsPose copia:indian-style,
@@ -356,7 +353,7 @@ copia:standing a copia:Action ;
 
 copia:suggestsPose a owl:ObjectProperty ;
     rdfs:label "suggests pose" ;
-    rdfs:comment "A specific Pose that fits this Action — the curated short-list handed to Qwen when this action is set (the action->pose 'expansion'). Many-to-many; repeat per pose. Owned by the Action; the Pose stays context-free. A SUGGESTION not a constraint (explicit steer / Qwen can pick any pose)." ;
+    rdfs:comment "A Pose that fits this Action, as a bare id (supine). One list item per pose; do not repeat the key." ;
     rdfs:domain copia:Action ;
     rdfs:range copia:Pose .
 
@@ -1100,7 +1097,7 @@ pan:vectorData a owl:ObjectProperty ;
 <https://repolex.ai/ontology/ravel> a owl:Ontology ;
     rdfs:label "Ravel ontology" ;
     rdfs:comment "Transcript-graph vocabulary: conversational turns and the reader-annotation layer over them. Graph-only — no authored documents." ;
-    owl:versionInfo "0.7.0" .
+    owl:versionInfo "0.8.0" .
 
 ravel:NamedGraph a owl:Class ;
     rdfs:label "NamedGraph" ;
@@ -1111,6 +1108,30 @@ ravel:atTurn a owl:ObjectProperty ;
     rdfs:label "atTurn" ;
     rdfs:comment "Anchors an annotation target to the exact Turn node (address-by-identity, alongside the oa: character-span selector)." ;
     rdfs:range ravel:Turn .
+
+ravel:claimedSender a owl:DatatypeProperty ;
+    rdfs:label "claimedSender" ;
+    rdfs:comment "The herdr name the sender of this turn gave for itself on the turn's herdr sender line. A claim, not proof; absent when the line gave none." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+ravel:claimedSenderPane a owl:DatatypeProperty ;
+    rdfs:label "claimedSenderPane" ;
+    rdfs:comment "The herdr pane id the sender of this turn gave for itself (e.g. 'w9:p1'). A claim, not proof." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+ravel:claimedSenderSession a owl:DatatypeProperty ;
+    rdfs:label "claimedSenderSession" ;
+    rdfs:comment "The harness session id the sender of this turn gave for itself: the id its own transcript is filed under. A claim, not proof." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
+
+ravel:claimedSenderSoul a owl:DatatypeProperty ;
+    rdfs:label "claimedSenderSoul" ;
+    rdfs:comment "The first commit, all 40 characters, the sender of this turn gave as its soul. A claim, not proof; written only when it is exactly 40 hex characters." ;
+    rdfs:domain ravel:Turn ;
+    rdfs:range xsd:string .
 
 ravel:detectionType a owl:DatatypeProperty ;
     rdfs:label "detectionType" ;
@@ -1404,8 +1425,33 @@ What you were reaching for with this wording, in a line or two.
 """ ;
     git-lex:foldered true .
 
+copia:MediumValue a rdfs:Datatype ;
+    owl:oneOf ( "image" "video" ) .
+
 copia:OriginValue a rdfs:Datatype ;
     owl:oneOf ( "conversational" "conversational-private" "nocturne" "dream" "ui-request" "direct-prompt" "direct-chevron" "direct-raw" "composed-chevron" "composed-prompt" "claude-code-share" "import" ) .
+
+copia:Shotlist a owl:Class ;
+    rdfs:label "Shotlist" ;
+    rdfs:comment "The lines that were fired, in fired order, kept in the body. Every shot list comes from a brief; naming which one is what makes the pair worth keeping." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass copia:Brief ;
+            owl:onProperty git-lex:relatedToId ;
+            owl:qualifiedCardinality 1 ],
+        git-lex:Thing ;
+    git-lex:authoringGuidance """
+## References (required — a shot list will not save without one)
+Name the Brief this list was fired from in `relatedToId`, angle-bracket form:
+<copia/Brief/identifier>. There is no relatedToBriefId any more.
+
+## The lines
+One prompt per line, in the order fired, and nothing else: no numbering, no bullets, no code fence. The firing tool sends every non-blank line under this heading exactly as written. The shot number is the line's position.
+For a video list each line is `<pan image id> <seconds>s <action id>: <the clip paragraph>`, and each Action is also named in `relatedToId`.
+
+## Notes
+Anything about this firing - what departed from the brief, and why.
+""" ;
+    git-lex:foldered true .
 
 copia:action a owl:ObjectProperty ;
     rdfs:label "action" ;
@@ -3037,11 +3083,6 @@ git2:Signature a owl:Class ;
     rdfs:label "Signature" ;
     rdfs:comment "A git action signature (git2::Signature): a name, an email, and a time. A value object attached per commit (as author and committer) and per blame hunk — not a deduplicated person." .
 
-ravel:Turn a owl:Class ;
-    rdfs:label "Turn" ;
-    rdfs:comment "One conversational event in a transcript (a user or assistant message). Written by ravel's projector, never authored by hand." ;
-    rdfs:subClassOf subtexture:Thing .
-
 copia:FamiliarLookNote a owl:Class ;
     rdfs:label "FamiliarLookNote" ;
     rdfs:comment "The familiar's living note on one image she has deliberately viewed. Created at first look, updated at every later look. Frontmatter carries the current verdicts; the body holds the dated felt notes; git holds the history." ;
@@ -3086,14 +3127,30 @@ git:Commit a owl:Class ;
     rdfs:label "Commit" ;
     rdfs:comment "A git commit object." .
 
-copia:Action a owl:Class ;
-    rdfs:label "Action" ;
-    rdfs:comment "A named activity the subject is doing (lying, sitting, posing, dancing) — the SUBJECT cluster's verb axis and the spine of the subject model. Each Action curates its fitting poses via suggestsPose (many-to-many). Searchable. Kit vocab; soul individuals when wanted." ;
-    rdfs:subClassOf git-lex:Thing .
-
 git2:Commit a owl:Class ;
     rdfs:label "Commit" ;
     rdfs:comment "A git commit object (git2::Commit)." .
+
+copia:Action a owl:Class ;
+    rdfs:label "Action" ;
+    rdfs:comment "One named thing a subject does: an activity a still shows (lying, posing) or a motion a clip carries (walking away, a slow dance). Plain words in actionDescription; the wording that works for one model family in actionPrompt. Each Action curates its fitting poses via suggestsPose. Kit vocabulary, and soul documents in Copia/Action/." ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:authoringGuidance """
+## Starts from
+The position and the view the first frame must already be in. Say here if the Action needs clothes or an object.
+
+## Per model
+For each model family named in actionPrompt: what was learned making it work, dated. For a clip, the length in seconds.
+
+## Tried
+Where it has been used and how it was rated, newest first.
+""" ;
+    git-lex:foldered true .
+
+ravel:Turn a owl:Class ;
+    rdfs:label "Turn" ;
+    rdfs:comment "One conversational event in a transcript (a user or assistant message). Written by ravel's projector, never authored by hand." ;
+    rdfs:subClassOf subtexture:Thing .
 
 pan:id a owl:ObjectProperty ;
     rdfs:label "id" ;

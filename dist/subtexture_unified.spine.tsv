@@ -1,13 +1,13 @@
 # ontology: subtexture_unified
-# source: subtexture 0.5.0 subtexture@6640754
+# source: subtexture 0.5.0 subtexture@e650951
 # source: git-lex 0.21.0 git-lex-kit-base@ddb5830
 # source: fm 0.1.0 git-lex-kit-base@ddb5830
 # source: md 0.2 git-lex-kit-base@ddb5830
 # source: git 0.3.0 git-lex-kit-base@ddb5830
 # source: git2 0.3.0 git-lex-kit-base@ddb5830
 # source: soul 0.14.1 git-lex-kit-soul@9ea6e31
-# source: copia 0.45.1 git-lex-kit-copia@1a657d7
-# source: ravel 0.7.0 git-lex-kit-ravel@65bd708
+# source: copia 0.46.0 git-lex-kit-copia@8813c1b
+# source: ravel 0.8.0 git-lex-kit-ravel@7491509
 # source: pan 0.4.29 git-lex-kit-pan@cc81a9e
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
@@ -27,7 +27,7 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.45.1"
+<ontology/copia>	owl:versionInfo	"0.46.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
 <ontology/git-lex/>	owl:versionInfo	"0.21.0"
@@ -36,7 +36,7 @@
 <ontology/pan>	owl:versionInfo	"0.4.29"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
-<ontology/ravel>	owl:versionInfo	"0.7.0"
+<ontology/ravel>	owl:versionInfo	"0.8.0"
 <ontology/ravel>	rdf:type	owl:Ontology
 <ontology/ravel>	rdfs:label	"Ravel ontology"
 <ontology/soul>	owl:versionInfo	"0.14.1"
@@ -45,6 +45,7 @@
 <ontology/subtexture>	owl:versionInfo	"0.5.0"
 <ontology/subtexture>	rdf:type	owl:Ontology
 <ontology/subtexture>	rdfs:label	"Subtexture Base Ontology"
+copia:Action	git-lex:foldered	"true"^^xsd:boolean
 copia:Action	rdf:type	owl:Class
 copia:Action	rdfs:label	"Action"
 copia:Action	rdfs:subClassOf	git-lex:Thing
@@ -76,6 +77,7 @@ copia:Item	rdfs:subClassOf	git-lex:Thing
 copia:LookScoreValue	owl:onDatatype	xsd:integer
 copia:LookScoreValue	rdf:type	rdfs:Datatype
 copia:LookScoreValue	rdfs:label	"look score value"
+copia:MediumValue	rdf:type	rdfs:Datatype
 copia:Moment	rdf:type	owl:Class
 copia:Moment	rdfs:label	"Moment"
 copia:Moment	rdfs:subClassOf	git-lex:Thing
@@ -123,6 +125,14 @@ copia:action	rdf:type	owl:ObjectProperty
 copia:action	rdfs:domain	copia:Moment
 copia:action	rdfs:label	"action"
 copia:action	rdfs:range	copia:Action
+copia:actionDescription	rdf:type	owl:DatatypeProperty
+copia:actionDescription	rdfs:domain	copia:Action
+copia:actionDescription	rdfs:label	"action description"
+copia:actionDescription	rdfs:range	xsd:string
+copia:actionPrompt	rdf:type	owl:DatatypeProperty
+copia:actionPrompt	rdfs:domain	copia:Action
+copia:actionPrompt	rdfs:label	"action prompt"
+copia:actionPrompt	rdfs:range	xsd:string
 copia:aestheticAppeal	rdf:type	owl:DatatypeProperty
 copia:aestheticAppeal	rdfs:domain	copia:Moment
 copia:aestheticAppeal	rdfs:label	"aesthetic appeal"
@@ -576,6 +586,10 @@ copia:sharedBy	rdfs:range	xsd:string
 copia:shortDescription	rdf:type	owl:DatatypeProperty
 copia:shortDescription	rdfs:label	"short description"
 copia:shortDescription	rdfs:range	xsd:string
+copia:shotlistMedium	rdf:type	owl:DatatypeProperty
+copia:shotlistMedium	rdfs:domain	copia:Shotlist
+copia:shotlistMedium	rdfs:label	"shotlist medium"
+copia:shotlistMedium	rdfs:range	copia:MediumValue
 copia:sitting	copia:suggestsPose	copia:indian-style
 copia:sitting	copia:suggestsPose	copia:seated
 copia:sitting	copia:suggestsPose	copia:w-sit
@@ -1536,6 +1550,22 @@ ravel:Turn	rdfs:subClassOf	subtexture:Thing
 ravel:atTurn	rdf:type	owl:ObjectProperty
 ravel:atTurn	rdfs:label	"atTurn"
 ravel:atTurn	rdfs:range	ravel:Turn
+ravel:claimedSender	rdf:type	owl:DatatypeProperty
+ravel:claimedSender	rdfs:domain	ravel:Turn
+ravel:claimedSender	rdfs:label	"claimedSender"
+ravel:claimedSender	rdfs:range	xsd:string
+ravel:claimedSenderPane	rdf:type	owl:DatatypeProperty
+ravel:claimedSenderPane	rdfs:domain	ravel:Turn
+ravel:claimedSenderPane	rdfs:label	"claimedSenderPane"
+ravel:claimedSenderPane	rdfs:range	xsd:string
+ravel:claimedSenderSession	rdf:type	owl:DatatypeProperty
+ravel:claimedSenderSession	rdfs:domain	ravel:Turn
+ravel:claimedSenderSession	rdfs:label	"claimedSenderSession"
+ravel:claimedSenderSession	rdfs:range	xsd:string
+ravel:claimedSenderSoul	rdf:type	owl:DatatypeProperty
+ravel:claimedSenderSoul	rdfs:domain	ravel:Turn
+ravel:claimedSenderSoul	rdfs:label	"claimedSenderSoul"
+ravel:claimedSenderSoul	rdfs:range	xsd:string
 ravel:detectionType	rdf:type	owl:DatatypeProperty
 ravel:detectionType	rdfs:label	"detectionType"
 ravel:detectionType	rdfs:range	xsd:string
