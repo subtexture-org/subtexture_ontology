@@ -1,11 +1,11 @@
 # ontology: subtexture_unified
-# source: subtexture 0.5.0 subtexture@e650951
+# source: subtexture 0.5.0 subtexture@1edad48
 # source: git-lex 0.21.0 git-lex-kit-base@ddb5830
 # source: fm 0.1.0 git-lex-kit-base@ddb5830
 # source: md 0.2 git-lex-kit-base@ddb5830
 # source: git 0.3.0 git-lex-kit-base@ddb5830
 # source: git2 0.3.0 git-lex-kit-base@ddb5830
-# source: soul 0.14.1 git-lex-kit-soul@9ea6e31
+# source: soul 0.15.0 git-lex-kit-soul@75381a6
 # source: copia 0.46.0 git-lex-kit-copia@8813c1b
 # source: ravel 0.8.0 git-lex-kit-ravel@7491509
 # source: pan 0.4.29 git-lex-kit-pan@cc81a9e
@@ -39,7 +39,7 @@
 <ontology/ravel>	owl:versionInfo	"0.8.0"
 <ontology/ravel>	rdf:type	owl:Ontology
 <ontology/ravel>	rdfs:label	"Ravel ontology"
-<ontology/soul>	owl:versionInfo	"0.14.1"
+<ontology/soul>	owl:versionInfo	"0.15.0"
 <ontology/soul>	rdf:type	owl:Ontology
 <ontology/soul>	rdfs:label	"Soul Kit Ontology"
 <ontology/subtexture>	owl:versionInfo	"0.5.0"
@@ -1795,6 +1795,10 @@ soul:topic	rdf:type	owl:DatatypeProperty
 soul:topic	rdfs:domain	soul:Note
 soul:topic	rdfs:label	"topic"
 soul:topic	rdfs:range	xsd:string
+soul:username	rdf:type	owl:DatatypeProperty
+soul:username	rdfs:domain	soul:Soul
+soul:username	rdfs:label	"username"
+soul:username	rdfs:range	xsd:string
 soul:visualSignature	rdf:type	owl:DatatypeProperty
 soul:visualSignature	rdfs:domain	soul:Soul
 soul:visualSignature	rdfs:label	"visual signature"

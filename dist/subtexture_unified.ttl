@@ -1258,7 +1258,7 @@ ravel:windowStart a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.14.1" .
+    owl:versionInfo "0.15.0" .
 
 soul:Query a owl:Class ;
     rdfs:label "Query" ;
@@ -2405,6 +2405,12 @@ soul:soulId a owl:DatatypeProperty ;
     rdfs:domain soul:Soul ;
     rdfs:range xsd:string .
 
+soul:username a owl:DatatypeProperty ;
+    rdfs:label "username" ;
+    rdfs:comment "Canonical lowercase handle (a-z, 0-9, hyphens only, e.g. '4m41th34' or 's3lk13'; no dots or slashes) matching the repo folder; permanent once bound." ;
+    rdfs:domain soul:Soul ;
+    rdfs:range xsd:string .
+
 subtexture:cue a owl:DatatypeProperty ;
     rdfs:label "cue" ;
     rdfs:comment "WHEN to reach for this Thing — name a moment with a verb, not a topic; do not repeat the key." ;
@@ -2936,14 +2942,6 @@ soul:Skill a owl:Class ;
         git-lex:Skill ;
     git-lex:foldered true .
 
-soul:Soul a owl:Class ;
-    rdfs:label "Soul" ;
-    rdfs:comment "The agent's identity. One per repo, at the repo root as SOUL.md. The required floor is soulId (derived from the genesis SHA). Everything else is optional and self-authored." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty soul:soulId ],
-        git-lex:Thing .
-
 subtexture:Query a owl:Class ;
     rdfs:label "Query" ;
     rdfs:comment "A saved read-only SPARQL 1.1 query; single-store or federated via SERVICE blocks, optionally parameterized via parameter." ;
@@ -3012,6 +3010,17 @@ pan:Instance a owl:Class ;
             owl:maxCardinality 1 ;
             owl:onProperty pan:sourceFormat ],
         pan:Node .
+
+soul:Soul a owl:Class ;
+    rdfs:label "Soul" ;
+    rdfs:comment "The agent's identity. One per repo, at the repo root as SOUL.md. The required floor is soulId (derived from the genesis SHA). Everything else is optional and self-authored." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty soul:soulId ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty soul:username ],
+        git-lex:Thing .
 
 git-lex:Repo a owl:Class ;
     rdfs:label "Repo" ;
