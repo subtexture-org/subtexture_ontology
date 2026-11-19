@@ -1,11 +1,11 @@
 # ontology: subtexture_unified
-# source: subtexture 0.5.0 subtexture@1edad48
+# source: subtexture 0.5.0 subtexture@190cc68
 # source: git-lex 0.21.0 git-lex-kit-base@ddb5830
 # source: fm 0.1.0 git-lex-kit-base@ddb5830
 # source: md 0.2 git-lex-kit-base@ddb5830
 # source: git 0.3.0 git-lex-kit-base@ddb5830
 # source: git2 0.3.0 git-lex-kit-base@ddb5830
-# source: soul 0.15.0 git-lex-kit-soul@75381a6
+# source: soul 0.15.0 git-lex-kit-soul@c4095ba
 # source: copia 0.46.0 git-lex-kit-copia@8813c1b
 # source: ravel 0.8.0 git-lex-kit-ravel@7491509
 # source: pan 0.4.29 git-lex-kit-pan@cc81a9e
