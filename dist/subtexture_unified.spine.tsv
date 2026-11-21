@@ -1,5 +1,5 @@
 # ontology: subtexture_unified
-# source: subtexture 0.6.0 subtexture@471e348
+# source: subtexture 0.6.0 subtexture@4a5ea75
 # source: git-lex 0.22.0 git-lex-kit-base@752690a
 # source: fm 0.1.0 git-lex-kit-base@752690a
 # source: md 0.2 git-lex-kit-base@752690a
@@ -7,9 +7,9 @@
 # source: git2 0.3.0 git-lex-kit-base@752690a
 # source: soul 0.15.1 git-lex-kit-soul@1bbe085
 # source: copia 0.46.0 git-lex-kit-copia@8813c1b
-# source: ravel 0.9.0 git-lex-kit-ravel@7a891e9
+# source: ravel 0.9.2 git-lex-kit-ravel@f367254
 # source: pan 0.4.32 git-lex-kit-pan@1403cba
-# source: horae 0.1.0 horae2@af911f6
+# source: horae 0.1.0 horae2@11153fd
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -42,7 +42,7 @@
 <ontology/pan>	owl:versionInfo	"0.4.32"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
-<ontology/ravel>	owl:versionInfo	"0.9.0"
+<ontology/ravel>	owl:versionInfo	"0.9.2"
 <ontology/ravel>	rdf:type	owl:Ontology
 <ontology/ravel>	rdfs:label	"Ravel ontology"
 <ontology/soul>	owl:versionInfo	"0.15.1"
@@ -1757,6 +1757,10 @@ ravel:claimedSenderSoul	rdf:type	owl:DatatypeProperty
 ravel:claimedSenderSoul	rdfs:domain	ravel:Turn
 ravel:claimedSenderSoul	rdfs:label	"claimedSenderSoul"
 ravel:claimedSenderSoul	rdfs:range	xsd:string
+ravel:claimedSenderUser	rdf:type	owl:DatatypeProperty
+ravel:claimedSenderUser	rdfs:domain	ravel:Turn
+ravel:claimedSenderUser	rdfs:label	"claimedSenderUser"
+ravel:claimedSenderUser	rdfs:range	xsd:string
 ravel:detectionType	rdf:type	owl:DatatypeProperty
 ravel:detectionType	rdfs:label	"detectionType"
 ravel:detectionType	rdfs:range	xsd:string
