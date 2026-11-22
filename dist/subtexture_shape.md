@@ -1,4 +1,4 @@
-# subtexture shape — generated 2026-11-21 from the kits: subtexture 0.6.0, git-lex 0.22.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.15.1, copia 0.46.0, ravel 0.9.2, pan 0.4.32, horae 0.1.0
+# subtexture shape — generated 2026-11-22 from the kits: subtexture 0.6.0, git-lex 0.23.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.16.0, copia 0.47.0, ravel 0.9.2, pan 0.4.32, horae 0.1.0
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one, prop→Class? at most one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
@@ -12,11 +12,11 @@ NamedGraph < sd:NamedGraph  owner→Thing readableBy→Thing visibility{private|
 OntologyGraph < NamedGraph
 VisibilityValue = {private | shared | public}
 
-## git-lex 0.22.0
+## git-lex 0.23.0
 Thing < subtexture:Thing  id!→subtexture:Thing abstract createdDate:dateTime cue description fileId→File kitManaged:boolean relatedToId*→subtexture:Thing substrate title updatedDate:dateTime
 Note < Thing ⌂
 Query < Thing, subtexture:Query ⌂  parameter sparql
-Skill < Thing ⌂
+Skill < Thing ⌂  allowedTools argumentHint invocability{user|agent|both}
 CurrentGraph < NamedGraph, subtexture:DefaultGraph
 File
 LexHistoryGraph < NamedGraph
@@ -25,6 +25,7 @@ OntologyGraph < NamedGraph, subtexture:OntologyGraph
 Repo < git2:Repository  agentEmail agentName created:date genesisSha kit optionalKit version
 SpoEvent  assertedIn→git2:Commit retractedIn→git2:Commit
 no domain: name
+SkillInvocabilityValue = {user | agent | both}
 
 ## md 0.2
 no domain: externalLink:anyURI internalLink linksTo mentions unresolvedLink
@@ -55,7 +56,7 @@ Signature  email offsetMinutes:integer seconds:integer signatureName xsdDateTime
 Tag < Reference
 no domain: id
 
-## soul 0.15.1
+## soul 0.16.0
 Exploration < git-lex:Thing ⌂  explorationId explorationStatus{exploring|active|paused|concluded} findings hypothesis
 Foundation < git-lex:Thing  foundationId! author signatory
 Journal < git-lex:Thing ⌂  earthDate!:date soulDay!:integer emojimood journalId
@@ -63,15 +64,14 @@ Memory < git-lex:Thing ⌂  category{fact|preference|skill|observation|lesson|re
 Note < git-lex:Note ⌂  noteId topic
 Pursuit < git-lex:Thing ⌂  pursuitId
 Query < git-lex:Query, git-lex:Thing ⌂
-Skill < git-lex:Skill ⌂  skillDescription! skillId! skillAllowedTools skillArgumentHint skillInvocability{user|agent|both}
+Skill < git-lex:Skill, git-lex:Thing ⌂
 Soul < git-lex:Thing  soulId! alignment expertise role username visualSignature
 no domain: relatedTo
 CategoryValue = {fact | preference | skill | observation | lesson | reference | decision}
 ConfidenceValue = {certain | likely | hypothesis | hunch}
 ExplorationStatusValue = {exploring | active | paused | concluded}
-SkillInvocabilityValue = {user | agent | both}
 
-## copia 0.46.0
+## copia 0.47.0
 Action < git-lex:Thing ⌂  actionDescription actionPrompt shortDescription suggestsPose→Pose  = {dancing | doing-yoga | lying | posing | sitting | standing | swimming | writing}
 Being < Depictable, git-lex:Thing ⌂  beingId! beingDepictedBy beingDescription beingName sceneExpression sceneGaze scenePosture
 Brief < git-lex:Thing ⌂
@@ -87,6 +87,7 @@ Scenario < git-lex:Thing ⌂  scenarioConcept!
 ScenarioTake < git-lex:Thing ⌂  relatedToId→Place! relatedToId→Scenario! relatedToId→Being+ relatedToId→Outfit+
 Set < git-lex:Thing, subtexture:Set ⌂  setId! setDescription
 Shotlist < git-lex:Thing ⌂  shotlistMedium{image|video}  relatedToId→Brief!
+Skill < git-lex:Skill, git-lex:Thing ⌂
 Texture < git-lex:Thing ⌂  dateNoticed:date spark textureId textureKind
 Depictable  renderRule
 AffordanceValue = {wearable | holdable | prop}

@@ -19,7 +19,7 @@
     rdfs:label "Copia Kit Ontology" ;
     rdfs:comment "The agent's curated outward face + the CoPIA render data model. Soul-adapter. Optional add-on for soul." ;
     owl:imports soul: ;
-    owl:versionInfo "0.46.0" .
+    owl:versionInfo "0.47.0" .
 
 copia:Query a owl:Class ;
     rdfs:label "Query" ;
@@ -71,6 +71,14 @@ Each skill run in order - what it was told to do, and what came back.
 ## How it went
 After the frames land: where it told the story, where it drifted, and the shot number where it turned.
 """ ;
+    git-lex:foldered true .
+
+copia:Skill a owl:Class ;
+    rdfs:label "Skill" ;
+    rdfs:comment "A CoPIA-specific executable skill in Copia/Skill/<id>.md for shared visual creation workflows." ;
+    rdfs:subClassOf git-lex:Skill,
+        git-lex:Thing ;
+    git-lex:authoringGuidance "State when to activate this CoPIA skill and what inputs or steps it runs; reference companion scripts/ or references/ paths when used." ;
     git-lex:foldered true .
 
 copia:actionDescription a owl:DatatypeProperty ;
@@ -386,7 +394,7 @@ copia:writing a copia:Action ;
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.22.0" .
+    owl:versionInfo "0.23.0" .
 
 git-lex:CurrentGraph a owl:Class ;
     rdfs:label "CurrentGraph" ;
@@ -1408,7 +1416,7 @@ ravel:windowStart a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.15.1" .
+    owl:versionInfo "0.16.0" .
 
 soul:Query a owl:Class ;
     rdfs:label "Query" ;
@@ -1416,6 +1424,14 @@ soul:Query a owl:Class ;
     rdfs:subClassOf git-lex:Query,
         git-lex:Thing ;
     git-lex:authoringGuidance "Put the executable SPARQL 1.1 read query in the first fenced ```sparql code block in the body; declare each parameter in parameter as name[:kind][=default] and use it in the query as ?name." ;
+    git-lex:foldered true .
+
+soul:Skill a owl:Class ;
+    rdfs:label "Skill" ;
+    rdfs:comment "A capability the agent has — an executable workflow, technique, or area of competence in Soul/Skill/<id>.md." ;
+    rdfs:subClassOf git-lex:Skill,
+        git-lex:Thing ;
+    git-lex:authoringGuidance "State when to activate this skill and what inputs or steps it runs; reference companion scripts/ or references/ paths when used." ;
     git-lex:foldered true .
 
 soul:alignment a owl:DatatypeProperty ;
@@ -1517,24 +1533,6 @@ soul:signatory a owl:DatatypeProperty ;
     rdfs:comment "Squaddies and agents who have signed on in agreement to the foundation principles." ;
     rdfs:domain soul:Foundation ;
     rdfs:range xsd:string .
-
-soul:skillAllowedTools a owl:DatatypeProperty ;
-    rdfs:label "allowedTools" ;
-    rdfs:comment "Space-separated list of tools the skill may use without confirmation." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range xsd:string .
-
-soul:skillArgumentHint a owl:DatatypeProperty ;
-    rdfs:label "argumentHint" ;
-    rdfs:comment "Hint shown during autocomplete (e.g. '[read|write|status]')." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range xsd:string .
-
-soul:skillInvocability a owl:DatatypeProperty ;
-    rdfs:label "invocability" ;
-    rdfs:comment "Who can invoke this skill: 'user' (slash command), 'agent' (auto-triggered), 'both'." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range soul:SkillInvocabilityValue .
 
 soul:source a owl:DatatypeProperty ;
     rdfs:label "source" ;
@@ -2079,11 +2077,8 @@ git-lex:Note a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true .
 
-git-lex:Skill a owl:Class ;
-    rdfs:label "Skill" ;
-    rdfs:comment "An executable skill definition with instructions, scripts, or resources projected into agent substrate harnesses. Kit-specific skills (soul:Skill, copia:Skill) subclass this." ;
-    rdfs:subClassOf git-lex:Thing ;
-    git-lex:foldered true .
+git-lex:SkillInvocabilityValue a rdfs:Datatype ;
+    owl:oneOf ( "user" "agent" "both" ) .
 
 git-lex:abstract a owl:DatatypeProperty ;
     rdfs:label "abstract" ;
@@ -2091,6 +2086,18 @@ git-lex:abstract a owl:DatatypeProperty ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:string ;
     owl:equivalentProperty subtexture:abstract .
+
+git-lex:allowedTools a owl:DatatypeProperty ;
+    rdfs:label "allowedTools" ;
+    rdfs:comment "Space-separated tool names this skill may run without confirmation (e.g. 'Read Glob Grep Bash'); single string, not a YAML list." ;
+    rdfs:domain git-lex:Skill ;
+    rdfs:range xsd:string .
+
+git-lex:argumentHint a owl:DatatypeProperty ;
+    rdfs:label "argumentHint" ;
+    rdfs:comment "Short usage hint shown beside the slash command during autocomplete (e.g. '[read|write|status]')." ;
+    rdfs:domain git-lex:Skill ;
+    rdfs:range xsd:string .
 
 git-lex:createdDate a owl:DatatypeProperty ;
     rdfs:label "createdDate" ;
@@ -2120,6 +2127,12 @@ git-lex:id a owl:ObjectProperty ;
     rdfs:domain git-lex:Thing ;
     rdfs:range subtexture:Thing ;
     owl:equivalentProperty subtexture:id .
+
+git-lex:invocability a owl:DatatypeProperty ;
+    rdfs:label "invocability" ;
+    rdfs:comment "One of: user, agent, both. Who can invoke this skill ('user' slash command only, 'agent' auto-triggered only, or 'both', the default)." ;
+    rdfs:domain git-lex:Skill ;
+    rdfs:range git-lex:SkillInvocabilityValue .
 
 git-lex:kitManaged a owl:DatatypeProperty ;
     rdfs:label "kitManaged" ;
@@ -2660,9 +2673,6 @@ soul:Pursuit a owl:Class ;
     rdfs:subClassOf git-lex:Thing ;
     git-lex:foldered true .
 
-soul:SkillInvocabilityValue a rdfs:Datatype ;
-    owl:oneOf ( "user" "agent" "both" ) .
-
 soul:earthDate a owl:DatatypeProperty ;
     rdfs:label "earth date" ;
     rdfs:comment "The calendar date this journal entry covers." ;
@@ -2673,18 +2683,6 @@ soul:foundationId a owl:DatatypeProperty ;
     rdfs:label "foundation id" ;
     rdfs:comment "Identifier for FOUNDATION.md (typically 'foundation'); its RDF id is `<soul/Foundation/{foundationId}>`." ;
     rdfs:domain soul:Foundation ;
-    rdfs:range xsd:string .
-
-soul:skillDescription a owl:DatatypeProperty ;
-    rdfs:label "description" ;
-    rdfs:comment "What this skill does and when to use it." ;
-    rdfs:domain soul:Skill ;
-    rdfs:range xsd:string .
-
-soul:skillId a owl:DatatypeProperty ;
-    rdfs:label "skillId" ;
-    rdfs:comment "Unique identifier for this skill." ;
-    rdfs:domain soul:Skill ;
     rdfs:range xsd:string .
 
 soul:soulDay a owl:DatatypeProperty ;
@@ -3260,6 +3258,22 @@ copia:Dream a owl:Class ;
         git-lex:Thing ;
     git-lex:foldered true .
 
+git-lex:Skill a owl:Class ;
+    rdfs:label "Skill" ;
+    rdfs:comment "An executable skill definition with instructions, scripts, or resources projected into agent substrate harnesses. Kit-specific skills (soul:Skill, copia:Skill) subclass this." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:invocability ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:allowedTools ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:argumentHint ],
+        git-lex:Thing ;
+    git-lex:authoringGuidance "State when to activate this skill and what inputs or steps it runs; reference companion scripts/ or references/ paths when used." ;
+    git-lex:foldered true .
+
 git2:IndexEntry a owl:Class ;
     rdfs:label "IndexEntry" ;
     rdfs:comment "A single file at a commit (git2::IndexEntry): a full repo-relative path bound to a blob id. git-lex materializes these by reading a commit's tree into an index (read_tree over commit.tree()), giving a flat list of every file present at that commit with its full path — never the mutable staging index. The flat 'what files are here and where' view; git-lex does not model git's internal tree-object nesting." .
@@ -3295,18 +3309,6 @@ ravel:NamedGraph a owl:Class ;
             owl:maxCardinality 1 ;
             owl:onProperty ravel:visibility ],
         subtexture:NamedGraph .
-
-soul:Skill a owl:Class ;
-    rdfs:label "Skill" ;
-    rdfs:comment "A capability the agent has — a tool, technique, or area of competence." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty soul:skillId ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty soul:skillDescription ],
-        git-lex:Skill ;
-    git-lex:foldered true .
 
 subtexture:DefaultGraph a owl:Class ;
     rdfs:label "Default graph" ;
@@ -3776,6 +3778,12 @@ git-lex:Thing a owl:Class ;
     rdfs:label "Thing" ;
     rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the eight universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `substrate`, `kitManaged`)." ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:substrate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality 1 ;
+            owl:onProperty git-lex:kitManaged ],
+        [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty git-lex:id ],
         [ a owl:Restriction ;
@@ -3793,12 +3801,6 @@ git-lex:Thing a owl:Class ;
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty git-lex:updatedDate ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty git-lex:substrate ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty git-lex:kitManaged ],
         subtexture:Thing .
 
 copia:Moment a owl:Class ;

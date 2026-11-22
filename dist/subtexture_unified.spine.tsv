@@ -1,15 +1,15 @@
 # ontology: subtexture_unified
-# source: subtexture 0.6.0 subtexture@4a5ea75
-# source: git-lex 0.22.0 git-lex-kit-base@752690a
-# source: fm 0.1.0 git-lex-kit-base@752690a
-# source: md 0.2 git-lex-kit-base@752690a
-# source: git 0.3.0 git-lex-kit-base@752690a
-# source: git2 0.3.0 git-lex-kit-base@752690a
-# source: soul 0.15.1 git-lex-kit-soul@1bbe085
-# source: copia 0.46.0 git-lex-kit-copia@8813c1b
+# source: subtexture 0.6.0 subtexture@493c44e
+# source: git-lex 0.23.0 git-lex-kit-base@e23d392
+# source: fm 0.1.0 git-lex-kit-base@e23d392
+# source: md 0.2 git-lex-kit-base@e23d392
+# source: git 0.3.0 git-lex-kit-base@e23d392
+# source: git2 0.3.0 git-lex-kit-base@e23d392
+# source: soul 0.16.0 git-lex-kit-soul@db23e29
+# source: copia 0.47.0 git-lex-kit-copia@7e589d1
 # source: ravel 0.9.2 git-lex-kit-ravel@f367254
 # source: pan 0.4.32 git-lex-kit-pan@1403cba
-# source: horae 0.1.0 horae2@11153fd
+# source: horae 0.1.0 horae2@b924c3c
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -29,10 +29,10 @@
 
 ?s	?p	?o
 <ontology/copia>	owl:imports	<ontology/soul/>
-<ontology/copia>	owl:versionInfo	"0.46.0"
+<ontology/copia>	owl:versionInfo	"0.47.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
-<ontology/git-lex/>	owl:versionInfo	"0.22.0"
+<ontology/git-lex/>	owl:versionInfo	"0.23.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
 <ontology/horae>	owl:imports	<ontology/subtexture>
@@ -45,7 +45,7 @@
 <ontology/ravel>	owl:versionInfo	"0.9.2"
 <ontology/ravel>	rdf:type	owl:Ontology
 <ontology/ravel>	rdfs:label	"Ravel ontology"
-<ontology/soul>	owl:versionInfo	"0.15.1"
+<ontology/soul>	owl:versionInfo	"0.16.0"
 <ontology/soul>	rdf:type	owl:Ontology
 <ontology/soul>	rdfs:label	"Soul Kit Ontology"
 <ontology/subtexture>	owl:versionInfo	"0.6.0"
@@ -123,6 +123,11 @@ copia:Shotlist	git-lex:foldered	"true"^^xsd:boolean
 copia:Shotlist	rdf:type	owl:Class
 copia:Shotlist	rdfs:label	"Shotlist"
 copia:Shotlist	rdfs:subClassOf	git-lex:Thing
+copia:Skill	git-lex:foldered	"true"^^xsd:boolean
+copia:Skill	rdf:type	owl:Class
+copia:Skill	rdfs:label	"Skill"
+copia:Skill	rdfs:subClassOf	git-lex:Skill
+copia:Skill	rdfs:subClassOf	git-lex:Thing
 copia:Texture	git-lex:foldered	"true"^^xsd:boolean
 copia:Texture	rdf:type	owl:Class
 copia:Texture	rdfs:label	"Texture"
@@ -717,6 +722,7 @@ git-lex:Skill	git-lex:foldered	"true"^^xsd:boolean
 git-lex:Skill	rdf:type	owl:Class
 git-lex:Skill	rdfs:label	"Skill"
 git-lex:Skill	rdfs:subClassOf	git-lex:Thing
+git-lex:SkillInvocabilityValue	rdf:type	rdfs:Datatype
 git-lex:SpoEvent	rdf:type	owl:Class
 git-lex:SpoEvent	rdfs:label	"SpoEvent"
 git-lex:Thing	rdf:type	owl:Class
@@ -735,6 +741,14 @@ git-lex:agentName	rdf:type	owl:DatatypeProperty
 git-lex:agentName	rdfs:domain	git-lex:Repo
 git-lex:agentName	rdfs:label	"agentName"
 git-lex:agentName	rdfs:range	xsd:string
+git-lex:allowedTools	rdf:type	owl:DatatypeProperty
+git-lex:allowedTools	rdfs:domain	git-lex:Skill
+git-lex:allowedTools	rdfs:label	"allowedTools"
+git-lex:allowedTools	rdfs:range	xsd:string
+git-lex:argumentHint	rdf:type	owl:DatatypeProperty
+git-lex:argumentHint	rdfs:domain	git-lex:Skill
+git-lex:argumentHint	rdfs:label	"argumentHint"
+git-lex:argumentHint	rdfs:range	xsd:string
 git-lex:assertedIn	rdf:type	owl:ObjectProperty
 git-lex:assertedIn	rdfs:domain	git-lex:SpoEvent
 git-lex:assertedIn	rdfs:label	"asserted in"
@@ -788,6 +802,10 @@ git-lex:id	rdf:type	owl:ObjectProperty
 git-lex:id	rdfs:domain	git-lex:Thing
 git-lex:id	rdfs:label	"id"
 git-lex:id	rdfs:range	subtexture:Thing
+git-lex:invocability	rdf:type	owl:DatatypeProperty
+git-lex:invocability	rdfs:domain	git-lex:Skill
+git-lex:invocability	rdfs:label	"invocability"
+git-lex:invocability	rdfs:range	git-lex:SkillInvocabilityValue
 git-lex:kit	rdf:type	owl:DatatypeProperty
 git-lex:kit	rdfs:domain	git-lex:Repo
 git-lex:kit	rdfs:label	"kit"
@@ -1891,7 +1909,7 @@ soul:Skill	git-lex:foldered	"true"^^xsd:boolean
 soul:Skill	rdf:type	owl:Class
 soul:Skill	rdfs:label	"Skill"
 soul:Skill	rdfs:subClassOf	git-lex:Skill
-soul:SkillInvocabilityValue	rdf:type	rdfs:Datatype
+soul:Skill	rdfs:subClassOf	git-lex:Thing
 soul:Soul	rdf:type	owl:Class
 soul:Soul	rdfs:label	"Soul"
 soul:Soul	rdfs:subClassOf	git-lex:Thing
@@ -1969,26 +1987,6 @@ soul:signatory	rdf:type	owl:DatatypeProperty
 soul:signatory	rdfs:domain	soul:Foundation
 soul:signatory	rdfs:label	"signatory"
 soul:signatory	rdfs:range	xsd:string
-soul:skillAllowedTools	rdf:type	owl:DatatypeProperty
-soul:skillAllowedTools	rdfs:domain	soul:Skill
-soul:skillAllowedTools	rdfs:label	"allowedTools"
-soul:skillAllowedTools	rdfs:range	xsd:string
-soul:skillArgumentHint	rdf:type	owl:DatatypeProperty
-soul:skillArgumentHint	rdfs:domain	soul:Skill
-soul:skillArgumentHint	rdfs:label	"argumentHint"
-soul:skillArgumentHint	rdfs:range	xsd:string
-soul:skillDescription	rdf:type	owl:DatatypeProperty
-soul:skillDescription	rdfs:domain	soul:Skill
-soul:skillDescription	rdfs:label	"description"
-soul:skillDescription	rdfs:range	xsd:string
-soul:skillId	rdf:type	owl:DatatypeProperty
-soul:skillId	rdfs:domain	soul:Skill
-soul:skillId	rdfs:label	"skillId"
-soul:skillId	rdfs:range	xsd:string
-soul:skillInvocability	rdf:type	owl:DatatypeProperty
-soul:skillInvocability	rdfs:domain	soul:Skill
-soul:skillInvocability	rdfs:label	"invocability"
-soul:skillInvocability	rdfs:range	soul:SkillInvocabilityValue
 soul:soulDay	rdf:type	owl:DatatypeProperty
 soul:soulDay	rdfs:domain	soul:Journal
 soul:soulDay	rdfs:label	"soul day"
