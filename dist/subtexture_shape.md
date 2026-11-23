@@ -1,4 +1,4 @@
-# subtexture shape — generated 2026-11-22 from the kits: subtexture 0.7.0, git-lex 0.24.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.16.1, copia 0.47.0, ravel 0.10.0, pan 0.4.32, horae 0.1.0
+# subtexture shape — generated 2026-11-22 from the kits: subtexture 0.7.0, git-lex 0.24.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.16.1, copia 0.47.0, ravel 0.10.0, pan 0.4.33, horae 0.1.0
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one, prop→Class? at most one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
@@ -105,7 +105,7 @@ TranscriptGraph < NamedGraph, subtexture:DefaultGraph
 no domain: atTurn→Turn detectionType detectorName exhibits readerName textOrigin{authored|tool_result}
 TextOriginValue = {authored | tool_result}
 
-## pan 0.4.32
+## pan 0.4.33
 Aesthetics < Node  aestheticScore!:decimal isUtility:boolean
 AudioSet < MediaSet
 Caption < Node
@@ -119,7 +119,7 @@ Instance < Node  fsRoot! instanceMode! listenPort!:integer localGraph primaryGra
 Label < Node
 Media < Node  mediaPath! mediaType! sourceFile! captionData→Enrichment enrichmentCompleteDate:dateTime isPicked:boolean isRejected:boolean longCaption mediaCreatedDate:dateTime rating{0..5} renderPrompt renderRequestDate:dateTime renderRequestInformation shortCaption thumbnail→Thumbnail vectorData→Enrichment
 MediaSet < Node, subtexture:Set  relatedToId→Query?
-Node < subtexture:Thing  id!→subtexture:Thing bbox createdDate:dateTime description descriptor dim:integer height:integer model modelPromptPath path precision producedDate:dateTime provider relatedToId*→subtexture:Thing score:decimal text title updatedDate:dateTime vectorPath width:integer
+Node < subtexture:Thing  id!→subtexture:Thing bbox createdDate:dateTime description descriptor dim:integer enrichmentModel height:integer modelPromptPath path precision producedDate:dateTime provider relatedToId*→subtexture:Thing score:decimal text title updatedDate:dateTime vectorPath width:integer
 Pose < Node  keypoints! overlayPath
 Query < Node, subtexture:Query  sparql! parameter
 Region < Node  maskPath polygon

@@ -8,7 +8,7 @@
 # source: soul 0.16.1 git-lex-kit-soul@d00bff4
 # source: copia 0.47.0 git-lex-kit-copia@7e589d1
 # source: ravel 0.10.0 git-lex-kit-ravel@050f92b
-# source: pan 0.4.32 git-lex-kit-pan@1403cba
+# source: pan 0.4.33 git-lex-kit-pan@0dc788f
 # source: horae 0.1.0 horae2@b924c3c
 @base <https://repolex.ai/>
 @prefix sd: <http://www.w3.org/ns/sparql-service-description#>
@@ -39,7 +39,7 @@
 <ontology/horae>	owl:versionInfo	"0.1.0"
 <ontology/horae>	rdf:type	owl:Ontology
 <ontology/horae>	rdfs:label	"Horae Ontology"
-<ontology/pan>	owl:versionInfo	"0.4.32"
+<ontology/pan>	owl:versionInfo	"0.4.33"
 <ontology/pan>	rdf:type	owl:Ontology
 <ontology/pan>	rdfs:label	"Pan media store ontology"
 <ontology/ravel>	owl:versionInfo	"0.10.0"
@@ -1406,6 +1406,10 @@ pan:enrichmentCompleteDate	rdf:type	owl:DatatypeProperty
 pan:enrichmentCompleteDate	rdfs:domain	pan:Media
 pan:enrichmentCompleteDate	rdfs:label	"enrichment complete date"
 pan:enrichmentCompleteDate	rdfs:range	xsd:dateTime
+pan:enrichmentModel	rdf:type	owl:DatatypeProperty
+pan:enrichmentModel	rdfs:domain	pan:Node
+pan:enrichmentModel	rdfs:label	"enrichment model"
+pan:enrichmentModel	rdfs:range	xsd:string
 pan:faceData	rdf:type	owl:ObjectProperty
 pan:faceData	rdfs:domain	pan:Image
 pan:faceData	rdfs:label	"face data"
@@ -1523,10 +1527,6 @@ pan:mediaType	rdf:type	owl:DatatypeProperty
 pan:mediaType	rdfs:domain	pan:Media
 pan:mediaType	rdfs:label	"media type"
 pan:mediaType	rdfs:range	xsd:string
-pan:model	rdf:type	owl:DatatypeProperty
-pan:model	rdfs:domain	pan:Node
-pan:model	rdfs:label	"model"
-pan:model	rdfs:range	xsd:string
 pan:modelPromptPath	rdf:type	owl:DatatypeProperty
 pan:modelPromptPath	rdfs:domain	pan:Node
 pan:modelPromptPath	rdfs:label	"prompt path"

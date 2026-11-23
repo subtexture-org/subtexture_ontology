@@ -957,7 +957,7 @@ horae:relatedToId a owl:ObjectProperty ;
 <https://repolex.ai/ontology/pan> a owl:Ontology ;
     rdfs:label "Pan media store ontology" ;
     rdfs:comment "Identity, location, timing and model-derived enrichment facts Pan records for stored media." ;
-    owl:versionInfo "0.4.32" .
+    owl:versionInfo "0.4.33" .
 
 pan:AudioSet a owl:Class ;
     rdfs:label "AudioSet" ;
@@ -972,7 +972,7 @@ pan:Caption a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:producedDate ],
@@ -992,7 +992,7 @@ pan:Embedding a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:producedDate ],
@@ -1017,7 +1017,7 @@ pan:Label a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:producedDate ],
@@ -1037,7 +1037,7 @@ pan:TextLine a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:producedDate ],
@@ -2796,7 +2796,7 @@ pan:Aesthetics a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:producedDate ],
@@ -2816,7 +2816,7 @@ pan:Face a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:producedDate ],
@@ -2848,7 +2848,7 @@ pan:Pose a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:producedDate ],
@@ -2868,7 +2868,7 @@ pan:Region a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:producedDate ],
@@ -3050,7 +3050,7 @@ pan:Depth a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         pan:Node .
 
 pan:MediaSet a owl:Class ;
@@ -3529,8 +3529,8 @@ git:Commit a owl:Class ;
     rdfs:label "Commit" ;
     rdfs:comment "A git commit object." .
 
-pan:model a owl:DatatypeProperty ;
-    rdfs:label "model" ;
+pan:enrichmentModel a owl:DatatypeProperty ;
+    rdfs:label "enrichment model" ;
     rdfs:comment "The model that produced this record, as configured for the endpoint that ran. Data, not identity." ;
     rdfs:domain pan:Node ;
     rdfs:range xsd:string .
@@ -3569,7 +3569,7 @@ pan:Enrichment a owl:Class ;
             owl:onProperty pan:id ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
-            owl:onProperty pan:model ],
+            owl:onProperty pan:enrichmentModel ],
         [ a owl:Restriction ;
             owl:cardinality 1 ;
             owl:onProperty pan:path ],
