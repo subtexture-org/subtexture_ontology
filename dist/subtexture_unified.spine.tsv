@@ -1,11 +1,11 @@
 # ontology: subtexture_unified
-# source: subtexture 0.6.0 subtexture@493c44e
-# source: git-lex 0.23.0 git-lex-kit-base@e23d392
-# source: fm 0.1.0 git-lex-kit-base@e23d392
-# source: md 0.2 git-lex-kit-base@e23d392
-# source: git 0.3.0 git-lex-kit-base@e23d392
-# source: git2 0.3.0 git-lex-kit-base@e23d392
-# source: soul 0.16.0 git-lex-kit-soul@db23e29
+# source: subtexture 0.7.0 subtexture@74db63e
+# source: git-lex 0.24.0 git-lex-kit-base@46101dc
+# source: fm 0.1.0 git-lex-kit-base@46101dc
+# source: md 0.2 git-lex-kit-base@46101dc
+# source: git 0.3.0 git-lex-kit-base@46101dc
+# source: git2 0.3.0 git-lex-kit-base@46101dc
+# source: soul 0.16.1 git-lex-kit-soul@d00bff4
 # source: copia 0.47.0 git-lex-kit-copia@7e589d1
 # source: ravel 0.9.2 git-lex-kit-ravel@f367254
 # source: pan 0.4.32 git-lex-kit-pan@1403cba
@@ -32,7 +32,7 @@
 <ontology/copia>	owl:versionInfo	"0.47.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
-<ontology/git-lex/>	owl:versionInfo	"0.23.0"
+<ontology/git-lex/>	owl:versionInfo	"0.24.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
 <ontology/horae>	owl:imports	<ontology/subtexture>
@@ -45,10 +45,10 @@
 <ontology/ravel>	owl:versionInfo	"0.9.2"
 <ontology/ravel>	rdf:type	owl:Ontology
 <ontology/ravel>	rdfs:label	"Ravel ontology"
-<ontology/soul>	owl:versionInfo	"0.16.0"
+<ontology/soul>	owl:versionInfo	"0.16.1"
 <ontology/soul>	rdf:type	owl:Ontology
 <ontology/soul>	rdfs:label	"Soul Kit Ontology"
-<ontology/subtexture>	owl:versionInfo	"0.6.0"
+<ontology/subtexture>	owl:versionInfo	"0.7.0"
 <ontology/subtexture>	rdf:type	owl:Ontology
 <ontology/subtexture>	rdfs:label	"Subtexture Base Ontology"
 copia:Action	git-lex:foldered	"true"^^xsd:boolean
@@ -753,6 +753,11 @@ git-lex:assertedIn	rdf:type	owl:ObjectProperty
 git-lex:assertedIn	rdfs:domain	git-lex:SpoEvent
 git-lex:assertedIn	rdfs:label	"asserted in"
 git-lex:assertedIn	rdfs:range	git2:Commit
+git-lex:author	owl:equivalentProperty	subtexture:author
+git-lex:author	rdf:type	owl:DatatypeProperty
+git-lex:author	rdfs:domain	git-lex:Thing
+git-lex:author	rdfs:label	"author"
+git-lex:author	rdfs:range	xsd:string
 git-lex:authoringGuidance	rdf:type	owl:AnnotationProperty
 git-lex:authoringGuidance	rdfs:domain	owl:Class
 git-lex:authoringGuidance	rdfs:label	"authoringGuidance"
@@ -1917,10 +1922,6 @@ soul:alignment	rdf:type	owl:DatatypeProperty
 soul:alignment	rdfs:domain	soul:Soul
 soul:alignment	rdfs:label	"alignment"
 soul:alignment	rdfs:range	xsd:string
-soul:author	rdf:type	owl:DatatypeProperty
-soul:author	rdfs:domain	soul:Foundation
-soul:author	rdfs:label	"author"
-soul:author	rdfs:range	xsd:string
 soul:category	rdf:type	owl:DatatypeProperty
 soul:category	rdfs:domain	soul:Memory
 soul:category	rdfs:label	"category"
@@ -2033,6 +2034,10 @@ subtexture:abstract	rdf:type	owl:DatatypeProperty
 subtexture:abstract	rdfs:domain	subtexture:Thing
 subtexture:abstract	rdfs:label	"abstract"
 subtexture:abstract	rdfs:range	xsd:string
+subtexture:author	rdf:type	owl:DatatypeProperty
+subtexture:author	rdfs:domain	subtexture:Thing
+subtexture:author	rdfs:label	"author"
+subtexture:author	rdfs:range	xsd:string
 subtexture:createdDate	rdf:type	owl:DatatypeProperty
 subtexture:createdDate	rdfs:domain	subtexture:Thing
 subtexture:createdDate	rdfs:label	"createdDate"

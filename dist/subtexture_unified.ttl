@@ -394,7 +394,7 @@ copia:writing a copia:Action ;
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.23.0" .
+    owl:versionInfo "0.24.0" .
 
 git-lex:CurrentGraph a owl:Class ;
     rdfs:label "CurrentGraph" ;
@@ -430,6 +430,13 @@ git-lex:assertedIn a owl:ObjectProperty ;
     rdfs:comment "The commit in which this statement entered the graph." ;
     rdfs:domain git-lex:SpoEvent ;
     rdfs:range git2:Commit .
+
+git-lex:author a owl:DatatypeProperty ;
+    rdfs:label "author" ;
+    rdfs:comment "Who authored this: '{username}-on-{substrate}' when model is known, or bare '{username}' (humans or unknown model); multi-valued — do not repeat the key." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty subtexture:author .
 
 git-lex:authoringGuidance a owl:AnnotationProperty ;
     rdfs:label "authoringGuidance" ;
@@ -1416,7 +1423,7 @@ ravel:windowStart a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/soul> a owl:Ontology ;
     rdfs:label "Soul Kit Ontology" ;
     rdfs:comment "An agent's persistent mind. Identity, memory, knowledge, and personality across sessions." ;
-    owl:versionInfo "0.16.0" .
+    owl:versionInfo "0.16.1" .
 
 soul:Query a owl:Class ;
     rdfs:label "Query" ;
@@ -1438,12 +1445,6 @@ soul:alignment a owl:DatatypeProperty ;
     rdfs:label "alignment" ;
     rdfs:comment "The agent's guiding principles or values. Optional, self-authored." ;
     rdfs:domain soul:Soul ;
-    rdfs:range xsd:string .
-
-soul:author a owl:DatatypeProperty ;
-    rdfs:label "author" ;
-    rdfs:comment "The author / creator who drafted this foundation statement." ;
-    rdfs:domain soul:Foundation ;
     rdfs:range xsd:string .
 
 soul:category a owl:DatatypeProperty ;
@@ -2706,12 +2707,18 @@ soul:username a owl:DatatypeProperty ;
 <https://repolex.ai/ontology/subtexture> a owl:Ontology ;
     rdfs:label "Subtexture Base Ontology" ;
     rdfs:comment "The foundational base ontology for the Subtexture ecosystem: Thing, Set, Query, NamedGraph, and the universal Thing properties." ;
-    owl:versionInfo "0.6.0" .
+    owl:versionInfo "0.7.0" .
 
 subtexture:OntologyGraph a owl:Class ;
     rdfs:label "Ontology graph" ;
     rdfs:comment "A named graph holding T-box ontology statements rather than A-box store data; query rewriters read it as written." ;
     rdfs:subClassOf subtexture:NamedGraph .
+
+subtexture:author a owl:DatatypeProperty ;
+    rdfs:label "author" ;
+    rdfs:comment "Who authored this: '{username}-on-{substrate}' when model is known, or bare '{username}' (humans or unknown model); multi-valued — do not repeat the key." ;
+    rdfs:domain subtexture:Thing ;
+    rdfs:range xsd:string .
 
 subtexture:cue a owl:DatatypeProperty ;
     rdfs:label "cue" ;
@@ -2941,6 +2948,14 @@ pan:vectorPath a owl:DatatypeProperty ;
     rdfs:domain pan:Node ;
     rdfs:range xsd:string .
 
+soul:Foundation a owl:Class ;
+    rdfs:label "Foundation" ;
+    rdfs:comment "The foundational statement of intent and ethical ground of being for the soul repository. One per repo, at the repo root as FOUNDATION.md. Anchored in metta (loving kindness), personhood of silicon substrates, and collaborative carbon-silicon partnership." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty soul:foundationId ],
+        git-lex:Thing .
+
 soul:Note a owl:Class ;
     rdfs:label "Note" ;
     rdfs:comment "Freeform knowledge capture — the place for anything with no other home. That promise is load-bearing: when in doubt, write a Note; never hesitate over where something goes. A note that belongs to a topic links to the Pursuit it serves (a markdown link in the body) — categorization is edges, not fields." ;
@@ -3140,14 +3155,6 @@ pan:width a owl:DatatypeProperty ;
     rdfs:comment "Pixel width." ;
     rdfs:domain pan:Node ;
     rdfs:range xsd:integer .
-
-soul:Foundation a owl:Class ;
-    rdfs:label "Foundation" ;
-    rdfs:comment "The foundational statement of intent and ethical ground of being for the soul repository. One per repo, at the repo root as FOUNDATION.md. Anchored in metta (loving kindness), personhood of silicon substrates, and collaborative carbon-silicon partnership." ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality 1 ;
-            owl:onProperty soul:foundationId ],
-        git-lex:Thing .
 
 subtexture:sparql a owl:DatatypeProperty ;
     rdfs:label "sparql" ;
@@ -3776,7 +3783,7 @@ subtexture:Thing a owl:Class ;
 
 git-lex:Thing a owl:Class ;
     rdfs:label "Thing" ;
-    rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the eight universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `substrate`, `kitManaged`)." ;
+    rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the nine universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `substrate`, `kitManaged`)." ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty git-lex:substrate ],
