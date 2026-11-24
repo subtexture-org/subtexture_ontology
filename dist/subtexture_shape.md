@@ -1,4 +1,4 @@
-# subtexture shape — generated 2026-11-22 from the kits: subtexture 0.7.0, git-lex 0.24.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.16.1, copia 0.47.0, ravel 0.10.0, pan 0.4.33, horae 0.1.0
+# subtexture shape — generated 2026-11-23 from the kits: subtexture 0.7.0, git-lex 0.25.0, fm 0.1.0, md 0.2, git 0.3.0, git2 0.3.0, soul 0.16.1, copia 0.47.0, ravel 0.10.0, pan 0.4.33, horae 0.1.0
 # Vocabulary IRIs: https://repolex.ai/ontology/<kit>/<Term>.  Instance IRIs: https://repolex.ai/<app>/<Class>/<id>.
 # Frontmatter keys are <kit>.<Class>.<property> and bind to the Thing named by git-lex:id; undotted keys (title, tags) bind to the File node under fm:.
 # Notation: Class < Super | ⌂ foldered (a markdown file under <Kit>/<Class>/) | prop! required | prop* multi-valued (declared) | prop→Class! exactly one link of that class required, prop→Class+ at least one, prop→Class? at most one | prop→Class object link | prop:type non-string | prop{a|b} enumerated
@@ -12,8 +12,8 @@ NamedGraph < sd:NamedGraph  owner→Thing readableBy→Thing visibility{private|
 OntologyGraph < NamedGraph
 VisibilityValue = {private | shared | public}
 
-## git-lex 0.24.0
-Thing < subtexture:Thing  id!→subtexture:Thing abstract author createdDate:dateTime cue description fileId→File kitManaged:boolean relatedToId*→subtexture:Thing substrate title updatedDate:dateTime
+## git-lex 0.25.0
+Thing < subtexture:Thing  id!→subtexture:Thing abstract author createdDate:dateTime cue description fileId→File kitManaged:boolean relatedToId*→subtexture:Thing title updatedDate:dateTime
 Note < Thing ⌂
 Query < Thing, subtexture:Query ⌂  parameter sparql
 Skill < Thing ⌂  allowedTools argumentHint invocability{user|agent|both}

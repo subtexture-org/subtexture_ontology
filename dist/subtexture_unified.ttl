@@ -394,7 +394,7 @@ copia:writing a copia:Action ;
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.24.0" .
+    owl:versionInfo "0.25.0" .
 
 git-lex:CurrentGraph a owl:Class ;
     rdfs:label "CurrentGraph" ;
@@ -2103,7 +2103,7 @@ git-lex:argumentHint a owl:DatatypeProperty ;
 
 git-lex:createdDate a owl:DatatypeProperty ;
     rdfs:label "createdDate" ;
-    rdfs:comment "When this document was first written, ISO-8601 with offset. Maintained by git-lex — do not hand-edit." ;
+    rdfs:comment "DERIVED at sync into NamedGraph/now from git commit history — when this document was first committed; never authored in frontmatter." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:dateTime ;
     owl:equivalentProperty subtexture:createdDate .
@@ -2156,12 +2156,6 @@ git-lex:sparql a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     owl:equivalentProperty subtexture:sparql .
 
-git-lex:substrate a owl:DatatypeProperty ;
-    rdfs:label "substrate" ;
-    rdfs:comment "The model that last saved this document, as its exact id (claude-fable-5). Maintained by git-lex on save — do not hand-edit or guess it." ;
-    rdfs:domain git-lex:Thing ;
-    rdfs:range xsd:string .
-
 git-lex:title a owl:DatatypeProperty ;
     rdfs:label "title" ;
     rdfs:comment "One short name for this Thing — what a listing or a search result shows. Single-valued." ;
@@ -2171,7 +2165,7 @@ git-lex:title a owl:DatatypeProperty ;
 
 git-lex:updatedDate a owl:DatatypeProperty ;
     rdfs:label "updatedDate" ;
-    rdfs:comment "When this document last changed, ISO-8601 with offset. Maintained by git-lex on save — do not hand-edit." ;
+    rdfs:comment "DERIVED at sync into NamedGraph/now from git commit history — when this document last changed (mechanical commits skipped); never authored in frontmatter." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:dateTime ;
     owl:equivalentProperty subtexture:updatedDate .
@@ -3784,11 +3778,8 @@ subtexture:Thing a owl:Class ;
 
 git-lex:Thing a owl:Class ;
     rdfs:label "Thing" ;
-    rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the nine universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `substrate`, `kitManaged`)." ;
+    rdfs:comment "An entity backed by a git-lex document, with its own identity and lifetime independent of the file path (`git-lex:File` is the address; `git-lex:Thing` is the lifetime). Sits under `subtexture:Thing`, bridging the nine universal properties via `owl:equivalentProperty` and adding document-carrier fields (`fileId`, `kitManaged`)." ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty git-lex:substrate ],
-        [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty git-lex:kitManaged ],
         [ a owl:Restriction ;

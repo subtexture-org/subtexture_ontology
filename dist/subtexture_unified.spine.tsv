@@ -1,12 +1,12 @@
 # ontology: subtexture_unified
-# source: subtexture 0.7.0 subtexture@74db63e
-# source: git-lex 0.24.0 git-lex-kit-base@46101dc
-# source: fm 0.1.0 git-lex-kit-base@46101dc
-# source: md 0.2 git-lex-kit-base@46101dc
-# source: git 0.3.0 git-lex-kit-base@46101dc
-# source: git2 0.3.0 git-lex-kit-base@46101dc
+# source: subtexture 0.7.0 subtexture@691b843
+# source: git-lex 0.25.0 git-lex-kit-base@5b58a56
+# source: fm 0.1.0 git-lex-kit-base@5b58a56
+# source: md 0.2 git-lex-kit-base@5b58a56
+# source: git 0.3.0 git-lex-kit-base@5b58a56
+# source: git2 0.3.0 git-lex-kit-base@5b58a56
 # source: soul 0.16.1 git-lex-kit-soul@d00bff4
-# source: copia 0.47.0 git-lex-kit-copia@7e589d1
+# source: copia 0.47.0 git-lex-kit-copia@c8d87c9
 # source: ravel 0.10.0 git-lex-kit-ravel@050f92b
 # source: pan 0.4.33 git-lex-kit-pan@0dc788f
 # source: horae 0.1.0 horae2@b924c3c
@@ -32,7 +32,7 @@
 <ontology/copia>	owl:versionInfo	"0.47.0"
 <ontology/copia>	rdf:type	owl:Ontology
 <ontology/copia>	rdfs:label	"Copia Kit Ontology"
-<ontology/git-lex/>	owl:versionInfo	"0.24.0"
+<ontology/git-lex/>	owl:versionInfo	"0.25.0"
 <ontology/git-lex/>	rdf:type	owl:Ontology
 <ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
 <ontology/horae>	owl:imports	<ontology/subtexture>
@@ -858,10 +858,6 @@ git-lex:sparql	rdf:type	owl:DatatypeProperty
 git-lex:sparql	rdfs:domain	git-lex:Query
 git-lex:sparql	rdfs:label	"sparql"
 git-lex:sparql	rdfs:range	xsd:string
-git-lex:substrate	rdf:type	owl:DatatypeProperty
-git-lex:substrate	rdfs:domain	git-lex:Thing
-git-lex:substrate	rdfs:label	"substrate"
-git-lex:substrate	rdfs:range	xsd:string
 git-lex:title	owl:equivalentProperty	subtexture:title
 git-lex:title	rdf:type	owl:DatatypeProperty
 git-lex:title	rdfs:domain	git-lex:Thing
