@@ -35,7 +35,7 @@ Outputs land in `dist/`:
 ## Sources
 
 `scripts/sources.py` lists them. They are read from the **kit** repos under
-`~/repos/repolex-ai/git-lex-kit-*`, because the kit is what every soul installs;
+`~/repos/subtexture-org/git-lex-kit-*`, because the kit is what every soul installs;
 a unified file should agree with what is deployed, not with a draft. The lane is
 app source → kit → repolex.ai, run by `subtexture/tools/ontology-publish`.
 
