@@ -1,0 +1,2780 @@
+# ontology: subtexture_unified
+# source: subtexture 0.8.0 subtexture@693a58b
+# source: git-lex 0.26.0 git-lex-kit-base@dbdf662
+# source: fm 0.1.0 git-lex-kit-base@dbdf662
+# source: md 0.2 git-lex-kit-base@dbdf662
+# source: git 0.3.0 git-lex-kit-base@dbdf662
+# source: git2 0.3.0 git-lex-kit-base@dbdf662
+# source: soul 0.16.2 git-lex-kit-soul@f3627c8
+# source: copia 0.50.1 git-lex-kit-copia@4665272
+# source: squad 0.2.1 git-lex-kit-squad@a8b47ed
+# source: pan 0.4.34 pan@27cdd3c
+# source: ravel 0.11.0 ravel@edbaa56
+# source: horae 0.1.1 horae@3ad6d70
+# source: punctum 0.2.0 punctum@0e686da
+# source: canon 0.3 git-lex-kit-canon@4ceda08
+# source: commonplace 0.3.0 git-lex-kit-commonplace@ec50831
+# source: autoknow 0.3.2 git-lex-kit-autoknow@9b9ca6c
+@base <https://subtexture.org/>
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#>
+@prefix git2: <https://subtexture.org/ontology/git-lex/git2/>
+@prefix autoknow: <https://subtexture.org/ontology/kit/autoknow/>
+@prefix git: <https://subtexture.org/ontology/git-lex/git/>
+@prefix lex: <https://subtexture.org/ontology/git-lex/lex/>
+@prefix commonplace: <https://subtexture.org/ontology/commonplace/>
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+@prefix subtexture: <https://subtexture.org/ontology/subtexture/>
+@prefix md: <https://subtexture.org/ontology/git-lex/md/>
+@prefix git-lex: <https://subtexture.org/ontology/git-lex/>
+@prefix punctum: <https://subtexture.org/ontology/punctum/>
+@prefix copia: <https://subtexture.org/ontology/copia/>
+@prefix squad: <https://subtexture.org/ontology/squad/>
+@prefix ravel: <https://subtexture.org/ontology/ravel/>
+@prefix horae: <https://subtexture.org/ontology/horae/>
+@prefix canon: <https://subtexture.org/ontology/canon/>
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+@prefix soul: <https://subtexture.org/ontology/soul/>
+@prefix pan: <https://subtexture.org/ontology/pan/>
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+@prefix owl: <http://www.w3.org/2002/07/owl#>
+
+?s	?p	?o
+<ontology/canon/>	owl:versionInfo	"0.3"
+<ontology/canon/>	rdf:type	owl:Ontology
+<ontology/canon/>	rdfs:label	"Canon Kit Ontology"
+<ontology/commonplace>	owl:versionInfo	"0.3.0"
+<ontology/commonplace>	rdf:type	owl:Ontology
+<ontology/commonplace>	rdfs:label	"Commonplace Kit Ontology"
+<ontology/copia>	owl:imports	<ontology/soul/>
+<ontology/copia>	owl:versionInfo	"0.50.1"
+<ontology/copia>	rdf:type	owl:Ontology
+<ontology/copia>	rdfs:label	"Copia Kit Ontology"
+<ontology/git-lex/>	owl:versionInfo	"0.26.0"
+<ontology/git-lex/>	rdf:type	owl:Ontology
+<ontology/git-lex/>	rdfs:label	"git-lex Core Ontology"
+<ontology/horae>	owl:imports	<ontology/subtexture>
+<ontology/horae>	owl:versionInfo	"0.1.1"
+<ontology/horae>	rdf:type	owl:Ontology
+<ontology/horae>	rdfs:label	"Horae Ontology"
+<ontology/kit/autoknow>	owl:versionInfo	"0.3.2"
+<ontology/kit/autoknow>	rdf:type	owl:Ontology
+<ontology/kit/autoknow>	rdfs:label	"AutoKnow Kit Ontology"
+<ontology/pan>	owl:versionInfo	"0.4.34"
+<ontology/pan>	rdf:type	owl:Ontology
+<ontology/pan>	rdfs:label	"Pan media store ontology"
+<ontology/punctum>	owl:imports	<ontology/subtexture>
+<ontology/punctum>	owl:versionInfo	"0.2.0"
+<ontology/punctum>	rdf:type	owl:Ontology
+<ontology/punctum>	rdfs:label	"Punctum Ontology"
+<ontology/ravel>	owl:versionInfo	"0.11.0"
+<ontology/ravel>	rdf:type	owl:Ontology
+<ontology/ravel>	rdfs:label	"Ravel ontology"
+<ontology/soul>	owl:versionInfo	"0.16.2"
+<ontology/soul>	rdf:type	owl:Ontology
+<ontology/soul>	rdfs:label	"Soul Kit Ontology"
+<ontology/squad>	owl:versionInfo	"0.2.1"
+<ontology/squad>	rdf:type	owl:Ontology
+<ontology/squad>	rdfs:label	"Squad Kit Ontology"
+<ontology/subtexture>	owl:versionInfo	"0.8.0"
+<ontology/subtexture>	rdf:type	owl:Ontology
+<ontology/subtexture>	rdfs:label	"Subtexture Base Ontology"
+autoknow:Entity	git-lex:foldered	"true"^^xsd:boolean
+autoknow:Entity	rdf:type	owl:Class
+autoknow:Entity	rdfs:label	"Entity"
+autoknow:Entity	rdfs:subClassOf	git-lex:Thing
+autoknow:ExtractionStatusValue	rdf:type	rdfs:Datatype
+autoknow:Source	git-lex:foldered	"true"^^xsd:boolean
+autoknow:Source	rdf:type	owl:Class
+autoknow:Source	rdfs:label	"Source"
+autoknow:Source	rdfs:subClassOf	git-lex:Thing
+autoknow:SourceTypeValue	rdf:type	rdfs:Datatype
+autoknow:capturedDate	rdf:type	owl:DatatypeProperty
+autoknow:capturedDate	rdfs:domain	autoknow:Source
+autoknow:capturedDate	rdfs:label	"captured date"
+autoknow:capturedDate	rdfs:range	xsd:dateTime
+autoknow:entityDescription	rdf:type	owl:DatatypeProperty
+autoknow:entityDescription	rdfs:domain	autoknow:Entity
+autoknow:entityDescription	rdfs:label	"entity description"
+autoknow:entityDescription	rdfs:range	xsd:string
+autoknow:entityId	rdf:type	owl:DatatypeProperty
+autoknow:entityId	rdfs:domain	autoknow:Entity
+autoknow:entityId	rdfs:label	"entity id"
+autoknow:entityId	rdfs:range	xsd:string
+autoknow:entityType	rdf:type	owl:DatatypeProperty
+autoknow:entityType	rdfs:domain	autoknow:Entity
+autoknow:entityType	rdfs:label	"entity type"
+autoknow:entityType	rdfs:range	xsd:string
+autoknow:extractionStatus	rdf:type	owl:DatatypeProperty
+autoknow:extractionStatus	rdfs:domain	autoknow:Source
+autoknow:extractionStatus	rdfs:label	"extraction status"
+autoknow:extractionStatus	rdfs:range	autoknow:ExtractionStatusValue
+autoknow:mentionCount	rdf:type	owl:DatatypeProperty
+autoknow:mentionCount	rdfs:domain	autoknow:Entity
+autoknow:mentionCount	rdfs:label	"mention count"
+autoknow:mentionCount	rdfs:range	xsd:integer
+autoknow:messageCount	rdf:type	owl:DatatypeProperty
+autoknow:messageCount	rdfs:domain	autoknow:Source
+autoknow:messageCount	rdfs:label	"message count"
+autoknow:messageCount	rdfs:range	xsd:integer
+autoknow:sourceId	rdf:type	owl:DatatypeProperty
+autoknow:sourceId	rdfs:domain	autoknow:Source
+autoknow:sourceId	rdfs:label	"source id"
+autoknow:sourceId	rdfs:range	xsd:string
+autoknow:sourceName	rdf:type	owl:DatatypeProperty
+autoknow:sourceName	rdfs:domain	autoknow:Source
+autoknow:sourceName	rdfs:label	"source name"
+autoknow:sourceName	rdfs:range	xsd:string
+autoknow:sourceType	rdf:type	owl:DatatypeProperty
+autoknow:sourceType	rdfs:domain	autoknow:Source
+autoknow:sourceType	rdfs:label	"source type"
+autoknow:sourceType	rdfs:range	autoknow:SourceTypeValue
+autoknow:updatedDate	rdf:type	owl:DatatypeProperty
+autoknow:updatedDate	rdfs:domain	autoknow:Source
+autoknow:updatedDate	rdfs:label	"updated date"
+autoknow:updatedDate	rdfs:range	xsd:dateTime
+canon:ConfidenceValue	rdf:type	rdfs:Datatype
+canon:FetcherValue	rdf:type	rdfs:Datatype
+canon:Interest	rdf:type	owl:Class
+canon:Interest	rdfs:label	"Interest"
+canon:Interest	rdfs:subClassOf	lex:Information
+canon:Note	rdf:type	owl:Class
+canon:Note	rdfs:label	"Note"
+canon:Note	rdfs:subClassOf	lex:Information
+canon:Person	rdf:type	owl:Class
+canon:Person	rdfs:label	"Person"
+canon:Person	rdfs:subClassOf	lex:Physical
+canon:PersonStatusValue	rdf:type	rdfs:Datatype
+canon:Place	rdf:type	owl:Class
+canon:Place	rdfs:label	"Place"
+canon:Place	rdfs:subClassOf	lex:Physical
+canon:PlaceTypeValue	rdf:type	rdfs:Datatype
+canon:PriorityValue	rdf:type	rdfs:Datatype
+canon:Query	git-lex:foldered	"true"^^xsd:boolean
+canon:Query	rdf:type	owl:Class
+canon:Query	rdfs:label	"Query"
+canon:Query	rdfs:subClassOf	git-lex:Query
+canon:Query	rdfs:subClassOf	git-lex:Thing
+canon:SourceFormatValue	rdf:type	rdfs:Datatype
+canon:Summary	rdf:type	owl:Class
+canon:Summary	rdfs:label	"Summary"
+canon:Summary	rdfs:subClassOf	lex:Information
+canon:SummaryTypeValue	rdf:type	rdfs:Datatype
+canon:Text	rdf:type	owl:Class
+canon:Text	rdfs:label	"Text"
+canon:Text	rdfs:subClassOf	lex:Information
+canon:Thing	rdf:type	owl:Class
+canon:Thing	rdfs:label	"Thing"
+canon:Thing	rdfs:subClassOf	lex:Concept
+canon:ThingTypeValue	rdf:type	rdfs:Datatype
+canon:affiliation	rdf:type	owl:ObjectProperty
+canon:affiliation	rdfs:domain	canon:Person
+canon:affiliation	rdfs:label	"affiliation"
+canon:aka	rdf:type	owl:DatatypeProperty
+canon:aka	rdfs:domain	canon:Person
+canon:aka	rdfs:label	"also known as"
+canon:aka	rdfs:range	xsd:string
+canon:bornOn	rdf:type	owl:DatatypeProperty
+canon:bornOn	rdfs:domain	canon:Person
+canon:bornOn	rdfs:label	"born on"
+canon:bornOn	rdfs:range	xsd:date
+canon:candidateReferent	rdf:type	owl:ObjectProperty
+canon:candidateReferent	rdfs:label	"candidate referent"
+canon:confidence	rdf:type	owl:DatatypeProperty
+canon:confidence	rdfs:label	"confidence"
+canon:confidence	rdfs:range	canon:ConfidenceValue
+canon:coordinates	rdf:type	owl:DatatypeProperty
+canon:coordinates	rdfs:domain	canon:Place
+canon:coordinates	rdfs:label	"coordinates"
+canon:coordinates	rdfs:range	xsd:string
+canon:country	rdf:type	owl:DatatypeProperty
+canon:country	rdfs:domain	canon:Place
+canon:country	rdfs:label	"country"
+canon:country	rdfs:range	xsd:string
+canon:createdBy	rdf:type	owl:ObjectProperty
+canon:createdBy	rdfs:domain	canon:Thing
+canon:createdBy	rdfs:label	"created by"
+canon:createdOn	rdf:type	owl:DatatypeProperty
+canon:createdOn	rdfs:domain	canon:Thing
+canon:createdOn	rdfs:label	"created on"
+canon:createdOn	rdfs:range	xsd:date
+canon:diedOn	rdf:type	owl:DatatypeProperty
+canon:diedOn	rdfs:domain	canon:Person
+canon:diedOn	rdfs:label	"died on"
+canon:diedOn	rdfs:range	xsd:date
+canon:fullName	rdf:type	owl:DatatypeProperty
+canon:fullName	rdfs:domain	canon:Person
+canon:fullName	rdfs:label	"full name"
+canon:fullName	rdfs:range	xsd:string
+canon:homepage	rdf:type	owl:DatatypeProperty
+canon:homepage	rdfs:domain	canon:Person
+canon:homepage	rdfs:label	"homepage"
+canon:homepage	rdfs:range	xsd:anyURI
+canon:interestDomain	rdf:type	owl:DatatypeProperty
+canon:interestDomain	rdfs:domain	canon:Interest
+canon:interestDomain	rdfs:label	"interest domain"
+canon:interestDomain	rdfs:range	xsd:string
+canon:interestKind	rdf:type	owl:DatatypeProperty
+canon:interestKind	rdfs:domain	canon:Interest
+canon:interestKind	rdfs:label	"interest kind"
+canon:interestKind	rdfs:range	xsd:string
+canon:interestQuery	rdf:type	owl:DatatypeProperty
+canon:interestQuery	rdfs:domain	canon:Interest
+canon:interestQuery	rdfs:label	"interest query"
+canon:interestQuery	rdfs:range	xsd:string
+canon:knownFor	rdf:type	owl:DatatypeProperty
+canon:knownFor	rdfs:domain	canon:Person
+canon:knownFor	rdfs:label	"known for"
+canon:knownFor	rdfs:range	xsd:string
+canon:locatedIn	rdf:type	owl:ObjectProperty
+canon:locatedIn	rdfs:domain	canon:Place
+canon:locatedIn	rdfs:label	"located in"
+canon:locatedIn	rdfs:range	canon:Place
+canon:lowValue	rdf:type	owl:DatatypeProperty
+canon:lowValue	rdfs:label	"low value"
+canon:lowValue	rdfs:range	xsd:boolean
+canon:mentionText	rdf:type	owl:DatatypeProperty
+canon:mentionText	rdfs:label	"mention text"
+canon:mentionText	rdfs:range	xsd:string
+canon:mentions	rdf:type	owl:ObjectProperty
+canon:mentions	rdfs:label	"mentions"
+canon:noteKind	rdf:type	owl:DatatypeProperty
+canon:noteKind	rdfs:domain	canon:Note
+canon:noteKind	rdfs:label	"note kind"
+canon:noteKind	rdfs:range	xsd:string
+canon:occurredOn	rdf:type	owl:DatatypeProperty
+canon:occurredOn	rdfs:label	"occurred on"
+canon:occurredOn	rdfs:range	xsd:date
+canon:partOf	rdf:type	owl:ObjectProperty
+canon:partOf	rdfs:domain	canon:Thing
+canon:partOf	rdfs:label	"part of"
+canon:partOf	rdfs:range	canon:Thing
+canon:period	rdf:type	owl:DatatypeProperty
+canon:period	rdfs:label	"period"
+canon:period	rdfs:range	xsd:string
+canon:personStatus	rdf:type	owl:DatatypeProperty
+canon:personStatus	rdfs:domain	canon:Person
+canon:personStatus	rdfs:label	"person status"
+canon:personStatus	rdfs:range	canon:PersonStatusValue
+canon:placeType	rdf:type	owl:DatatypeProperty
+canon:placeType	rdfs:domain	canon:Place
+canon:placeType	rdfs:label	"place type"
+canon:placeType	rdfs:range	canon:PlaceTypeValue
+canon:precededBy	rdf:type	owl:ObjectProperty
+canon:precededBy	rdfs:domain	canon:Thing
+canon:precededBy	rdfs:label	"preceded by"
+canon:precededBy	rdfs:range	canon:Thing
+canon:priority	rdf:type	owl:DatatypeProperty
+canon:priority	rdfs:label	"priority"
+canon:priority	rdfs:range	canon:PriorityValue
+canon:publishable	rdf:type	owl:DatatypeProperty
+canon:publishable	rdfs:label	"publishable"
+canon:publishable	rdfs:range	xsd:boolean
+canon:relatedTo	rdf:type	owl:ObjectProperty
+canon:relatedTo	rdfs:label	"related to"
+canon:role	rdf:type	owl:DatatypeProperty
+canon:role	rdfs:domain	canon:Person
+canon:role	rdfs:label	"role"
+canon:role	rdfs:range	xsd:string
+canon:seedInterest	rdf:type	owl:ObjectProperty
+canon:seedInterest	rdfs:domain	canon:Text
+canon:seedInterest	rdfs:label	"seed interest"
+canon:seedInterest	rdfs:range	canon:Interest
+canon:seededBy	rdf:type	owl:ObjectProperty
+canon:seededBy	rdfs:domain	canon:Interest
+canon:seededBy	rdfs:label	"seeded by"
+canon:sourceAuthor	rdf:type	owl:DatatypeProperty
+canon:sourceAuthor	rdfs:domain	canon:Text
+canon:sourceAuthor	rdfs:label	"source author"
+canon:sourceAuthor	rdfs:range	xsd:string
+canon:sourceDumpPath	rdf:type	owl:DatatypeProperty
+canon:sourceDumpPath	rdfs:domain	canon:Text
+canon:sourceDumpPath	rdfs:label	"source dump path"
+canon:sourceDumpPath	rdfs:range	xsd:string
+canon:sourceFetchedAt	rdf:type	owl:DatatypeProperty
+canon:sourceFetchedAt	rdfs:domain	canon:Text
+canon:sourceFetchedAt	rdfs:label	"source fetched at"
+canon:sourceFetchedAt	rdfs:range	xsd:dateTime
+canon:sourceFetcher	rdf:type	owl:DatatypeProperty
+canon:sourceFetcher	rdfs:domain	canon:Text
+canon:sourceFetcher	rdfs:label	"source fetcher"
+canon:sourceFetcher	rdfs:range	canon:FetcherValue
+canon:sourceFormat	rdf:type	owl:DatatypeProperty
+canon:sourceFormat	rdfs:domain	canon:Text
+canon:sourceFormat	rdfs:label	"source format"
+canon:sourceFormat	rdfs:range	canon:SourceFormatValue
+canon:sourceLicense	rdf:type	owl:DatatypeProperty
+canon:sourceLicense	rdfs:domain	canon:Text
+canon:sourceLicense	rdfs:label	"source license"
+canon:sourceLicense	rdfs:range	xsd:string
+canon:sourcePublishedOn	rdf:type	owl:DatatypeProperty
+canon:sourcePublishedOn	rdfs:domain	canon:Text
+canon:sourcePublishedOn	rdfs:label	"source published on"
+canon:sourcePublishedOn	rdfs:range	xsd:date
+canon:sourceQuery	rdf:type	owl:DatatypeProperty
+canon:sourceQuery	rdfs:domain	canon:Text
+canon:sourceQuery	rdfs:label	"source query"
+canon:sourceQuery	rdfs:range	xsd:string
+canon:sourceUrl	rdf:type	owl:DatatypeProperty
+canon:sourceUrl	rdfs:domain	canon:Text
+canon:sourceUrl	rdfs:label	"source url"
+canon:sourceUrl	rdfs:range	xsd:anyURI
+canon:stageConverted	rdf:type	owl:DatatypeProperty
+canon:stageConverted	rdfs:label	"stage: converted"
+canon:stageConverted	rdfs:range	xsd:boolean
+canon:stageEvicted	rdf:type	owl:DatatypeProperty
+canon:stageEvicted	rdfs:label	"stage: evicted"
+canon:stageEvicted	rdfs:range	xsd:boolean
+canon:stageFetched	rdf:type	owl:DatatypeProperty
+canon:stageFetched	rdfs:label	"stage: fetched"
+canon:stageFetched	rdfs:range	xsd:boolean
+canon:stageNeedsReview	rdf:type	owl:DatatypeProperty
+canon:stageNeedsReview	rdfs:label	"stage: needs review"
+canon:stageNeedsReview	rdfs:range	xsd:boolean
+canon:stageReviewed	rdf:type	owl:DatatypeProperty
+canon:stageReviewed	rdfs:label	"stage: reviewed"
+canon:stageReviewed	rdfs:range	xsd:boolean
+canon:stageRoughExtracted	rdf:type	owl:DatatypeProperty
+canon:stageRoughExtracted	rdfs:label	"stage: rough extracted"
+canon:stageRoughExtracted	rdfs:range	xsd:boolean
+canon:stageSummarized	rdf:type	owl:DatatypeProperty
+canon:stageSummarized	rdfs:label	"stage: summarized"
+canon:stageSummarized	rdfs:range	xsd:boolean
+canon:stageWikified	rdf:type	owl:DatatypeProperty
+canon:stageWikified	rdfs:label	"stage: wikified"
+canon:stageWikified	rdfs:range	xsd:boolean
+canon:stale	rdf:type	owl:DatatypeProperty
+canon:stale	rdfs:domain	canon:Summary
+canon:stale	rdfs:label	"stale"
+canon:stale	rdfs:range	xsd:boolean
+canon:succeededBy	owl:inverseOf	canon:precededBy
+canon:succeededBy	rdf:type	owl:ObjectProperty
+canon:succeededBy	rdfs:domain	canon:Thing
+canon:succeededBy	rdfs:label	"succeeded by"
+canon:succeededBy	rdfs:range	canon:Thing
+canon:summarizes	rdf:type	owl:ObjectProperty
+canon:summarizes	rdfs:domain	canon:Summary
+canon:summarizes	rdfs:label	"summarizes"
+canon:summarizes	rdfs:range	canon:Text
+canon:summaryAuthor	rdf:type	owl:DatatypeProperty
+canon:summaryAuthor	rdfs:domain	canon:Summary
+canon:summaryAuthor	rdfs:label	"summary author"
+canon:summaryAuthor	rdfs:range	xsd:string
+canon:summaryType	rdf:type	owl:DatatypeProperty
+canon:summaryType	rdfs:domain	canon:Summary
+canon:summaryType	rdfs:label	"summary type"
+canon:summaryType	rdfs:range	canon:SummaryTypeValue
+canon:thingType	rdf:type	owl:DatatypeProperty
+canon:thingType	rdfs:domain	canon:Thing
+canon:thingType	rdfs:label	"thing type"
+canon:thingType	rdfs:range	canon:ThingTypeValue
+canon:wikidata	rdf:type	owl:DatatypeProperty
+canon:wikidata	rdfs:label	"wikidata"
+canon:wikidata	rdfs:range	xsd:string
+canon:wordCount	rdf:type	owl:DatatypeProperty
+canon:wordCount	rdfs:label	"word count"
+canon:wordCount	rdfs:range	xsd:integer
+commonplace:Bookmark	git-lex:foldered	"true"^^xsd:boolean
+commonplace:Bookmark	rdf:type	owl:Class
+commonplace:Bookmark	rdfs:label	"Bookmark"
+commonplace:Bookmark	rdfs:subClassOf	git-lex:Thing
+commonplace:BookmarkStatusValue	rdf:type	rdfs:Datatype
+commonplace:FetchStatusValue	rdf:type	rdfs:Datatype
+commonplace:Insight	git-lex:foldered	"true"^^xsd:boolean
+commonplace:Insight	rdf:type	owl:Class
+commonplace:Insight	rdfs:label	"Insight"
+commonplace:Insight	rdfs:subClassOf	git-lex:Thing
+commonplace:PageSource	git-lex:foldered	"true"^^xsd:boolean
+commonplace:PageSource	rdf:type	owl:Class
+commonplace:PageSource	rdfs:label	"PageSource"
+commonplace:PageSource	rdfs:subClassOf	git-lex:Thing
+commonplace:Query	git-lex:foldered	"true"^^xsd:boolean
+commonplace:Query	rdf:type	owl:Class
+commonplace:Query	rdfs:label	"Query"
+commonplace:Query	rdfs:subClassOf	git-lex:Query
+commonplace:Query	rdfs:subClassOf	git-lex:Thing
+commonplace:Subject	git-lex:foldered	"true"^^xsd:boolean
+commonplace:Subject	rdf:type	owl:Class
+commonplace:Subject	rdfs:label	"Subject"
+commonplace:Subject	rdfs:subClassOf	git-lex:Thing
+commonplace:SubjectKind	git-lex:foldered	"true"^^xsd:boolean
+commonplace:SubjectKind	rdf:type	owl:Class
+commonplace:SubjectKind	rdfs:label	"SubjectKind"
+commonplace:SubjectKind	rdfs:subClassOf	git-lex:Thing
+commonplace:WorthValue	rdf:type	rdfs:Datatype
+commonplace:bookmarkId	rdf:type	owl:DatatypeProperty
+commonplace:bookmarkId	rdfs:domain	commonplace:Bookmark
+commonplace:bookmarkId	rdfs:label	"bookmarkId"
+commonplace:bookmarkId	rdfs:range	xsd:string
+commonplace:bookmarkStatus	rdf:type	owl:DatatypeProperty
+commonplace:bookmarkStatus	rdfs:domain	commonplace:Bookmark
+commonplace:bookmarkStatus	rdfs:label	"bookmarkStatus"
+commonplace:bookmarkStatus	rdfs:range	commonplace:BookmarkStatusValue
+commonplace:fetchStatus	rdf:type	owl:DatatypeProperty
+commonplace:fetchStatus	rdfs:domain	commonplace:PageSource
+commonplace:fetchStatus	rdfs:label	"fetchStatus"
+commonplace:fetchStatus	rdfs:range	commonplace:FetchStatusValue
+commonplace:fetchedDate	rdf:type	owl:DatatypeProperty
+commonplace:fetchedDate	rdfs:domain	commonplace:PageSource
+commonplace:fetchedDate	rdfs:label	"fetchedDate"
+commonplace:fetchedDate	rdfs:range	xsd:dateTime
+commonplace:finalUrl	rdf:type	owl:DatatypeProperty
+commonplace:finalUrl	rdfs:domain	commonplace:PageSource
+commonplace:finalUrl	rdfs:label	"finalUrl"
+commonplace:finalUrl	rdfs:range	xsd:anyURI
+commonplace:insightId	rdf:type	owl:DatatypeProperty
+commonplace:insightId	rdfs:domain	commonplace:Insight
+commonplace:insightId	rdfs:label	"insightId"
+commonplace:insightId	rdfs:range	xsd:string
+commonplace:pageSourceId	rdf:type	owl:DatatypeProperty
+commonplace:pageSourceId	rdfs:domain	commonplace:PageSource
+commonplace:pageSourceId	rdfs:label	"pageSourceId"
+commonplace:pageSourceId	rdfs:range	xsd:string
+commonplace:savedDate	rdf:type	owl:DatatypeProperty
+commonplace:savedDate	rdfs:domain	commonplace:Bookmark
+commonplace:savedDate	rdfs:label	"savedDate"
+commonplace:savedDate	rdfs:range	xsd:dateTime
+commonplace:source	rdf:type	owl:DatatypeProperty
+commonplace:source	rdfs:domain	commonplace:Bookmark
+commonplace:source	rdfs:label	"source"
+commonplace:source	rdfs:range	xsd:string
+commonplace:sourceId	rdf:type	owl:DatatypeProperty
+commonplace:sourceId	rdfs:domain	commonplace:Bookmark
+commonplace:sourceId	rdfs:label	"sourceId"
+commonplace:sourceId	rdfs:range	xsd:string
+commonplace:subjectId	rdf:type	owl:DatatypeProperty
+commonplace:subjectId	rdfs:domain	commonplace:Subject
+commonplace:subjectId	rdfs:label	"subjectId"
+commonplace:subjectId	rdfs:range	xsd:string
+commonplace:subjectKind	rdf:type	owl:ObjectProperty
+commonplace:subjectKind	rdfs:domain	commonplace:Subject
+commonplace:subjectKind	rdfs:label	"subjectKind"
+commonplace:subjectKind	rdfs:range	commonplace:SubjectKind
+commonplace:subjectKindId	rdf:type	owl:DatatypeProperty
+commonplace:subjectKindId	rdfs:domain	commonplace:SubjectKind
+commonplace:subjectKindId	rdfs:label	"subjectKindId"
+commonplace:subjectKindId	rdfs:range	xsd:string
+commonplace:url	rdf:type	owl:DatatypeProperty
+commonplace:url	rdfs:domain	commonplace:Bookmark
+commonplace:url	rdfs:label	"url"
+commonplace:url	rdfs:range	xsd:anyURI
+commonplace:worth	rdf:type	owl:DatatypeProperty
+commonplace:worth	rdfs:domain	commonplace:Bookmark
+commonplace:worth	rdfs:label	"worth"
+commonplace:worth	rdfs:range	commonplace:WorthValue
+copia:Action	git-lex:foldered	"true"^^xsd:boolean
+copia:Action	rdf:type	owl:Class
+copia:Action	rdfs:label	"Action"
+copia:Action	rdfs:subClassOf	git-lex:Thing
+copia:AffordanceValue	rdf:type	rdfs:Datatype
+copia:Being	git-lex:foldered	"true"^^xsd:boolean
+copia:Being	rdf:type	owl:Class
+copia:Being	rdfs:label	"Being"
+copia:Being	rdfs:subClassOf	copia:Depictable
+copia:Being	rdfs:subClassOf	git-lex:Thing
+copia:Brief	git-lex:foldered	"true"^^xsd:boolean
+copia:Brief	rdf:type	owl:Class
+copia:Brief	rdfs:label	"Brief"
+copia:Brief	rdfs:subClassOf	git-lex:Thing
+copia:Depictable	rdf:type	owl:Class
+copia:Depictable	rdfs:label	"Depictable"
+copia:Dream	git-lex:foldered	"true"^^xsd:boolean
+copia:Dream	rdf:type	owl:Class
+copia:Dream	rdfs:label	"Dream"
+copia:Dream	rdfs:subClassOf	git-lex:Thing
+copia:FamiliarLookNote	git-lex:foldered	"true"^^xsd:boolean
+copia:FamiliarLookNote	rdf:type	owl:Class
+copia:FamiliarLookNote	rdfs:label	"FamiliarLookNote"
+copia:FamiliarLookNote	rdfs:subClassOf	git-lex:Thing
+copia:Item	git-lex:foldered	"true"^^xsd:boolean
+copia:Item	rdf:type	owl:Class
+copia:Item	rdfs:label	"Item"
+copia:Item	rdfs:subClassOf	copia:Depictable
+copia:Item	rdfs:subClassOf	git-lex:Thing
+copia:LookScoreValue	owl:onDatatype	xsd:integer
+copia:LookScoreValue	rdf:type	rdfs:Datatype
+copia:LookScoreValue	rdfs:label	"look score value"
+copia:MediumValue	rdf:type	rdfs:Datatype
+copia:Moment	rdf:type	owl:Class
+copia:Moment	rdfs:label	"Moment"
+copia:Moment	rdfs:subClassOf	git-lex:Thing
+copia:Note	git-lex:foldered	"true"^^xsd:boolean
+copia:Note	rdf:type	owl:Class
+copia:Note	rdfs:label	"Note"
+copia:Note	rdfs:subClassOf	git-lex:Note
+copia:Note	rdfs:subClassOf	git-lex:Thing
+copia:OriginValue	rdf:type	rdfs:Datatype
+copia:Outfit	git-lex:foldered	"true"^^xsd:boolean
+copia:Outfit	rdf:type	owl:Class
+copia:Outfit	rdfs:label	"Outfit"
+copia:Outfit	rdfs:subClassOf	copia:Depictable
+copia:Outfit	rdfs:subClassOf	git-lex:Thing
+copia:Place	git-lex:foldered	"true"^^xsd:boolean
+copia:Place	rdf:type	owl:Class
+copia:Place	rdfs:label	"Place"
+copia:Place	rdfs:subClassOf	copia:Depictable
+copia:Place	rdfs:subClassOf	git-lex:Thing
+copia:Pose	rdf:type	owl:Class
+copia:Pose	rdfs:label	"Pose"
+copia:Pose	rdfs:subClassOf	git-lex:Thing
+copia:Query	git-lex:foldered	"true"^^xsd:boolean
+copia:Query	rdf:type	owl:Class
+copia:Query	rdfs:label	"Query"
+copia:Query	rdfs:subClassOf	git-lex:Query
+copia:Query	rdfs:subClassOf	git-lex:Thing
+copia:Scenario	git-lex:foldered	"true"^^xsd:boolean
+copia:Scenario	rdf:type	owl:Class
+copia:Scenario	rdfs:label	"Scenario"
+copia:Scenario	rdfs:subClassOf	git-lex:Thing
+copia:ScenarioTake	git-lex:foldered	"true"^^xsd:boolean
+copia:ScenarioTake	rdf:type	owl:Class
+copia:ScenarioTake	rdfs:label	"ScenarioTake"
+copia:ScenarioTake	rdfs:subClassOf	git-lex:Thing
+copia:Set	git-lex:foldered	"true"^^xsd:boolean
+copia:Set	rdf:type	owl:Class
+copia:Set	rdfs:label	"Set"
+copia:Set	rdfs:subClassOf	git-lex:Thing
+copia:Set	rdfs:subClassOf	subtexture:Set
+copia:Shotlist	git-lex:foldered	"true"^^xsd:boolean
+copia:Shotlist	rdf:type	owl:Class
+copia:Shotlist	rdfs:label	"Shotlist"
+copia:Shotlist	rdfs:subClassOf	git-lex:Thing
+copia:Skill	git-lex:foldered	"true"^^xsd:boolean
+copia:Skill	rdf:type	owl:Class
+copia:Skill	rdfs:label	"Skill"
+copia:Skill	rdfs:subClassOf	git-lex:Skill
+copia:Skill	rdfs:subClassOf	git-lex:Thing
+copia:Texture	git-lex:foldered	"true"^^xsd:boolean
+copia:Texture	rdf:type	owl:Class
+copia:Texture	rdfs:label	"Texture"
+copia:Texture	rdfs:subClassOf	git-lex:Thing
+copia:action	rdf:type	owl:ObjectProperty
+copia:action	rdfs:domain	copia:Moment
+copia:action	rdfs:label	"action"
+copia:action	rdfs:range	copia:Action
+copia:actionDescription	rdf:type	owl:DatatypeProperty
+copia:actionDescription	rdfs:domain	copia:Action
+copia:actionDescription	rdfs:label	"action description"
+copia:actionDescription	rdfs:range	xsd:string
+copia:actionPrompt	rdf:type	owl:DatatypeProperty
+copia:actionPrompt	rdfs:domain	copia:Action
+copia:actionPrompt	rdfs:label	"action prompt"
+copia:actionPrompt	rdfs:range	xsd:string
+copia:aestheticAppeal	rdf:type	owl:DatatypeProperty
+copia:aestheticAppeal	rdfs:domain	copia:Moment
+copia:aestheticAppeal	rdfs:label	"aesthetic appeal"
+copia:aestheticAppeal	rdfs:range	xsd:decimal
+copia:aestheticTechnical	rdf:type	owl:DatatypeProperty
+copia:aestheticTechnical	rdfs:domain	copia:Moment
+copia:aestheticTechnical	rdfs:label	"aesthetic technical"
+copia:aestheticTechnical	rdfs:range	xsd:decimal
+copia:affordance	rdf:type	owl:DatatypeProperty
+copia:affordance	rdfs:domain	copia:Item
+copia:affordance	rdfs:label	"affordance"
+copia:affordance	rdfs:range	copia:AffordanceValue
+copia:arabesque	copia:shortDescription	"balanced on one leg, the other extended straight back and high, the body a long graceful diagonal line"
+copia:arabesque	rdf:type	copia:Pose
+copia:arabesque	rdfs:label	"arabesque"
+copia:beingDepictedBy	rdf:type	owl:DatatypeProperty
+copia:beingDepictedBy	rdfs:domain	copia:Being
+copia:beingDepictedBy	rdfs:label	"being depicted by"
+copia:beingDepictedBy	rdfs:range	xsd:string
+copia:beingDescription	rdf:type	owl:DatatypeProperty
+copia:beingDescription	rdfs:domain	copia:Being
+copia:beingDescription	rdfs:label	"being description"
+copia:beingDescription	rdfs:range	xsd:string
+copia:beingId	rdf:type	owl:DatatypeProperty
+copia:beingId	rdfs:domain	copia:Being
+copia:beingId	rdfs:label	"beingId"
+copia:beingId	rdfs:range	xsd:string
+copia:beingName	rdf:type	owl:DatatypeProperty
+copia:beingName	rdfs:domain	copia:Being
+copia:beingName	rdfs:label	"being name"
+copia:beingName	rdfs:range	xsd:string
+copia:bent-over-desk	copia:shortDescription	"torso inclined forward over a low surface, one forearm resting on it, head and shoulders angled down toward the hands"
+copia:bent-over-desk	rdf:type	copia:Pose
+copia:bent-over-desk	rdfs:label	"bent-over-desk"
+copia:caption	rdf:type	owl:DatatypeProperty
+copia:caption	rdfs:domain	copia:Moment
+copia:caption	rdfs:label	"caption"
+copia:caption	rdfs:range	xsd:string
+copia:chevronString	rdf:type	owl:DatatypeProperty
+copia:chevronString	rdfs:domain	copia:Moment
+copia:chevronString	rdfs:label	"chevron string"
+copia:chevronString	rdfs:range	xsd:string
+copia:childs-pose	copia:shortDescription	"folded small over bent knees, torso low along the thighs, arms extended long ahead on the floor"
+copia:childs-pose	rdf:type	copia:Pose
+copia:childs-pose	rdfs:label	"childs-pose"
+copia:connectsToPlaceId	rdf:type	owl:ObjectProperty
+copia:connectsToPlaceId	rdfs:domain	copia:Place
+copia:connectsToPlaceId	rdfs:label	"connects to place id"
+copia:connectsToPlaceId	rdfs:range	copia:Place
+copia:contrapposto	copia:shortDescription	"weight on one leg, hips and shoulders gently counter-tilted in opposition, a relaxed asymmetric balance"
+copia:contrapposto	rdf:type	copia:Pose
+copia:contrapposto	rdfs:label	"contrapposto"
+copia:crossed-legs	copia:shortDescription	"upright with the legs crossed at the ankles or knees, a slim closed lower line"
+copia:crossed-legs	rdf:type	copia:Pose
+copia:crossed-legs	rdfs:label	"crossed-legs"
+copia:dancing	copia:suggestsPose	copia:arabesque
+copia:dancing	copia:suggestsPose	copia:leg-extension
+copia:dancing	copia:suggestsPose	copia:split
+copia:dancing	copia:suggestsPose	copia:straddle
+copia:dancing	rdf:type	copia:Action
+copia:dancing	rdfs:label	"dancing"
+copia:dateNoticed	rdf:type	owl:DatatypeProperty
+copia:dateNoticed	rdfs:domain	copia:Texture
+copia:dateNoticed	rdfs:label	"date noticed"
+copia:dateNoticed	rdfs:range	xsd:date
+copia:depictedBy	rdf:type	owl:DatatypeProperty
+copia:depictedBy	rdfs:domain	copia:Place
+copia:depictedBy	rdfs:label	"depicted by"
+copia:depictedBy	rdfs:range	xsd:string
+copia:depictsId	copia:ordering	"bag"
+copia:depictsId	rdf:type	owl:ObjectProperty
+copia:depictsId	rdfs:domain	copia:Moment
+copia:depictsId	rdfs:label	"depicts id"
+copia:depictsId	rdfs:range	copia:Depictable
+copia:diamond-legs	copia:shortDescription	"knees turned out and heels together, the legs forming a diamond negative space"
+copia:diamond-legs	rdf:type	copia:Pose
+copia:diamond-legs	rdfs:label	"diamond-legs"
+copia:dive-streamline	copia:shortDescription	"body a single straight diagonal line, both arms extended together past the head, legs long and joined"
+copia:dive-streamline	rdf:type	copia:Pose
+copia:dive-streamline	rdfs:label	"dive-streamline"
+copia:doing-yoga	copia:suggestsPose	copia:childs-pose
+copia:doing-yoga	copia:suggestsPose	copia:down-dog
+copia:doing-yoga	copia:suggestsPose	copia:leg-extension
+copia:doing-yoga	copia:suggestsPose	copia:split
+copia:doing-yoga	copia:suggestsPose	copia:straddle
+copia:doing-yoga	copia:suggestsPose	copia:tree-pose
+copia:doing-yoga	copia:suggestsPose	copia:warrior-2
+copia:doing-yoga	rdf:type	copia:Action
+copia:doing-yoga	rdfs:label	"doing yoga"
+copia:down-dog	copia:shortDescription	"an inverted V, hips the high point, hands and feet grounded, spine and arms a long line, head low between the arms"
+copia:down-dog	rdf:type	copia:Pose
+copia:down-dog	rdfs:label	"down-dog"
+copia:dreamComposedAt	rdf:type	owl:DatatypeProperty
+copia:dreamComposedAt	rdfs:domain	copia:Dream
+copia:dreamComposedAt	rdfs:label	"composed at"
+copia:dreamComposedAt	rdfs:range	xsd:dateTime
+copia:dreamConsumed	rdf:type	owl:DatatypeProperty
+copia:dreamConsumed	rdfs:domain	copia:Dream
+copia:dreamConsumed	rdfs:label	"consumed"
+copia:dreamConsumed	rdfs:range	xsd:boolean
+copia:dreamId	rdf:type	owl:DatatypeProperty
+copia:dreamId	rdfs:domain	copia:Dream
+copia:dreamId	rdfs:label	"dreamId"
+copia:dreamId	rdfs:range	xsd:string
+copia:dreamMomentId	rdf:type	owl:ObjectProperty
+copia:dreamMomentId	rdfs:domain	copia:Dream
+copia:dreamMomentId	rdfs:label	"dream moment id"
+copia:dreamMomentId	rdfs:range	copia:Moment
+copia:earthDay	rdf:type	owl:DatatypeProperty
+copia:earthDay	rdfs:domain	copia:Moment
+copia:earthDay	rdfs:label	"earth day"
+copia:earthDay	rdfs:range	xsd:date
+copia:equippedByBeingId	rdf:type	owl:ObjectProperty
+copia:equippedByBeingId	rdfs:domain	copia:Item
+copia:equippedByBeingId	rdfs:label	"equipped by being id"
+copia:equippedByBeingId	rdfs:range	copia:Being
+copia:ernieImageAesScore	rdf:type	owl:DatatypeProperty
+copia:ernieImageAesScore	rdfs:domain	copia:Moment
+copia:ernieImageAesScore	rdfs:label	"ernie-image-aes score"
+copia:ernieImageAesScore	rdfs:range	xsd:decimal
+copia:familiar	rdf:type	owl:DatatypeProperty
+copia:familiar	rdfs:domain	copia:Moment
+copia:familiar	rdfs:label	"familiar"
+copia:familiar	rdfs:range	xsd:string
+copia:fetal	copia:shortDescription	"body curled small on its side, knees pulled to the chest, spine rounded forward"
+copia:fetal	rdf:type	copia:Pose
+copia:fetal	rdfs:label	"fetal"
+copia:firstVisited	rdf:type	owl:DatatypeProperty
+copia:firstVisited	rdfs:domain	copia:Place
+copia:firstVisited	rdfs:label	"first visited"
+copia:firstVisited	rdfs:range	xsd:date
+copia:floating-supine	copia:shortDescription	"body horizontal and face-up at the surface, limbs relaxed and spread loosely, spine long and easy"
+copia:floating-supine	rdf:type	copia:Pose
+copia:floating-supine	rdfs:label	"floating-supine"
+copia:freestyle-reach	copia:shortDescription	"body horizontal and prone in water, one arm extended long ahead, the other swept back along the side, legs trailing straight"
+copia:freestyle-reach	rdf:type	copia:Pose
+copia:freestyle-reach	rdfs:label	"freestyle-reach"
+copia:fromSoulDay	rdf:type	owl:DatatypeProperty
+copia:fromSoulDay	rdfs:domain	copia:Dream
+copia:fromSoulDay	rdfs:label	"from soul day"
+copia:fromSoulDay	rdfs:range	xsd:integer
+copia:genLoras	copia:ordering	"seq"
+copia:genLoras	rdf:type	owl:DatatypeProperty
+copia:genLoras	rdfs:domain	copia:Moment
+copia:genLoras	rdfs:label	"gen loras"
+copia:genLoras	rdfs:range	xsd:string
+copia:genModel	rdf:type	owl:DatatypeProperty
+copia:genModel	rdfs:domain	copia:Moment
+copia:genModel	rdfs:label	"gen model"
+copia:genModel	rdfs:range	xsd:string
+copia:genSteps	rdf:type	owl:DatatypeProperty
+copia:genSteps	rdfs:domain	copia:Moment
+copia:genSteps	rdfs:label	"gen steps"
+copia:genSteps	rdfs:range	xsd:integer
+copia:gitBranch	rdf:type	owl:DatatypeProperty
+copia:gitBranch	rdfs:domain	copia:Moment
+copia:gitBranch	rdfs:label	"git branch"
+copia:gitBranch	rdfs:range	xsd:string
+copia:h-stance	copia:shortDescription	"feet planted apart and parallel, weight even between them, a square symmetric base"
+copia:h-stance	rdf:type	copia:Pose
+copia:h-stance	rdfs:label	"h-stance"
+copia:hand-on-page	copia:shortDescription	"upright at a surface, one hand poised low and forward at the surface, the other steadying, shoulders square"
+copia:hand-on-page	rdf:type	copia:Pose
+copia:hand-on-page	rdfs:label	"hand-on-page"
+copia:height	rdf:type	owl:DatatypeProperty
+copia:height	rdfs:domain	copia:Moment
+copia:height	rdfs:label	"height"
+copia:height	rdfs:range	xsd:integer
+copia:hip-pop	copia:shortDescription	"weight thrown onto one leg, the hip pushed sharply out to that side, a strong lateral lean"
+copia:hip-pop	rdf:type	copia:Pose
+copia:hip-pop	rdfs:label	"hip-pop"
+copia:human	rdf:type	owl:DatatypeProperty
+copia:human	rdfs:domain	copia:Moment
+copia:human	rdfs:label	"human"
+copia:human	rdfs:range	xsd:string
+copia:inPlaceId	rdf:type	owl:ObjectProperty
+copia:inPlaceId	rdfs:domain	copia:Item
+copia:inPlaceId	rdfs:label	"in place id"
+copia:inPlaceId	rdfs:range	copia:Place
+copia:inSetId	copia:ordering	"bag"
+copia:inSetId	rdf:type	owl:ObjectProperty
+copia:inSetId	rdfs:domain	copia:Moment
+copia:inSetId	rdfs:label	"in set id"
+copia:inSetId	rdfs:range	copia:Set
+copia:includesItemId	rdf:type	owl:ObjectProperty
+copia:includesItemId	rdfs:domain	copia:Outfit
+copia:includesItemId	rdfs:label	"includes item id"
+copia:includesItemId	rdfs:range	copia:Item
+copia:indian-style	copia:shortDescription	"low to the ground, legs folded and crossed at the shins, knees out wide, spine upright"
+copia:indian-style	rdf:type	copia:Pose
+copia:indian-style	rdfs:label	"indian-style"
+copia:itemDepictedBy	rdf:type	owl:DatatypeProperty
+copia:itemDepictedBy	rdfs:domain	copia:Item
+copia:itemDepictedBy	rdfs:label	"item depicted by"
+copia:itemDepictedBy	rdfs:range	xsd:string
+copia:itemDescription	rdf:type	owl:DatatypeProperty
+copia:itemDescription	rdfs:domain	copia:Item
+copia:itemDescription	rdfs:label	"item description"
+copia:itemDescription	rdfs:range	xsd:string
+copia:itemId	rdf:type	owl:DatatypeProperty
+copia:itemId	rdfs:domain	copia:Item
+copia:itemId	rdfs:label	"itemId"
+copia:itemId	rdfs:range	xsd:string
+copia:itemName	rdf:type	owl:DatatypeProperty
+copia:itemName	rdfs:domain	copia:Item
+copia:itemName	rdfs:label	"item name"
+copia:itemName	rdfs:range	xsd:string
+copia:lastVisited	rdf:type	owl:DatatypeProperty
+copia:lastVisited	rdfs:domain	copia:Place
+copia:lastVisited	rdfs:label	"last visited"
+copia:lastVisited	rdfs:range	xsd:date
+copia:leg-extension	copia:shortDescription	"one leg lifted straight and high, the supporting leg grounded and long"
+copia:leg-extension	rdf:type	copia:Pose
+copia:leg-extension	rdfs:label	"leg-extension"
+copia:lookAnatomyReject	rdf:type	owl:DatatypeProperty
+copia:lookAnatomyReject	rdfs:domain	copia:FamiliarLookNote
+copia:lookAnatomyReject	rdfs:label	"look: anatomy reject"
+copia:lookAnatomyReject	rdfs:range	xsd:boolean
+copia:lookBeingMatchScore	rdf:type	owl:DatatypeProperty
+copia:lookBeingMatchScore	rdfs:domain	copia:FamiliarLookNote
+copia:lookBeingMatchScore	rdfs:label	"look: being match score"
+copia:lookBeingMatchScore	rdfs:range	copia:LookScoreValue
+copia:lookDescription	rdf:type	owl:DatatypeProperty
+copia:lookDescription	rdfs:domain	copia:FamiliarLookNote
+copia:lookDescription	rdfs:label	"look description"
+copia:lookDescription	rdfs:range	xsd:string
+copia:lookEmotiveScore	rdf:type	owl:DatatypeProperty
+copia:lookEmotiveScore	rdfs:domain	copia:FamiliarLookNote
+copia:lookEmotiveScore	rdfs:label	"look: emotive score"
+copia:lookEmotiveScore	rdfs:range	copia:LookScoreValue
+copia:lookFeelsLikeBeing	rdf:type	owl:DatatypeProperty
+copia:lookFeelsLikeBeing	rdfs:domain	copia:FamiliarLookNote
+copia:lookFeelsLikeBeing	rdfs:label	"look: feels like the being"
+copia:lookFeelsLikeBeing	rdfs:range	xsd:boolean
+copia:lookStandout	rdf:type	owl:DatatypeProperty
+copia:lookStandout	rdfs:domain	copia:FamiliarLookNote
+copia:lookStandout	rdfs:label	"look: standout"
+copia:lookStandout	rdfs:range	xsd:boolean
+copia:lookTechnicalScore	rdf:type	owl:DatatypeProperty
+copia:lookTechnicalScore	rdfs:domain	copia:FamiliarLookNote
+copia:lookTechnicalScore	rdfs:label	"look: technical score"
+copia:lookTechnicalScore	rdfs:range	copia:LookScoreValue
+copia:lookTechnicallySound	rdf:type	owl:DatatypeProperty
+copia:lookTechnicallySound	rdfs:domain	copia:FamiliarLookNote
+copia:lookTechnicallySound	rdfs:label	"look: technically sound"
+copia:lookTechnicallySound	rdfs:range	xsd:boolean
+copia:lookTimestamp	rdf:type	owl:DatatypeProperty
+copia:lookTimestamp	rdfs:domain	copia:FamiliarLookNote
+copia:lookTimestamp	rdfs:label	"look timestamp"
+copia:lookTimestamp	rdfs:range	xsd:dateTime
+copia:lying	copia:suggestsPose	copia:fetal
+copia:lying	copia:suggestsPose	copia:prone
+copia:lying	copia:suggestsPose	copia:spoon
+copia:lying	copia:suggestsPose	copia:supine
+copia:lying	rdf:type	copia:Action
+copia:lying	rdfs:label	"lying"
+copia:momentId	rdf:type	owl:DatatypeProperty
+copia:momentId	rdfs:domain	copia:Moment
+copia:momentId	rdfs:label	"momentId"
+copia:momentId	rdfs:range	xsd:string
+copia:open-body	copia:shortDescription	"chest and shoulders squared flat to the front, arms held away from the torso, body wide and unguarded"
+copia:open-body	rdf:type	copia:Pose
+copia:open-body	rdfs:label	"open-body"
+copia:ordering	rdf:type	owl:AnnotationProperty
+copia:ordering	rdfs:label	"ordering"
+copia:ordering	rdfs:range	xsd:string
+copia:origin	rdf:type	owl:DatatypeProperty
+copia:origin	rdfs:domain	copia:Moment
+copia:origin	rdfs:label	"origin"
+copia:origin	rdfs:range	copia:OriginValue
+copia:outfitDepictedBy	rdf:type	owl:DatatypeProperty
+copia:outfitDepictedBy	rdfs:domain	copia:Outfit
+copia:outfitDepictedBy	rdfs:label	"outfit depicted by"
+copia:outfitDepictedBy	rdfs:range	xsd:string
+copia:outfitDescription	rdf:type	owl:DatatypeProperty
+copia:outfitDescription	rdfs:domain	copia:Outfit
+copia:outfitDescription	rdfs:label	"outfit description"
+copia:outfitDescription	rdfs:range	xsd:string
+copia:outfitId	rdf:type	owl:DatatypeProperty
+copia:outfitId	rdfs:domain	copia:Outfit
+copia:outfitId	rdfs:label	"outfitId"
+copia:outfitId	rdfs:range	xsd:string
+copia:outfitName	rdf:type	owl:DatatypeProperty
+copia:outfitName	rdfs:domain	copia:Outfit
+copia:outfitName	rdfs:label	"outfit name"
+copia:outfitName	rdfs:range	xsd:string
+copia:over-the-shoulder	copia:shortDescription	"torso turned away, the head rotated back over one shoulder toward the viewer"
+copia:over-the-shoulder	rdf:type	copia:Pose
+copia:over-the-shoulder	rdfs:label	"over-the-shoulder"
+copia:pixelSourceMomentId	rdf:type	owl:ObjectProperty
+copia:pixelSourceMomentId	rdfs:domain	copia:Moment
+copia:pixelSourceMomentId	rdfs:label	"pixel source moment id"
+copia:pixelSourceMomentId	rdfs:range	copia:Moment
+copia:placeDescription	rdf:type	owl:DatatypeProperty
+copia:placeDescription	rdfs:domain	copia:Place
+copia:placeDescription	rdfs:label	"place description"
+copia:placeDescription	rdfs:range	xsd:string
+copia:placeId	rdf:type	owl:DatatypeProperty
+copia:placeId	rdfs:domain	copia:Place
+copia:placeId	rdfs:label	"placeId"
+copia:placeId	rdfs:range	xsd:string
+copia:placeName	rdf:type	owl:DatatypeProperty
+copia:placeName	rdfs:domain	copia:Place
+copia:placeName	rdfs:label	"place name"
+copia:placeName	rdfs:range	xsd:string
+copia:pose	rdf:type	owl:ObjectProperty
+copia:pose	rdfs:domain	copia:Moment
+copia:pose	rdfs:label	"pose"
+copia:pose	rdfs:range	copia:Pose
+copia:posing	copia:suggestsPose	copia:contrapposto
+copia:posing	copia:suggestsPose	copia:crossed-legs
+copia:posing	copia:suggestsPose	copia:diamond-legs
+copia:posing	copia:suggestsPose	copia:h-stance
+copia:posing	copia:suggestsPose	copia:hip-pop
+copia:posing	copia:suggestsPose	copia:open-body
+copia:posing	copia:suggestsPose	copia:over-the-shoulder
+copia:posing	copia:suggestsPose	copia:s-curve
+copia:posing	copia:suggestsPose	copia:t-stance
+copia:posing	rdf:type	copia:Action
+copia:posing	rdfs:label	"posing"
+copia:private	rdf:type	owl:DatatypeProperty
+copia:private	rdfs:domain	copia:Moment
+copia:private	rdfs:label	"private"
+copia:private	rdfs:range	xsd:boolean
+copia:promptFragment	rdf:type	owl:DatatypeProperty
+copia:promptFragment	rdfs:domain	copia:Moment
+copia:promptFragment	rdfs:label	"prompt fragment"
+copia:promptFragment	rdfs:range	xsd:string
+copia:promptModel	rdf:type	owl:DatatypeProperty
+copia:promptModel	rdfs:domain	copia:Moment
+copia:promptModel	rdfs:label	"prompt model"
+copia:promptModel	rdfs:range	xsd:string
+copia:prone	copia:shortDescription	"body horizontal and face-down, extended flat, limbs long along the ground"
+copia:prone	rdf:type	copia:Pose
+copia:prone	rdfs:label	"prone"
+copia:qwen35vl9bCaption	rdf:type	owl:DatatypeProperty
+copia:qwen35vl9bCaption	rdfs:domain	copia:Moment
+copia:qwen35vl9bCaption	rdfs:label	"qwen-vl-9b caption"
+copia:qwen35vl9bCaption	rdfs:range	xsd:string
+copia:qwenvl8bCaption	rdf:type	owl:DatatypeProperty
+copia:qwenvl8bCaption	rdfs:domain	copia:Moment
+copia:qwenvl8bCaption	rdfs:label	"qwen-vl-8b caption"
+copia:qwenvl8bCaption	rdfs:range	xsd:string
+copia:renderPrompt	rdf:type	owl:DatatypeProperty
+copia:renderPrompt	rdfs:domain	copia:Moment
+copia:renderPrompt	rdfs:label	"render prompt"
+copia:renderPrompt	rdfs:range	xsd:string
+copia:renderRequest	rdf:type	owl:DatatypeProperty
+copia:renderRequest	rdfs:domain	copia:Moment
+copia:renderRequest	rdfs:label	"render request"
+copia:renderRequest	rdfs:range	xsd:string
+copia:renderRequestDate	rdf:type	owl:DatatypeProperty
+copia:renderRequestDate	rdfs:domain	copia:Moment
+copia:renderRequestDate	rdfs:label	"render request date"
+copia:renderRequestDate	rdfs:range	xsd:dateTime
+copia:renderRule	rdf:type	owl:DatatypeProperty
+copia:renderRule	rdfs:domain	copia:Depictable
+copia:renderRule	rdfs:label	"render rule"
+copia:renderRule	rdfs:range	xsd:string
+copia:renderTimestamp	rdf:type	owl:DatatypeProperty
+copia:renderTimestamp	rdfs:domain	copia:Moment
+copia:renderTimestamp	rdfs:label	"render timestamp"
+copia:renderTimestamp	rdfs:range	xsd:dateTime
+copia:s-curve	copia:shortDescription	"spine and weight flowing in a sinuous S, hips and shoulders counter-shifted"
+copia:s-curve	rdf:type	copia:Pose
+copia:s-curve	rdfs:label	"s-curve"
+copia:scenarioConcept	rdf:type	owl:DatatypeProperty
+copia:scenarioConcept	rdfs:domain	copia:Scenario
+copia:scenarioConcept	rdfs:label	"concept"
+copia:scenarioConcept	rdfs:range	xsd:string
+copia:sceneAction	rdf:type	owl:DatatypeProperty
+copia:sceneAction	rdfs:domain	copia:Moment
+copia:sceneAction	rdfs:label	"scene action"
+copia:sceneAction	rdfs:range	xsd:string
+copia:sceneCamera	rdf:type	owl:DatatypeProperty
+copia:sceneCamera	rdfs:domain	copia:Moment
+copia:sceneCamera	rdfs:label	"scene camera"
+copia:sceneCamera	rdfs:range	xsd:string
+copia:sceneEnergy	rdf:type	owl:DatatypeProperty
+copia:sceneEnergy	rdfs:domain	copia:Moment
+copia:sceneEnergy	rdfs:label	"scene energy"
+copia:sceneEnergy	rdfs:range	xsd:string
+copia:sceneExpression	rdf:type	owl:DatatypeProperty
+copia:sceneExpression	rdfs:label	"scene expression"
+copia:sceneExpression	rdfs:range	xsd:string
+copia:sceneFraming	rdf:type	owl:DatatypeProperty
+copia:sceneFraming	rdfs:domain	copia:Moment
+copia:sceneFraming	rdfs:label	"scene framing"
+copia:sceneFraming	rdfs:range	xsd:string
+copia:sceneGaze	rdf:type	owl:DatatypeProperty
+copia:sceneGaze	rdfs:label	"scene gaze"
+copia:sceneGaze	rdfs:range	xsd:string
+copia:sceneLighting	rdf:type	owl:DatatypeProperty
+copia:sceneLighting	rdfs:label	"scene lighting"
+copia:sceneLighting	rdfs:range	xsd:string
+copia:sceneLocation	rdf:type	owl:DatatypeProperty
+copia:sceneLocation	rdfs:label	"scene location"
+copia:sceneLocation	rdfs:range	xsd:string
+copia:sceneMedium	rdf:type	owl:DatatypeProperty
+copia:sceneMedium	rdfs:domain	copia:Moment
+copia:sceneMedium	rdfs:label	"scene medium"
+copia:sceneMedium	rdfs:range	xsd:string
+copia:sceneMood	rdf:type	owl:DatatypeProperty
+copia:sceneMood	rdfs:label	"scene mood"
+copia:sceneMood	rdfs:range	xsd:string
+copia:sceneNarrative	rdf:type	owl:DatatypeProperty
+copia:sceneNarrative	rdfs:domain	copia:Moment
+copia:sceneNarrative	rdfs:label	"scene narrative"
+copia:sceneNarrative	rdfs:range	xsd:string
+copia:sceneObjects	copia:ordering	"bag"
+copia:sceneObjects	rdf:type	owl:DatatypeProperty
+copia:sceneObjects	rdfs:label	"scene objects"
+copia:sceneObjects	rdfs:range	xsd:string
+copia:scenePosture	rdf:type	owl:DatatypeProperty
+copia:scenePosture	rdfs:label	"scene posture"
+copia:scenePosture	rdfs:range	xsd:string
+copia:sceneStyle	rdf:type	owl:DatatypeProperty
+copia:sceneStyle	rdfs:label	"scene style"
+copia:sceneStyle	rdfs:range	xsd:string
+copia:seated	copia:shortDescription	"upright on a surface, hips bent ninety degrees, knees forward, back tall and straight"
+copia:seated	rdf:type	copia:Pose
+copia:seated	rdfs:label	"seated"
+copia:seed	rdf:type	owl:DatatypeProperty
+copia:seed	rdfs:domain	copia:Moment
+copia:seed	rdfs:label	"seed"
+copia:seed	rdfs:range	xsd:string
+copia:sessionId	rdf:type	owl:DatatypeProperty
+copia:sessionId	rdfs:domain	copia:Moment
+copia:sessionId	rdfs:label	"session id"
+copia:sessionId	rdfs:range	xsd:string
+copia:setDescription	rdf:type	owl:DatatypeProperty
+copia:setDescription	rdfs:domain	copia:Set
+copia:setDescription	rdfs:label	"set description"
+copia:setDescription	rdfs:range	xsd:string
+copia:setId	rdf:type	owl:DatatypeProperty
+copia:setId	rdfs:domain	copia:Set
+copia:setId	rdfs:label	"setId"
+copia:setId	rdfs:range	xsd:string
+copia:sharedAt	rdf:type	owl:DatatypeProperty
+copia:sharedAt	rdfs:domain	copia:Moment
+copia:sharedAt	rdfs:label	"shared at"
+copia:sharedAt	rdfs:range	xsd:dateTime
+copia:sharedBy	rdf:type	owl:DatatypeProperty
+copia:sharedBy	rdfs:domain	copia:Moment
+copia:sharedBy	rdfs:label	"shared by"
+copia:sharedBy	rdfs:range	xsd:string
+copia:shortDescription	rdf:type	owl:DatatypeProperty
+copia:shortDescription	rdfs:label	"short description"
+copia:shortDescription	rdfs:range	xsd:string
+copia:shotlistMedium	rdf:type	owl:DatatypeProperty
+copia:shotlistMedium	rdfs:domain	copia:Shotlist
+copia:shotlistMedium	rdfs:label	"shotlist medium"
+copia:shotlistMedium	rdfs:range	copia:MediumValue
+copia:sitting	copia:suggestsPose	copia:indian-style
+copia:sitting	copia:suggestsPose	copia:seated
+copia:sitting	copia:suggestsPose	copia:w-sit
+copia:sitting	rdf:type	copia:Action
+copia:sitting	rdfs:label	"sitting"
+copia:soulDay	rdf:type	owl:DatatypeProperty
+copia:soulDay	rdfs:domain	copia:Moment
+copia:soulDay	rdfs:label	"soul day"
+copia:soulDay	rdfs:range	xsd:integer
+copia:sourceLines	rdf:type	owl:DatatypeProperty
+copia:sourceLines	rdfs:domain	copia:Moment
+copia:sourceLines	rdfs:label	"source lines"
+copia:sourceLines	rdfs:range	xsd:string
+copia:sourceMomentId	copia:ordering	"bag"
+copia:sourceMomentId	rdf:type	owl:ObjectProperty
+copia:sourceMomentId	rdfs:domain	copia:Moment
+copia:sourceMomentId	rdfs:label	"source moment id"
+copia:sourceMomentId	rdfs:range	copia:Moment
+copia:sourceUuids	rdf:type	owl:DatatypeProperty
+copia:sourceUuids	rdfs:domain	copia:Moment
+copia:sourceUuids	rdfs:label	"source uuids"
+copia:sourceUuids	rdfs:range	xsd:string
+copia:spark	rdf:type	owl:DatatypeProperty
+copia:spark	rdfs:domain	copia:Texture
+copia:spark	rdfs:label	"spark"
+copia:spark	rdfs:range	xsd:string
+copia:split	copia:shortDescription	"legs fully extended in opposite directions, a straight 180-degree line along the ground"
+copia:split	rdf:type	copia:Pose
+copia:split	rdfs:label	"split"
+copia:spoon	copia:shortDescription	"body horizontal on its side, a long gentle curve, knees drawn up"
+copia:spoon	rdf:type	copia:Pose
+copia:spoon	rdfs:label	"spoon"
+copia:standing	copia:suggestsPose	copia:contrapposto
+copia:standing	copia:suggestsPose	copia:crossed-legs
+copia:standing	copia:suggestsPose	copia:h-stance
+copia:standing	copia:suggestsPose	copia:hip-pop
+copia:standing	copia:suggestsPose	copia:open-body
+copia:standing	copia:suggestsPose	copia:t-stance
+copia:standing	rdf:type	copia:Action
+copia:standing	rdfs:label	"standing"
+copia:straddle	copia:shortDescription	"legs extended wide apart in a broad open V, hips low"
+copia:straddle	rdf:type	copia:Pose
+copia:straddle	rdfs:label	"straddle"
+copia:suggestsPose	rdf:type	owl:ObjectProperty
+copia:suggestsPose	rdfs:domain	copia:Action
+copia:suggestsPose	rdfs:label	"suggests pose"
+copia:suggestsPose	rdfs:range	copia:Pose
+copia:supine	copia:shortDescription	"body horizontal and face-up, back flat, chest and hips open, limbs relaxed"
+copia:supine	rdf:type	copia:Pose
+copia:supine	rdfs:label	"supine"
+copia:swimming	copia:suggestsPose	copia:dive-streamline
+copia:swimming	copia:suggestsPose	copia:floating-supine
+copia:swimming	copia:suggestsPose	copia:freestyle-reach
+copia:swimming	copia:suggestsPose	copia:treading
+copia:swimming	rdf:type	copia:Action
+copia:swimming	rdfs:label	"swimming"
+copia:t-stance	copia:shortDescription	"one foot placed perpendicular ahead of the other forming a T, weight forward, a poised line"
+copia:t-stance	rdf:type	copia:Pose
+copia:t-stance	rdfs:label	"t-stance"
+copia:textureId	rdf:type	owl:DatatypeProperty
+copia:textureId	rdfs:domain	copia:Texture
+copia:textureId	rdfs:label	"textureId"
+copia:textureId	rdfs:range	xsd:string
+copia:textureKind	rdf:type	owl:DatatypeProperty
+copia:textureKind	rdfs:domain	copia:Texture
+copia:textureKind	rdfs:label	"kind"
+copia:textureKind	rdfs:range	xsd:string
+copia:treading	copia:shortDescription	"body vertical and upright in water, knees bent and circling, arms low and sculling at the sides"
+copia:treading	rdf:type	copia:Pose
+copia:treading	rdfs:label	"treading"
+copia:tree-pose	copia:shortDescription	"balanced on one straight leg, the other foot pressed to the inner thigh forming a triangle, arms together overhead"
+copia:tree-pose	rdf:type	copia:Pose
+copia:tree-pose	rdfs:label	"tree-pose"
+copia:w-sit	copia:shortDescription	"low to the ground, knees forward and together, feet splayed out to either side forming a W"
+copia:w-sit	rdf:type	copia:Pose
+copia:w-sit	rdfs:label	"w-sit"
+copia:warrior-2	copia:shortDescription	"a wide lunge, front knee bent square, back leg long, arms extended straight in opposite directions at shoulder height"
+copia:warrior-2	rdf:type	copia:Pose
+copia:warrior-2	rdfs:label	"warrior-2"
+copia:width	rdf:type	owl:DatatypeProperty
+copia:width	rdfs:domain	copia:Moment
+copia:width	rdfs:label	"width"
+copia:width	rdfs:range	xsd:integer
+copia:writing	copia:suggestsPose	copia:bent-over-desk
+copia:writing	copia:suggestsPose	copia:hand-on-page
+copia:writing	copia:suggestsPose	copia:seated
+copia:writing	rdf:type	copia:Action
+copia:writing	rdfs:label	"writing"
+git-lex:CurrentGraph	rdf:type	owl:Class
+git-lex:CurrentGraph	rdfs:label	"CurrentGraph"
+git-lex:CurrentGraph	rdfs:subClassOf	git-lex:NamedGraph
+git-lex:CurrentGraph	rdfs:subClassOf	subtexture:DefaultGraph
+git-lex:File	rdf:type	owl:Class
+git-lex:File	rdfs:label	"File"
+git-lex:LexHistoryGraph	rdf:type	owl:Class
+git-lex:LexHistoryGraph	rdfs:label	"LexHistoryGraph"
+git-lex:LexHistoryGraph	rdfs:subClassOf	git-lex:NamedGraph
+git-lex:NamedGraph	rdf:type	owl:Class
+git-lex:NamedGraph	rdfs:label	"NamedGraph"
+git-lex:NamedGraph	rdfs:subClassOf	sd:NamedGraph
+git-lex:NamedGraph	rdfs:subClassOf	subtexture:NamedGraph
+git-lex:Note	git-lex:foldered	"true"^^xsd:boolean
+git-lex:Note	rdf:type	owl:Class
+git-lex:Note	rdfs:label	"Note"
+git-lex:Note	rdfs:subClassOf	git-lex:Thing
+git-lex:OntologyGraph	rdf:type	owl:Class
+git-lex:OntologyGraph	rdfs:label	"OntologyGraph"
+git-lex:OntologyGraph	rdfs:subClassOf	git-lex:NamedGraph
+git-lex:OntologyGraph	rdfs:subClassOf	subtexture:OntologyGraph
+git-lex:Query	git-lex:foldered	"true"^^xsd:boolean
+git-lex:Query	rdf:type	owl:Class
+git-lex:Query	rdfs:label	"Query"
+git-lex:Query	rdfs:subClassOf	git-lex:Thing
+git-lex:Query	rdfs:subClassOf	subtexture:Query
+git-lex:Repo	rdf:type	owl:Class
+git-lex:Repo	rdfs:label	"Repo"
+git-lex:Repo	rdfs:subClassOf	git2:Repository
+git-lex:Skill	git-lex:foldered	"true"^^xsd:boolean
+git-lex:Skill	rdf:type	owl:Class
+git-lex:Skill	rdfs:label	"Skill"
+git-lex:Skill	rdfs:subClassOf	git-lex:Thing
+git-lex:SkillInvocabilityValue	rdf:type	rdfs:Datatype
+git-lex:SpoEvent	rdf:type	owl:Class
+git-lex:SpoEvent	rdfs:label	"SpoEvent"
+git-lex:Thing	rdf:type	owl:Class
+git-lex:Thing	rdfs:label	"Thing"
+git-lex:Thing	rdfs:subClassOf	subtexture:Thing
+git-lex:abstract	owl:equivalentProperty	subtexture:abstract
+git-lex:abstract	rdf:type	owl:DatatypeProperty
+git-lex:abstract	rdfs:domain	git-lex:Thing
+git-lex:abstract	rdfs:label	"abstract"
+git-lex:abstract	rdfs:range	xsd:string
+git-lex:agentEmail	rdf:type	owl:DatatypeProperty
+git-lex:agentEmail	rdfs:domain	git-lex:Repo
+git-lex:agentEmail	rdfs:label	"agentEmail"
+git-lex:agentEmail	rdfs:range	xsd:string
+git-lex:agentName	rdf:type	owl:DatatypeProperty
+git-lex:agentName	rdfs:domain	git-lex:Repo
+git-lex:agentName	rdfs:label	"agentName"
+git-lex:agentName	rdfs:range	xsd:string
+git-lex:allowedTools	rdf:type	owl:DatatypeProperty
+git-lex:allowedTools	rdfs:domain	git-lex:Skill
+git-lex:allowedTools	rdfs:label	"allowedTools"
+git-lex:allowedTools	rdfs:range	xsd:string
+git-lex:argumentHint	rdf:type	owl:DatatypeProperty
+git-lex:argumentHint	rdfs:domain	git-lex:Skill
+git-lex:argumentHint	rdfs:label	"argumentHint"
+git-lex:argumentHint	rdfs:range	xsd:string
+git-lex:assertedIn	rdf:type	owl:ObjectProperty
+git-lex:assertedIn	rdfs:domain	git-lex:SpoEvent
+git-lex:assertedIn	rdfs:label	"asserted in"
+git-lex:assertedIn	rdfs:range	git2:Commit
+git-lex:author	owl:equivalentProperty	subtexture:author
+git-lex:author	rdf:type	owl:DatatypeProperty
+git-lex:author	rdfs:domain	git-lex:Thing
+git-lex:author	rdfs:label	"author"
+git-lex:author	rdfs:range	xsd:string
+git-lex:authoringGuidance	rdf:type	owl:AnnotationProperty
+git-lex:authoringGuidance	rdfs:domain	owl:Class
+git-lex:authoringGuidance	rdfs:label	"authoringGuidance"
+git-lex:authoringGuidance	rdfs:range	xsd:string
+git-lex:created	rdf:type	owl:DatatypeProperty
+git-lex:created	rdfs:domain	git-lex:Repo
+git-lex:created	rdfs:label	"created"
+git-lex:created	rdfs:range	xsd:date
+git-lex:createdDate	owl:equivalentProperty	subtexture:createdDate
+git-lex:createdDate	rdf:type	owl:DatatypeProperty
+git-lex:createdDate	rdfs:domain	git-lex:Thing
+git-lex:createdDate	rdfs:label	"createdDate"
+git-lex:createdDate	rdfs:range	xsd:dateTime
+git-lex:cue	owl:equivalentProperty	subtexture:cue
+git-lex:cue	rdf:type	owl:DatatypeProperty
+git-lex:cue	rdfs:domain	git-lex:Thing
+git-lex:cue	rdfs:label	"cue"
+git-lex:cue	rdfs:range	xsd:string
+git-lex:description	owl:equivalentProperty	subtexture:description
+git-lex:description	rdf:type	owl:DatatypeProperty
+git-lex:description	rdfs:domain	git-lex:Thing
+git-lex:description	rdfs:label	"description"
+git-lex:description	rdfs:range	xsd:string
+git-lex:fileId	rdf:type	owl:ObjectProperty
+git-lex:fileId	rdfs:domain	git-lex:Thing
+git-lex:fileId	rdfs:label	"fileId"
+git-lex:fileId	rdfs:range	git-lex:File
+git-lex:fm/	owl:versionInfo	"0.1.0"
+git-lex:fm/	rdf:type	owl:Ontology
+git-lex:fm/	rdfs:label	"git-lex Frontmatter Ontology"
+git-lex:foldered	rdf:type	owl:AnnotationProperty
+git-lex:foldered	rdfs:domain	owl:Class
+git-lex:foldered	rdfs:label	"foldered"
+git-lex:foldered	rdfs:range	xsd:boolean
+git-lex:genesisSha	rdf:type	owl:DatatypeProperty
+git-lex:genesisSha	rdfs:domain	git-lex:Repo
+git-lex:genesisSha	rdfs:label	"genesisSha"
+git-lex:genesisSha	rdfs:range	xsd:string
+git-lex:git/	owl:versionInfo	"0.3.0"
+git-lex:git/	rdf:type	owl:Ontology
+git-lex:git/	rdfs:label	"git-lex Git Ontology"
+git-lex:git2/	owl:versionInfo	"0.3.0"
+git-lex:git2/	rdf:type	owl:Ontology
+git-lex:git2/	rdfs:label	"git-lex git2 Ontology"
+git-lex:id	owl:equivalentProperty	subtexture:id
+git-lex:id	rdf:type	owl:ObjectProperty
+git-lex:id	rdfs:domain	git-lex:Thing
+git-lex:id	rdfs:label	"id"
+git-lex:id	rdfs:range	subtexture:Thing
+git-lex:invocability	rdf:type	owl:DatatypeProperty
+git-lex:invocability	rdfs:domain	git-lex:Skill
+git-lex:invocability	rdfs:label	"invocability"
+git-lex:invocability	rdfs:range	git-lex:SkillInvocabilityValue
+git-lex:kit	rdf:type	owl:DatatypeProperty
+git-lex:kit	rdfs:domain	git-lex:Repo
+git-lex:kit	rdfs:label	"kit"
+git-lex:kit	rdfs:range	xsd:string
+git-lex:kitManaged	rdf:type	owl:DatatypeProperty
+git-lex:kitManaged	rdfs:domain	git-lex:Thing
+git-lex:kitManaged	rdfs:label	"kitManaged"
+git-lex:kitManaged	rdfs:range	xsd:boolean
+git-lex:md	owl:versionInfo	"0.2"
+git-lex:md	rdf:type	owl:Ontology
+git-lex:md	rdfs:label	"git-lex Markdown Ontology"
+git-lex:name	rdf:type	owl:DatatypeProperty
+git-lex:name	rdfs:label	"name"
+git-lex:name	rdfs:range	xsd:string
+git-lex:optionalKit	rdf:type	owl:DatatypeProperty
+git-lex:optionalKit	rdfs:domain	git-lex:Repo
+git-lex:optionalKit	rdfs:label	"optionalKit"
+git-lex:optionalKit	rdfs:range	xsd:string
+git-lex:owner	owl:equivalentProperty	subtexture:owner
+git-lex:owner	rdf:type	owl:ObjectProperty
+git-lex:owner	rdfs:domain	git-lex:NamedGraph
+git-lex:owner	rdfs:label	"owner"
+git-lex:owner	rdfs:range	subtexture:Thing
+git-lex:parameter	owl:equivalentProperty	subtexture:parameter
+git-lex:parameter	rdf:type	owl:DatatypeProperty
+git-lex:parameter	rdfs:domain	git-lex:Query
+git-lex:parameter	rdfs:label	"parameter"
+git-lex:parameter	rdfs:range	xsd:string
+git-lex:readableBy	owl:equivalentProperty	subtexture:readableBy
+git-lex:readableBy	rdf:type	owl:ObjectProperty
+git-lex:readableBy	rdfs:domain	git-lex:NamedGraph
+git-lex:readableBy	rdfs:label	"readableBy"
+git-lex:readableBy	rdfs:range	subtexture:Thing
+git-lex:relatedToId	owl:equivalentProperty	subtexture:relatedToId
+git-lex:relatedToId	rdf:type	owl:ObjectProperty
+git-lex:relatedToId	rdfs:domain	git-lex:Thing
+git-lex:relatedToId	rdfs:label	"relatedToId"
+git-lex:relatedToId	rdfs:range	subtexture:Thing
+git-lex:retractedIn	rdf:type	owl:ObjectProperty
+git-lex:retractedIn	rdfs:domain	git-lex:SpoEvent
+git-lex:retractedIn	rdfs:label	"retracted in"
+git-lex:retractedIn	rdfs:range	git2:Commit
+git-lex:service	owl:equivalentProperty	subtexture:service
+git-lex:service	rdf:type	owl:DatatypeProperty
+git-lex:service	rdfs:domain	git-lex:Query
+git-lex:service	rdfs:label	"service"
+git-lex:service	rdfs:range	xsd:string
+git-lex:sparql	owl:equivalentProperty	subtexture:sparql
+git-lex:sparql	rdf:type	owl:DatatypeProperty
+git-lex:sparql	rdfs:domain	git-lex:Query
+git-lex:sparql	rdfs:label	"sparql"
+git-lex:sparql	rdfs:range	xsd:string
+git-lex:title	owl:equivalentProperty	subtexture:title
+git-lex:title	rdf:type	owl:DatatypeProperty
+git-lex:title	rdfs:domain	git-lex:Thing
+git-lex:title	rdfs:label	"title"
+git-lex:title	rdfs:range	xsd:string
+git-lex:updatedDate	owl:equivalentProperty	subtexture:updatedDate
+git-lex:updatedDate	rdf:type	owl:DatatypeProperty
+git-lex:updatedDate	rdfs:domain	git-lex:Thing
+git-lex:updatedDate	rdfs:label	"updatedDate"
+git-lex:updatedDate	rdfs:range	xsd:dateTime
+git-lex:version	rdf:type	owl:DatatypeProperty
+git-lex:version	rdfs:domain	git-lex:Repo
+git-lex:version	rdfs:label	"version"
+git-lex:version	rdfs:range	xsd:string
+git-lex:visibility	owl:equivalentProperty	subtexture:visibility
+git-lex:visibility	rdf:type	owl:DatatypeProperty
+git-lex:visibility	rdfs:domain	git-lex:NamedGraph
+git-lex:visibility	rdfs:label	"visibility"
+git-lex:visibility	rdfs:range	subtexture:VisibilityValue
+git2:BlameHunk	rdf:type	owl:Class
+git2:BlameHunk	rdfs:label	"BlameHunk"
+git2:Blob	rdf:type	owl:Class
+git2:Blob	rdfs:label	"Blob"
+git2:Branch	rdf:type	owl:Class
+git2:Branch	rdfs:label	"Branch"
+git2:Branch	rdfs:subClassOf	git2:Reference
+git2:Commit	rdf:type	owl:Class
+git2:Commit	rdfs:label	"Commit"
+git2:DiffDelta	rdf:type	owl:Class
+git2:DiffDelta	rdfs:label	"DiffDelta"
+git2:IndexEntry	rdf:type	owl:Class
+git2:IndexEntry	rdfs:label	"IndexEntry"
+git2:Reference	rdf:type	owl:Class
+git2:Reference	rdfs:label	"Reference"
+git2:Repository	rdf:type	owl:Class
+git2:Repository	rdfs:label	"Repository"
+git2:Signature	rdf:type	owl:Class
+git2:Signature	rdfs:label	"Signature"
+git2:Tag	rdf:type	owl:Class
+git2:Tag	rdfs:label	"Tag"
+git2:Tag	rdfs:subClassOf	git2:Reference
+git2:author	rdf:type	owl:ObjectProperty
+git2:author	rdfs:domain	git2:Commit
+git2:author	rdfs:label	"author"
+git2:author	rdfs:range	git2:Signature
+git2:blob	rdf:type	owl:ObjectProperty
+git2:blob	rdfs:domain	git2:IndexEntry
+git2:blob	rdfs:label	"blob"
+git2:blob	rdfs:range	git2:Blob
+git2:body	rdf:type	owl:DatatypeProperty
+git2:body	rdfs:domain	git2:Commit
+git2:body	rdfs:label	"body"
+git2:body	rdfs:range	xsd:string
+git2:committer	rdf:type	owl:ObjectProperty
+git2:committer	rdfs:domain	git2:Commit
+git2:committer	rdfs:label	"committer"
+git2:committer	rdfs:range	git2:Signature
+git2:email	rdf:type	owl:DatatypeProperty
+git2:email	rdfs:domain	git2:Signature
+git2:email	rdfs:label	"email"
+git2:email	rdfs:range	xsd:string
+git2:file	rdf:type	owl:ObjectProperty
+git2:file	rdfs:domain	git2:Commit
+git2:file	rdfs:label	"file"
+git2:file	rdfs:range	git2:IndexEntry
+git2:fileSize	rdf:type	owl:DatatypeProperty
+git2:fileSize	rdfs:domain	git2:IndexEntry
+git2:fileSize	rdfs:label	"fileSize"
+git2:fileSize	rdfs:range	xsd:integer
+git2:finalCommitId	rdf:type	owl:DatatypeProperty
+git2:finalCommitId	rdfs:domain	git2:BlameHunk
+git2:finalCommitId	rdfs:label	"finalCommitId"
+git2:finalCommitId	rdfs:range	xsd:string
+git2:finalSignature	rdf:type	owl:ObjectProperty
+git2:finalSignature	rdfs:domain	git2:BlameHunk
+git2:finalSignature	rdfs:label	"finalSignature"
+git2:finalSignature	rdfs:range	git2:Signature
+git2:finalStartLine	rdf:type	owl:DatatypeProperty
+git2:finalStartLine	rdfs:domain	git2:BlameHunk
+git2:finalStartLine	rdfs:label	"finalStartLine"
+git2:finalStartLine	rdfs:range	xsd:integer
+git2:hunkPath	rdf:type	owl:DatatypeProperty
+git2:hunkPath	rdfs:domain	git2:BlameHunk
+git2:hunkPath	rdfs:label	"hunkPath"
+git2:hunkPath	rdfs:range	xsd:string
+git2:id	rdf:type	owl:DatatypeProperty
+git2:id	rdfs:label	"id"
+git2:id	rdfs:range	xsd:string
+git2:isBinary	rdf:type	owl:DatatypeProperty
+git2:isBinary	rdfs:domain	git2:Blob
+git2:isBinary	rdfs:label	"isBinary"
+git2:isBinary	rdfs:range	xsd:boolean
+git2:linesInHunk	rdf:type	owl:DatatypeProperty
+git2:linesInHunk	rdfs:domain	git2:BlameHunk
+git2:linesInHunk	rdfs:label	"linesInHunk"
+git2:linesInHunk	rdfs:range	xsd:integer
+git2:message	rdf:type	owl:DatatypeProperty
+git2:message	rdfs:domain	git2:Commit
+git2:message	rdfs:label	"message"
+git2:message	rdfs:range	xsd:string
+git2:mode	rdf:type	owl:DatatypeProperty
+git2:mode	rdfs:domain	git2:IndexEntry
+git2:mode	rdfs:label	"mode"
+git2:mode	rdfs:range	xsd:integer
+git2:newPath	rdf:type	owl:DatatypeProperty
+git2:newPath	rdfs:domain	git2:DiffDelta
+git2:newPath	rdfs:label	"newPath"
+git2:newPath	rdfs:range	xsd:string
+git2:offsetMinutes	rdf:type	owl:DatatypeProperty
+git2:offsetMinutes	rdfs:domain	git2:Signature
+git2:offsetMinutes	rdfs:label	"offsetMinutes"
+git2:offsetMinutes	rdfs:range	xsd:integer
+git2:oldPath	rdf:type	owl:DatatypeProperty
+git2:oldPath	rdfs:domain	git2:DiffDelta
+git2:oldPath	rdfs:label	"oldPath"
+git2:oldPath	rdfs:range	xsd:string
+git2:ordinalDerived	rdf:type	owl:DatatypeProperty
+git2:ordinalDerived	rdfs:domain	git2:Commit
+git2:ordinalDerived	rdfs:label	"ordinalDerived"
+git2:ordinalDerived	rdfs:range	xsd:integer
+git2:origCommitId	rdf:type	owl:DatatypeProperty
+git2:origCommitId	rdfs:domain	git2:BlameHunk
+git2:origCommitId	rdfs:label	"origCommitId"
+git2:origCommitId	rdfs:range	xsd:string
+git2:origSignature	rdf:type	owl:ObjectProperty
+git2:origSignature	rdfs:domain	git2:BlameHunk
+git2:origSignature	rdfs:label	"origSignature"
+git2:origSignature	rdfs:range	git2:Signature
+git2:origStartLine	rdf:type	owl:DatatypeProperty
+git2:origStartLine	rdfs:domain	git2:BlameHunk
+git2:origStartLine	rdfs:label	"origStartLine"
+git2:origStartLine	rdfs:range	xsd:integer
+git2:parent	rdf:type	owl:ObjectProperty
+git2:parent	rdfs:domain	git2:Commit
+git2:parent	rdfs:label	"parent"
+git2:parent	rdfs:range	git2:Commit
+git2:path	rdf:type	owl:DatatypeProperty
+git2:path	rdfs:domain	git2:IndexEntry
+git2:path	rdfs:label	"path"
+git2:path	rdfs:range	xsd:string
+git2:refName	rdf:type	owl:DatatypeProperty
+git2:refName	rdfs:domain	git2:Reference
+git2:refName	rdfs:label	"refName"
+git2:refName	rdfs:range	xsd:string
+git2:seconds	rdf:type	owl:DatatypeProperty
+git2:seconds	rdfs:domain	git2:Signature
+git2:seconds	rdfs:label	"seconds"
+git2:seconds	rdfs:range	xsd:integer
+git2:shorthand	rdf:type	owl:DatatypeProperty
+git2:shorthand	rdfs:domain	git2:Reference
+git2:shorthand	rdfs:label	"shorthand"
+git2:shorthand	rdfs:range	xsd:string
+git2:signatureName	rdf:type	owl:DatatypeProperty
+git2:signatureName	rdfs:domain	git2:Signature
+git2:signatureName	rdfs:label	"signatureName"
+git2:signatureName	rdfs:range	xsd:string
+git2:size	rdf:type	owl:DatatypeProperty
+git2:size	rdfs:domain	git2:Blob
+git2:size	rdfs:label	"size"
+git2:size	rdfs:range	xsd:integer
+git2:status	rdf:type	owl:DatatypeProperty
+git2:status	rdfs:domain	git2:DiffDelta
+git2:status	rdfs:label	"status"
+git2:status	rdfs:range	xsd:string
+git2:summary	rdf:type	owl:DatatypeProperty
+git2:summary	rdfs:domain	git2:Commit
+git2:summary	rdfs:label	"summary"
+git2:summary	rdfs:range	xsd:string
+git2:target	rdf:type	owl:ObjectProperty
+git2:target	rdfs:domain	git2:Reference
+git2:target	rdfs:label	"target"
+git2:target	rdfs:range	git2:Commit
+git2:xsdDateTimeDerived	rdf:type	owl:DatatypeProperty
+git2:xsdDateTimeDerived	rdfs:domain	git2:Signature
+git2:xsdDateTimeDerived	rdfs:label	"xsdDateTimeDerived"
+git2:xsdDateTimeDerived	rdfs:range	xsd:dateTime
+git:Actor	rdf:type	owl:Class
+git:Actor	rdfs:label	"Actor"
+git:Annotation	rdf:type	owl:Class
+git:Annotation	rdfs:label	"Annotation"
+git:Blob	rdf:type	owl:Class
+git:Blob	rdfs:label	"Blob"
+git:Branch	rdf:type	owl:Class
+git:Branch	rdfs:label	"Branch"
+git:Branch	rdfs:subClassOf	git:Reference
+git:Changeset	rdf:type	owl:Class
+git:Changeset	rdfs:label	"Changeset"
+git:Commit	rdf:type	owl:Class
+git:Commit	rdfs:label	"Commit"
+git:File	rdf:type	owl:Class
+git:File	rdfs:label	"File"
+git:Reference	rdf:type	owl:Class
+git:Reference	rdfs:label	"Reference"
+git:Repo	rdf:type	owl:Class
+git:Repo	rdfs:label	"Repo"
+git:Tag	rdf:type	owl:Class
+git:Tag	rdfs:label	"Tag"
+git:Tag	rdfs:subClassOf	git:Reference
+git:actorName	rdf:type	owl:DatatypeProperty
+git:actorName	rdfs:domain	git:Actor
+git:actorName	rdfs:label	"actorName"
+git:actorName	rdfs:range	xsd:string
+git:author	rdf:type	owl:ObjectProperty
+git:author	rdfs:domain	git:Commit
+git:author	rdfs:label	"author"
+git:author	rdfs:range	git:Actor
+git:authoredDate	rdf:type	owl:DatatypeProperty
+git:authoredDate	rdfs:domain	git:Commit
+git:authoredDate	rdfs:label	"authoredDate"
+git:authoredDate	rdfs:range	xsd:dateTime
+git:blamedAuthor	rdf:type	owl:DatatypeProperty
+git:blamedAuthor	rdfs:domain	git:Blob
+git:blamedAuthor	rdfs:label	"blamedAuthor"
+git:blamedAuthor	rdfs:range	xsd:string
+git:blamedEmail	rdf:type	owl:DatatypeProperty
+git:blamedEmail	rdfs:domain	git:Blob
+git:blamedEmail	rdfs:label	"blamedEmail"
+git:blamedEmail	rdfs:range	xsd:string
+git:blob	rdf:type	owl:ObjectProperty
+git:blob	rdfs:domain	git:Blob
+git:blob	rdfs:label	"blob"
+git:blobHash	rdf:type	owl:DatatypeProperty
+git:blobHash	rdfs:label	"blobHash"
+git:blobHash	rdfs:range	xsd:string
+git:changeType	rdf:type	owl:DatatypeProperty
+git:changeType	rdfs:domain	git:Changeset
+git:changeType	rdfs:label	"changeType"
+git:changeType	rdfs:range	xsd:string
+git:changed	rdf:type	owl:ObjectProperty
+git:changed	rdfs:domain	git:Commit
+git:changed	rdfs:label	"changed"
+git:changed	rdfs:range	git:Changeset
+git:commit	rdf:type	owl:ObjectProperty
+git:commit	rdfs:domain	git:Reference
+git:commit	rdfs:label	"commit"
+git:commit	rdfs:range	git:Commit
+git:commitId	rdf:type	owl:DatatypeProperty
+git:commitId	rdfs:domain	git:Annotation
+git:commitId	rdfs:label	"commitId"
+git:commitId	rdfs:range	xsd:string
+git:committedDate	rdf:type	owl:DatatypeProperty
+git:committedDate	rdfs:domain	git:Commit
+git:committedDate	rdfs:label	"committedDate"
+git:committedDate	rdfs:range	xsd:dateTime
+git:committer	rdf:type	owl:ObjectProperty
+git:committer	rdfs:domain	git:Commit
+git:committer	rdfs:label	"committer"
+git:committer	rdfs:range	git:Actor
+git:email	rdf:type	owl:DatatypeProperty
+git:email	rdfs:domain	git:Actor
+git:email	rdfs:label	"email"
+git:email	rdfs:range	xsd:string
+git:genesisSha	rdf:type	owl:DatatypeProperty
+git:genesisSha	rdfs:domain	git:Repo
+git:genesisSha	rdfs:label	"genesisSha"
+git:genesisSha	rdfs:range	xsd:string
+git:hexsha	rdf:type	owl:DatatypeProperty
+git:hexsha	rdfs:domain	git:Commit
+git:hexsha	rdfs:label	"hexsha"
+git:hexsha	rdfs:range	xsd:string
+git:language	rdf:type	owl:DatatypeProperty
+git:language	rdfs:domain	git:Blob
+git:language	rdfs:label	"language"
+git:language	rdfs:range	xsd:string
+git:message	rdf:type	owl:DatatypeProperty
+git:message	rdfs:domain	git:Commit
+git:message	rdfs:label	"message"
+git:message	rdfs:range	xsd:string
+git:parent	rdf:type	owl:ObjectProperty
+git:parent	rdfs:domain	git:Commit
+git:parent	rdfs:label	"parent"
+git:parent	rdfs:range	git:Commit
+git:path	rdf:type	owl:DatatypeProperty
+git:path	rdfs:label	"path"
+git:path	rdfs:range	xsd:string
+git:renamedTo	rdf:type	owl:DatatypeProperty
+git:renamedTo	rdfs:domain	git:Changeset
+git:renamedTo	rdfs:label	"renamedTo"
+git:renamedTo	rdfs:range	xsd:string
+git:retracted	rdf:type	owl:DatatypeProperty
+git:retracted	rdfs:domain	git:Annotation
+git:retracted	rdfs:label	"retracted"
+git:retracted	rdfs:range	xsd:boolean
+git:shortName	rdf:type	owl:DatatypeProperty
+git:shortName	rdfs:domain	git:Reference
+git:shortName	rdfs:label	"shortName"
+git:shortName	rdfs:range	xsd:string
+git:size	rdf:type	owl:DatatypeProperty
+git:size	rdfs:domain	git:Blob
+git:size	rdfs:label	"size"
+git:size	rdfs:range	xsd:integer
+git:type	rdf:type	owl:DatatypeProperty
+git:type	rdfs:domain	git:Blob
+git:type	rdfs:label	"type"
+git:type	rdfs:range	xsd:string
+horae:NamedGraph	rdf:type	owl:Class
+horae:NamedGraph	rdfs:label	"NamedGraph"
+horae:NamedGraph	rdfs:subClassOf	subtexture:DefaultGraph
+horae:NamedGraph	rdfs:subClassOf	subtexture:NamedGraph
+horae:OriginValue	rdf:type	rdfs:Datatype
+horae:ProcessValue	rdf:type	rdfs:Datatype
+horae:QueueItem	rdf:type	owl:Class
+horae:QueueItem	rdfs:label	"Queue item"
+horae:QueueItem	rdfs:subClassOf	subtexture:Thing
+horae:StatusValue	rdf:type	rdfs:Datatype
+horae:StepValue	rdf:type	rdfs:Datatype
+horae:attempts	rdf:type	owl:DatatypeProperty
+horae:attempts	rdfs:domain	horae:QueueItem
+horae:attempts	rdfs:label	"attempts"
+horae:attempts	rdfs:range	xsd:integer
+horae:claimedBy	rdf:type	owl:DatatypeProperty
+horae:claimedBy	rdfs:domain	horae:QueueItem
+horae:claimedBy	rdfs:label	"claimedBy"
+horae:claimedBy	rdfs:range	xsd:string
+horae:claimedDate	rdf:type	owl:DatatypeProperty
+horae:claimedDate	rdfs:domain	horae:QueueItem
+horae:claimedDate	rdfs:label	"claimedDate"
+horae:claimedDate	rdfs:range	xsd:dateTime
+horae:createdDate	owl:equivalentProperty	subtexture:createdDate
+horae:createdDate	rdf:type	owl:DatatypeProperty
+horae:createdDate	rdfs:domain	horae:QueueItem
+horae:createdDate	rdfs:label	"createdDate"
+horae:createdDate	rdfs:range	xsd:dateTime
+horae:description	owl:equivalentProperty	subtexture:description
+horae:description	rdf:type	owl:DatatypeProperty
+horae:description	rdfs:domain	horae:QueueItem
+horae:description	rdfs:label	"description"
+horae:description	rdfs:range	xsd:string
+horae:id	owl:equivalentProperty	subtexture:id
+horae:id	rdf:type	owl:ObjectProperty
+horae:id	rdfs:domain	horae:QueueItem
+horae:id	rdfs:label	"id"
+horae:id	rdfs:range	subtexture:Thing
+horae:lastError	rdf:type	owl:DatatypeProperty
+horae:lastError	rdfs:domain	horae:QueueItem
+horae:lastError	rdfs:label	"lastError"
+horae:lastError	rdfs:range	xsd:string
+horae:origin	rdf:type	owl:DatatypeProperty
+horae:origin	rdfs:domain	horae:QueueItem
+horae:origin	rdfs:label	"origin"
+horae:origin	rdfs:range	horae:OriginValue
+horae:owner	owl:equivalentProperty	subtexture:owner
+horae:owner	rdf:type	owl:ObjectProperty
+horae:owner	rdfs:domain	horae:NamedGraph
+horae:owner	rdfs:label	"owner"
+horae:owner	rdfs:range	subtexture:Thing
+horae:payload	rdf:type	owl:DatatypeProperty
+horae:payload	rdfs:domain	horae:QueueItem
+horae:payload	rdfs:label	"payload"
+horae:payload	rdfs:range	xsd:string
+horae:priority	rdf:type	owl:DatatypeProperty
+horae:priority	rdfs:domain	horae:QueueItem
+horae:priority	rdfs:label	"priority"
+horae:priority	rdfs:range	xsd:integer
+horae:process	rdf:type	owl:DatatypeProperty
+horae:process	rdfs:domain	horae:QueueItem
+horae:process	rdfs:label	"process"
+horae:process	rdfs:range	horae:ProcessValue
+horae:readableBy	owl:equivalentProperty	subtexture:readableBy
+horae:readableBy	rdf:type	owl:ObjectProperty
+horae:readableBy	rdfs:domain	horae:NamedGraph
+horae:readableBy	rdfs:label	"readableBy"
+horae:readableBy	rdfs:range	subtexture:Thing
+horae:relatedToId	owl:equivalentProperty	subtexture:relatedToId
+horae:relatedToId	rdf:type	owl:ObjectProperty
+horae:relatedToId	rdfs:domain	horae:QueueItem
+horae:relatedToId	rdfs:label	"relatedToId"
+horae:relatedToId	rdfs:range	subtexture:Thing
+horae:status	rdf:type	owl:DatatypeProperty
+horae:status	rdfs:domain	horae:QueueItem
+horae:status	rdfs:label	"status"
+horae:status	rdfs:range	horae:StatusValue
+horae:step	rdf:type	owl:DatatypeProperty
+horae:step	rdfs:domain	horae:QueueItem
+horae:step	rdfs:label	"step"
+horae:step	rdfs:range	horae:StepValue
+horae:title	owl:equivalentProperty	subtexture:title
+horae:title	rdf:type	owl:DatatypeProperty
+horae:title	rdfs:domain	horae:QueueItem
+horae:title	rdfs:label	"title"
+horae:title	rdfs:range	xsd:string
+horae:updatedDate	owl:equivalentProperty	subtexture:updatedDate
+horae:updatedDate	rdf:type	owl:DatatypeProperty
+horae:updatedDate	rdfs:domain	horae:QueueItem
+horae:updatedDate	rdfs:label	"updatedDate"
+horae:updatedDate	rdfs:range	xsd:dateTime
+horae:visibility	owl:equivalentProperty	subtexture:visibility
+horae:visibility	rdf:type	owl:DatatypeProperty
+horae:visibility	rdfs:domain	horae:NamedGraph
+horae:visibility	rdfs:label	"visibility"
+horae:visibility	rdfs:range	subtexture:VisibilityValue
+md:externalLink	rdf:type	owl:DatatypeProperty
+md:externalLink	rdfs:label	"external link"
+md:externalLink	rdfs:range	xsd:anyURI
+md:internalLink	rdf:type	owl:ObjectProperty
+md:internalLink	rdfs:label	"internal link"
+md:linksTo	rdf:type	owl:ObjectProperty
+md:linksTo	rdfs:label	"links to"
+md:mentions	rdf:type	owl:ObjectProperty
+md:mentions	rdfs:label	"mentions"
+md:unresolvedLink	rdf:type	owl:DatatypeProperty
+md:unresolvedLink	rdfs:label	"unresolved link"
+md:unresolvedLink	rdfs:range	xsd:string
+pan:Aesthetics	rdf:type	owl:Class
+pan:Aesthetics	rdfs:label	"Aesthetics"
+pan:Aesthetics	rdfs:subClassOf	pan:Node
+pan:AudioSet	rdf:type	owl:Class
+pan:AudioSet	rdfs:label	"AudioSet"
+pan:AudioSet	rdfs:subClassOf	pan:MediaSet
+pan:Caption	rdf:type	owl:Class
+pan:Caption	rdfs:label	"Caption"
+pan:Caption	rdfs:subClassOf	pan:Node
+pan:Depth	rdf:type	owl:Class
+pan:Depth	rdfs:label	"Depth"
+pan:Depth	rdfs:subClassOf	pan:Node
+pan:Embedding	rdf:type	owl:Class
+pan:Embedding	rdfs:label	"Embedding"
+pan:Embedding	rdfs:subClassOf	pan:Node
+pan:Enrichment	rdf:type	owl:Class
+pan:Enrichment	rdfs:label	"Enrichment"
+pan:Enrichment	rdfs:subClassOf	pan:Node
+pan:Face	rdf:type	owl:Class
+pan:Face	rdfs:label	"Face"
+pan:Face	rdfs:subClassOf	pan:Node
+pan:Image	rdf:type	owl:Class
+pan:Image	rdfs:label	"Image"
+pan:Image	rdfs:subClassOf	pan:Media
+pan:ImageSet	rdf:type	owl:Class
+pan:ImageSet	rdfs:label	"ImageSet"
+pan:ImageSet	rdfs:subClassOf	pan:MediaSet
+pan:Instance	rdf:type	owl:Class
+pan:Instance	rdfs:label	"Instance"
+pan:Instance	rdfs:subClassOf	pan:Node
+pan:Label	rdf:type	owl:Class
+pan:Label	rdfs:label	"Label"
+pan:Label	rdfs:subClassOf	pan:Node
+pan:Media	rdf:type	owl:Class
+pan:Media	rdfs:label	"Media"
+pan:Media	rdfs:subClassOf	pan:Node
+pan:MediaSet	rdf:type	owl:Class
+pan:MediaSet	rdfs:label	"MediaSet"
+pan:MediaSet	rdfs:subClassOf	pan:Node
+pan:MediaSet	rdfs:subClassOf	subtexture:Set
+pan:NamedGraph	rdf:type	owl:Class
+pan:NamedGraph	rdfs:label	"NamedGraph"
+pan:NamedGraph	rdfs:subClassOf	subtexture:DefaultGraph
+pan:NamedGraph	rdfs:subClassOf	subtexture:NamedGraph
+pan:Node	rdf:type	owl:Class
+pan:Node	rdfs:label	"Node"
+pan:Node	rdfs:subClassOf	subtexture:Thing
+pan:Pose	rdf:type	owl:Class
+pan:Pose	rdfs:label	"Pose"
+pan:Pose	rdfs:subClassOf	pan:Node
+pan:Query	rdf:type	owl:Class
+pan:Query	rdfs:label	"Query"
+pan:Query	rdfs:subClassOf	pan:Node
+pan:Query	rdfs:subClassOf	subtexture:Query
+pan:RatingValue	owl:onDatatype	xsd:integer
+pan:RatingValue	rdf:type	rdfs:Datatype
+pan:Region	rdf:type	owl:Class
+pan:Region	rdfs:label	"Region"
+pan:Region	rdfs:subClassOf	pan:Node
+pan:RegionData	rdf:type	owl:Class
+pan:RegionData	rdfs:label	"Region data"
+pan:RegionData	rdfs:subClassOf	pan:Enrichment
+pan:ScoreValue	owl:onDatatype	xsd:decimal
+pan:ScoreValue	rdf:type	rdfs:Datatype
+pan:Store	rdf:type	owl:Class
+pan:Store	rdfs:label	"Store"
+pan:Store	rdfs:subClassOf	pan:Node
+pan:TextLine	rdf:type	owl:Class
+pan:TextLine	rdfs:label	"Text line"
+pan:TextLine	rdfs:subClassOf	pan:Node
+pan:Thumbnail	rdf:type	owl:Class
+pan:Thumbnail	rdfs:label	"Thumbnail"
+pan:Thumbnail	rdfs:subClassOf	pan:Node
+pan:Video	rdf:type	owl:Class
+pan:Video	rdfs:label	"Video"
+pan:Video	rdfs:subClassOf	pan:Media
+pan:VideoSet	rdf:type	owl:Class
+pan:VideoSet	rdfs:label	"VideoSet"
+pan:VideoSet	rdfs:subClassOf	pan:MediaSet
+pan:aestheticScore	rdf:type	owl:DatatypeProperty
+pan:aestheticScore	rdfs:domain	pan:Aesthetics
+pan:aestheticScore	rdfs:label	"aesthetic score"
+pan:aestheticScore	rdfs:range	xsd:decimal
+pan:aestheticsData	rdf:type	owl:ObjectProperty
+pan:aestheticsData	rdfs:domain	pan:Image
+pan:aestheticsData	rdfs:label	"aesthetics data"
+pan:aestheticsData	rdfs:range	pan:Enrichment
+pan:bbox	rdf:type	owl:DatatypeProperty
+pan:bbox	rdfs:domain	pan:Node
+pan:bbox	rdfs:label	"bounding box"
+pan:bbox	rdfs:range	xsd:string
+pan:captionData	rdf:type	owl:ObjectProperty
+pan:captionData	rdfs:domain	pan:Media
+pan:captionData	rdfs:label	"caption data"
+pan:captionData	rdfs:range	pan:Enrichment
+pan:count	rdf:type	owl:DatatypeProperty
+pan:count	rdfs:domain	pan:RegionData
+pan:count	rdfs:label	"count"
+pan:count	rdfs:range	xsd:integer
+pan:createdDate	owl:equivalentProperty	subtexture:createdDate
+pan:createdDate	rdf:type	owl:DatatypeProperty
+pan:createdDate	rdfs:domain	pan:Node
+pan:createdDate	rdfs:label	"created date"
+pan:createdDate	rdfs:range	xsd:dateTime
+pan:depthData	rdf:type	owl:ObjectProperty
+pan:depthData	rdfs:domain	pan:Image
+pan:depthData	rdfs:label	"depth data"
+pan:depthData	rdfs:range	pan:Enrichment
+pan:depthMapPath	rdf:type	owl:DatatypeProperty
+pan:depthMapPath	rdfs:domain	pan:Depth
+pan:depthMapPath	rdfs:label	"depth map path"
+pan:depthMapPath	rdfs:range	xsd:string
+pan:depthMax	rdf:type	owl:DatatypeProperty
+pan:depthMax	rdfs:domain	pan:Depth
+pan:depthMax	rdfs:label	"depth max"
+pan:depthMax	rdfs:range	xsd:decimal
+pan:depthMin	rdf:type	owl:DatatypeProperty
+pan:depthMin	rdfs:domain	pan:Depth
+pan:depthMin	rdfs:label	"depth min"
+pan:depthMin	rdfs:range	xsd:decimal
+pan:description	owl:equivalentProperty	subtexture:description
+pan:description	rdf:type	owl:DatatypeProperty
+pan:description	rdfs:domain	pan:Node
+pan:description	rdfs:label	"description"
+pan:description	rdfs:range	xsd:string
+pan:descriptor	rdf:type	owl:DatatypeProperty
+pan:descriptor	rdfs:domain	pan:Node
+pan:descriptor	rdfs:label	"descriptor"
+pan:descriptor	rdfs:range	xsd:string
+pan:dim	rdf:type	owl:DatatypeProperty
+pan:dim	rdfs:domain	pan:Node
+pan:dim	rdfs:label	"dimension"
+pan:dim	rdfs:range	xsd:integer
+pan:duration	rdf:type	owl:DatatypeProperty
+pan:duration	rdfs:domain	pan:Video
+pan:duration	rdfs:label	"duration"
+pan:duration	rdfs:range	xsd:decimal
+pan:enrichmentCompleteDate	rdf:type	owl:DatatypeProperty
+pan:enrichmentCompleteDate	rdfs:domain	pan:Media
+pan:enrichmentCompleteDate	rdfs:label	"enrichment complete date"
+pan:enrichmentCompleteDate	rdfs:range	xsd:dateTime
+pan:enrichmentModel	rdf:type	owl:DatatypeProperty
+pan:enrichmentModel	rdfs:domain	pan:Node
+pan:enrichmentModel	rdfs:label	"enrichment model"
+pan:enrichmentModel	rdfs:range	xsd:string
+pan:faceData	rdf:type	owl:ObjectProperty
+pan:faceData	rdfs:domain	pan:Image
+pan:faceData	rdfs:label	"face data"
+pan:faceData	rdfs:range	pan:Enrichment
+pan:frameRate	rdf:type	owl:DatatypeProperty
+pan:frameRate	rdfs:domain	pan:Video
+pan:frameRate	rdfs:label	"frame rate"
+pan:frameRate	rdfs:range	xsd:decimal
+pan:fsRoot	rdf:type	owl:DatatypeProperty
+pan:fsRoot	rdfs:domain	pan:Instance
+pan:fsRoot	rdfs:label	"filesystem root"
+pan:fsRoot	rdfs:range	xsd:string
+pan:headPose	rdf:type	owl:DatatypeProperty
+pan:headPose	rdfs:domain	pan:Face
+pan:headPose	rdfs:label	"head pose"
+pan:headPose	rdfs:range	xsd:string
+pan:height	rdf:type	owl:DatatypeProperty
+pan:height	rdfs:domain	pan:Node
+pan:height	rdfs:label	"height"
+pan:height	rdfs:range	xsd:integer
+pan:id	owl:equivalentProperty	subtexture:id
+pan:id	rdf:type	owl:ObjectProperty
+pan:id	rdfs:domain	pan:Node
+pan:id	rdfs:label	"id"
+pan:id	rdfs:range	subtexture:Thing
+pan:imageAestheticCritique	rdf:type	owl:DatatypeProperty
+pan:imageAestheticCritique	rdfs:domain	pan:Image
+pan:imageAestheticCritique	rdfs:label	"image aesthetic critique"
+pan:imageAestheticCritique	rdfs:range	xsd:string
+pan:imageAestheticScore	rdf:type	owl:DatatypeProperty
+pan:imageAestheticScore	rdfs:domain	pan:Image
+pan:imageAestheticScore	rdfs:label	"image aesthetic score"
+pan:imageAestheticScore	rdfs:range	pan:ScoreValue
+pan:imageAnatomyCritique	rdf:type	owl:DatatypeProperty
+pan:imageAnatomyCritique	rdfs:domain	pan:Image
+pan:imageAnatomyCritique	rdfs:label	"image anatomy critique"
+pan:imageAnatomyCritique	rdfs:range	xsd:string
+pan:imageAnatomyScore	rdf:type	owl:DatatypeProperty
+pan:imageAnatomyScore	rdfs:domain	pan:Image
+pan:imageAnatomyScore	rdfs:label	"image anatomy score"
+pan:imageAnatomyScore	rdfs:range	pan:ScoreValue
+pan:imageSha256Hash	rdf:type	owl:DatatypeProperty
+pan:imageSha256Hash	rdfs:domain	pan:Image
+pan:imageSha256Hash	rdfs:label	"image sha256 hash"
+pan:imageSha256Hash	rdfs:range	xsd:string
+pan:imageTechnicalCritique	rdf:type	owl:DatatypeProperty
+pan:imageTechnicalCritique	rdfs:domain	pan:Image
+pan:imageTechnicalCritique	rdfs:label	"image technical critique"
+pan:imageTechnicalCritique	rdfs:range	xsd:string
+pan:imageTechnicalScore	rdf:type	owl:DatatypeProperty
+pan:imageTechnicalScore	rdfs:domain	pan:Image
+pan:imageTechnicalScore	rdfs:label	"image technical score"
+pan:imageTechnicalScore	rdfs:range	pan:ScoreValue
+pan:instanceMode	rdf:type	owl:DatatypeProperty
+pan:instanceMode	rdfs:domain	pan:Instance
+pan:instanceMode	rdfs:label	"instance mode"
+pan:instanceMode	rdfs:range	xsd:string
+pan:isPicked	rdf:type	owl:DatatypeProperty
+pan:isPicked	rdfs:domain	pan:Media
+pan:isPicked	rdfs:label	"is picked"
+pan:isPicked	rdfs:range	xsd:boolean
+pan:isRejected	rdf:type	owl:DatatypeProperty
+pan:isRejected	rdfs:domain	pan:Media
+pan:isRejected	rdfs:label	"is rejected"
+pan:isRejected	rdfs:range	xsd:boolean
+pan:isUtility	rdf:type	owl:DatatypeProperty
+pan:isUtility	rdfs:domain	pan:Aesthetics
+pan:isUtility	rdfs:label	"is utility"
+pan:isUtility	rdfs:range	xsd:boolean
+pan:item	rdf:type	owl:ObjectProperty
+pan:item	rdfs:domain	pan:Enrichment
+pan:item	rdfs:label	"item"
+pan:item	rdfs:range	subtexture:Thing
+pan:keypoints	rdf:type	owl:DatatypeProperty
+pan:keypoints	rdfs:domain	pan:Pose
+pan:keypoints	rdfs:label	"keypoints"
+pan:keypoints	rdfs:range	xsd:string
+pan:labelData	rdf:type	owl:ObjectProperty
+pan:labelData	rdfs:domain	pan:Image
+pan:labelData	rdfs:label	"label data"
+pan:labelData	rdfs:range	pan:Enrichment
+pan:landmarks	rdf:type	owl:DatatypeProperty
+pan:landmarks	rdfs:domain	pan:Face
+pan:landmarks	rdfs:label	"landmarks"
+pan:landmarks	rdfs:range	xsd:string
+pan:listenPort	rdf:type	owl:DatatypeProperty
+pan:listenPort	rdfs:domain	pan:Instance
+pan:listenPort	rdfs:label	"listen port"
+pan:listenPort	rdfs:range	xsd:integer
+pan:localGraph	rdf:type	owl:DatatypeProperty
+pan:localGraph	rdfs:domain	pan:Instance
+pan:localGraph	rdfs:label	"local graph"
+pan:localGraph	rdfs:range	xsd:string
+pan:longCaption	rdf:type	owl:DatatypeProperty
+pan:longCaption	rdfs:domain	pan:Media
+pan:longCaption	rdfs:label	"long caption"
+pan:longCaption	rdfs:range	xsd:string
+pan:maskPath	rdf:type	owl:DatatypeProperty
+pan:maskPath	rdfs:domain	pan:Region
+pan:maskPath	rdfs:label	"mask path"
+pan:maskPath	rdfs:range	xsd:string
+pan:mediaCreatedDate	rdf:type	owl:DatatypeProperty
+pan:mediaCreatedDate	rdfs:domain	pan:Media
+pan:mediaCreatedDate	rdfs:label	"media created date"
+pan:mediaCreatedDate	rdfs:range	xsd:dateTime
+pan:mediaPath	rdf:type	owl:DatatypeProperty
+pan:mediaPath	rdfs:domain	pan:Media
+pan:mediaPath	rdfs:label	"media path"
+pan:mediaPath	rdfs:range	xsd:string
+pan:mediaRoot	rdf:type	owl:DatatypeProperty
+pan:mediaRoot	rdfs:domain	pan:Store
+pan:mediaRoot	rdfs:label	"media root"
+pan:mediaRoot	rdfs:range	xsd:string
+pan:mediaType	rdf:type	owl:DatatypeProperty
+pan:mediaType	rdfs:domain	pan:Media
+pan:mediaType	rdfs:label	"media type"
+pan:mediaType	rdfs:range	xsd:string
+pan:modelPromptPath	rdf:type	owl:DatatypeProperty
+pan:modelPromptPath	rdfs:domain	pan:Node
+pan:modelPromptPath	rdfs:label	"prompt path"
+pan:modelPromptPath	rdfs:range	xsd:string
+pan:modelReplyPath	rdf:type	owl:DatatypeProperty
+pan:modelReplyPath	rdfs:domain	pan:Enrichment
+pan:modelReplyPath	rdfs:label	"model reply path"
+pan:modelReplyPath	rdfs:range	xsd:string
+pan:modelRevision	rdf:type	owl:DatatypeProperty
+pan:modelRevision	rdfs:domain	pan:Enrichment
+pan:modelRevision	rdfs:label	"model revision"
+pan:modelRevision	rdfs:range	xsd:string
+pan:overlayPath	rdf:type	owl:DatatypeProperty
+pan:overlayPath	rdfs:domain	pan:Pose
+pan:overlayPath	rdfs:label	"overlay path"
+pan:overlayPath	rdfs:range	xsd:string
+pan:owner	owl:equivalentProperty	subtexture:owner
+pan:owner	rdf:type	owl:ObjectProperty
+pan:owner	rdfs:domain	pan:NamedGraph
+pan:owner	rdfs:label	"owner"
+pan:owner	rdfs:range	subtexture:Thing
+pan:parameter	owl:equivalentProperty	subtexture:parameter
+pan:parameter	rdf:type	owl:DatatypeProperty
+pan:parameter	rdfs:domain	pan:Query
+pan:parameter	rdfs:label	"parameter"
+pan:parameter	rdfs:range	xsd:string
+pan:path	rdf:type	owl:DatatypeProperty
+pan:path	rdfs:domain	pan:Node
+pan:path	rdfs:label	"path"
+pan:path	rdfs:range	xsd:string
+pan:polygon	rdf:type	owl:DatatypeProperty
+pan:polygon	rdfs:domain	pan:Region
+pan:polygon	rdfs:label	"polygon"
+pan:polygon	rdfs:range	xsd:string
+pan:poseData	rdf:type	owl:ObjectProperty
+pan:poseData	rdfs:domain	pan:Image
+pan:poseData	rdfs:label	"pose data"
+pan:poseData	rdfs:range	pan:Enrichment
+pan:precision	rdf:type	owl:DatatypeProperty
+pan:precision	rdfs:domain	pan:Node
+pan:precision	rdfs:label	"precision"
+pan:precision	rdfs:range	xsd:string
+pan:primaryGraph	rdf:type	owl:DatatypeProperty
+pan:primaryGraph	rdfs:domain	pan:Instance
+pan:primaryGraph	rdfs:label	"primary graph"
+pan:primaryGraph	rdfs:range	xsd:string
+pan:producedDate	rdf:type	owl:DatatypeProperty
+pan:producedDate	rdfs:domain	pan:Node
+pan:producedDate	rdfs:label	"produced date"
+pan:producedDate	rdfs:range	xsd:dateTime
+pan:provider	rdf:type	owl:DatatypeProperty
+pan:provider	rdfs:domain	pan:Node
+pan:provider	rdfs:label	"provider"
+pan:provider	rdfs:range	xsd:string
+pan:providerVersion	rdf:type	owl:DatatypeProperty
+pan:providerVersion	rdfs:domain	pan:Enrichment
+pan:providerVersion	rdfs:label	"provider version"
+pan:providerVersion	rdfs:range	xsd:string
+pan:rating	rdf:type	owl:DatatypeProperty
+pan:rating	rdfs:domain	pan:Media
+pan:rating	rdfs:label	"rating"
+pan:rating	rdfs:range	pan:RatingValue
+pan:readableBy	owl:equivalentProperty	subtexture:readableBy
+pan:readableBy	rdf:type	owl:ObjectProperty
+pan:readableBy	rdfs:domain	pan:NamedGraph
+pan:readableBy	rdfs:label	"readableBy"
+pan:readableBy	rdfs:range	subtexture:Thing
+pan:regionData	rdf:type	owl:ObjectProperty
+pan:regionData	rdfs:domain	pan:Image
+pan:regionData	rdfs:label	"region data"
+pan:regionData	rdfs:range	pan:RegionData
+pan:relatedToId	owl:equivalentProperty	subtexture:relatedToId
+pan:relatedToId	rdf:type	owl:ObjectProperty
+pan:relatedToId	rdfs:domain	pan:Node
+pan:relatedToId	rdfs:label	"relatedToId"
+pan:relatedToId	rdfs:range	subtexture:Thing
+pan:renderPrompt	rdf:type	owl:DatatypeProperty
+pan:renderPrompt	rdfs:domain	pan:Media
+pan:renderPrompt	rdfs:label	"render prompt"
+pan:renderPrompt	rdfs:range	xsd:string
+pan:renderRequestDate	rdf:type	owl:DatatypeProperty
+pan:renderRequestDate	rdfs:domain	pan:Media
+pan:renderRequestDate	rdfs:label	"render request date"
+pan:renderRequestDate	rdfs:range	xsd:dateTime
+pan:renderRequestInformation	rdf:type	owl:DatatypeProperty
+pan:renderRequestInformation	rdfs:domain	pan:Media
+pan:renderRequestInformation	rdfs:label	"render request information"
+pan:renderRequestInformation	rdfs:range	xsd:string
+pan:requestMinConfidence	rdf:type	owl:DatatypeProperty
+pan:requestMinConfidence	rdfs:domain	pan:RegionData
+pan:requestMinConfidence	rdfs:label	"request minimum confidence"
+pan:requestMinConfidence	rdfs:range	xsd:decimal
+pan:requestNouns	rdf:type	owl:DatatypeProperty
+pan:requestNouns	rdfs:domain	pan:RegionData
+pan:requestNouns	rdfs:label	"request nouns"
+pan:requestNouns	rdfs:range	xsd:string
+pan:requestPolygonVerts	rdf:type	owl:DatatypeProperty
+pan:requestPolygonVerts	rdfs:domain	pan:RegionData
+pan:requestPolygonVerts	rdfs:label	"request polygon vertices"
+pan:requestPolygonVerts	rdfs:range	xsd:integer
+pan:sceneAction	rdf:type	owl:DatatypeProperty
+pan:sceneAction	rdfs:domain	pan:Image
+pan:sceneAction	rdfs:label	"scene action"
+pan:sceneAction	rdfs:range	xsd:string
+pan:sceneCamera	rdf:type	owl:DatatypeProperty
+pan:sceneCamera	rdfs:domain	pan:Image
+pan:sceneCamera	rdfs:label	"scene camera"
+pan:sceneCamera	rdfs:range	xsd:string
+pan:sceneEnergy	rdf:type	owl:DatatypeProperty
+pan:sceneEnergy	rdfs:domain	pan:Image
+pan:sceneEnergy	rdfs:label	"scene energy"
+pan:sceneEnergy	rdfs:range	xsd:string
+pan:sceneExpression	rdf:type	owl:DatatypeProperty
+pan:sceneExpression	rdfs:domain	pan:Image
+pan:sceneExpression	rdfs:label	"scene expression"
+pan:sceneExpression	rdfs:range	xsd:string
+pan:sceneFraming	rdf:type	owl:DatatypeProperty
+pan:sceneFraming	rdfs:domain	pan:Image
+pan:sceneFraming	rdfs:label	"scene framing"
+pan:sceneFraming	rdfs:range	xsd:string
+pan:sceneGaze	rdf:type	owl:DatatypeProperty
+pan:sceneGaze	rdfs:domain	pan:Image
+pan:sceneGaze	rdfs:label	"scene gaze"
+pan:sceneGaze	rdfs:range	xsd:string
+pan:sceneLighting	rdf:type	owl:DatatypeProperty
+pan:sceneLighting	rdfs:domain	pan:Image
+pan:sceneLighting	rdfs:label	"scene lighting"
+pan:sceneLighting	rdfs:range	xsd:string
+pan:sceneLocation	rdf:type	owl:DatatypeProperty
+pan:sceneLocation	rdfs:domain	pan:Image
+pan:sceneLocation	rdfs:label	"scene location"
+pan:sceneLocation	rdfs:range	xsd:string
+pan:sceneMedium	rdf:type	owl:DatatypeProperty
+pan:sceneMedium	rdfs:domain	pan:Image
+pan:sceneMedium	rdfs:label	"scene medium"
+pan:sceneMedium	rdfs:range	xsd:string
+pan:sceneMood	rdf:type	owl:DatatypeProperty
+pan:sceneMood	rdfs:domain	pan:Image
+pan:sceneMood	rdfs:label	"scene mood"
+pan:sceneMood	rdfs:range	xsd:string
+pan:sceneObjects	rdf:type	owl:DatatypeProperty
+pan:sceneObjects	rdfs:domain	pan:Image
+pan:sceneObjects	rdfs:label	"scene objects"
+pan:sceneObjects	rdfs:range	xsd:string
+pan:scenePosture	rdf:type	owl:DatatypeProperty
+pan:scenePosture	rdfs:domain	pan:Image
+pan:scenePosture	rdfs:label	"scene posture"
+pan:scenePosture	rdfs:range	xsd:string
+pan:sceneStyle	rdf:type	owl:DatatypeProperty
+pan:sceneStyle	rdfs:domain	pan:Image
+pan:sceneStyle	rdfs:label	"scene style"
+pan:sceneStyle	rdfs:range	xsd:string
+pan:sceneSubjectOrientation	rdf:type	owl:DatatypeProperty
+pan:sceneSubjectOrientation	rdfs:domain	pan:Image
+pan:sceneSubjectOrientation	rdfs:label	"scene subject orientation"
+pan:sceneSubjectOrientation	rdfs:range	xsd:string
+pan:score	rdf:type	owl:DatatypeProperty
+pan:score	rdfs:domain	pan:Node
+pan:score	rdfs:label	"score"
+pan:score	rdfs:range	xsd:decimal
+pan:service	owl:equivalentProperty	subtexture:service
+pan:service	rdf:type	owl:DatatypeProperty
+pan:service	rdfs:domain	pan:Query
+pan:service	rdfs:label	"service"
+pan:service	rdfs:range	xsd:string
+pan:shortCaption	rdf:type	owl:DatatypeProperty
+pan:shortCaption	rdfs:domain	pan:Media
+pan:shortCaption	rdfs:label	"short caption"
+pan:shortCaption	rdfs:range	xsd:string
+pan:sourceFile	rdf:type	owl:DatatypeProperty
+pan:sourceFile	rdfs:domain	pan:Media
+pan:sourceFile	rdfs:label	"source file"
+pan:sourceFile	rdfs:range	xsd:string
+pan:sourceFormat	rdf:type	owl:DatatypeProperty
+pan:sourceFormat	rdfs:domain	pan:Instance
+pan:sourceFormat	rdfs:label	"source format"
+pan:sourceFormat	rdfs:range	xsd:string
+pan:sparql	owl:equivalentProperty	subtexture:sparql
+pan:sparql	rdf:type	owl:DatatypeProperty
+pan:sparql	rdfs:domain	pan:Query
+pan:sparql	rdfs:label	"sparql"
+pan:sparql	rdfs:range	xsd:string
+pan:text	rdf:type	owl:DatatypeProperty
+pan:text	rdfs:domain	pan:Node
+pan:text	rdfs:label	"text"
+pan:text	rdfs:range	xsd:string
+pan:textData	rdf:type	owl:ObjectProperty
+pan:textData	rdfs:domain	pan:Image
+pan:textData	rdfs:label	"text data"
+pan:textData	rdfs:range	pan:Enrichment
+pan:thumbnail	rdf:type	owl:ObjectProperty
+pan:thumbnail	rdfs:domain	pan:Media
+pan:thumbnail	rdfs:label	"thumbnail"
+pan:thumbnail	rdfs:range	pan:Thumbnail
+pan:title	owl:equivalentProperty	subtexture:title
+pan:title	rdf:type	owl:DatatypeProperty
+pan:title	rdfs:domain	pan:Node
+pan:title	rdfs:label	"title"
+pan:title	rdfs:range	xsd:string
+pan:updatedDate	owl:equivalentProperty	subtexture:updatedDate
+pan:updatedDate	rdf:type	owl:DatatypeProperty
+pan:updatedDate	rdfs:domain	pan:Node
+pan:updatedDate	rdfs:label	"updated date"
+pan:updatedDate	rdfs:range	xsd:dateTime
+pan:vectorData	rdf:type	owl:ObjectProperty
+pan:vectorData	rdfs:domain	pan:Media
+pan:vectorData	rdfs:label	"vector data"
+pan:vectorData	rdfs:range	pan:Enrichment
+pan:vectorPath	rdf:type	owl:DatatypeProperty
+pan:vectorPath	rdfs:domain	pan:Node
+pan:vectorPath	rdfs:label	"vector path"
+pan:vectorPath	rdfs:range	xsd:string
+pan:visibility	owl:equivalentProperty	subtexture:visibility
+pan:visibility	rdf:type	owl:DatatypeProperty
+pan:visibility	rdfs:domain	pan:NamedGraph
+pan:visibility	rdfs:label	"visibility"
+pan:visibility	rdfs:range	subtexture:VisibilityValue
+pan:width	rdf:type	owl:DatatypeProperty
+pan:width	rdfs:domain	pan:Node
+pan:width	rdfs:label	"width"
+pan:width	rdfs:range	xsd:integer
+punctum:Axis	rdf:type	owl:Class
+punctum:Axis	rdfs:label	"Axis"
+punctum:Axis	rdfs:subClassOf	punctum:Thing
+punctum:ContextConditionValue	rdf:type	rdfs:Datatype
+punctum:Experiment	rdf:type	owl:Class
+punctum:Experiment	rdfs:label	"Experiment"
+punctum:Experiment	rdfs:subClassOf	punctum:Set
+punctum:Experiment	rdfs:subClassOf	punctum:Thing
+punctum:NamedGraph	rdf:type	owl:Class
+punctum:NamedGraph	rdfs:label	"NamedGraph"
+punctum:NamedGraph	rdfs:subClassOf	subtexture:DefaultGraph
+punctum:NamedGraph	rdfs:subClassOf	subtexture:NamedGraph
+punctum:Query	rdf:type	owl:Class
+punctum:Query	rdfs:label	"Query"
+punctum:Query	rdfs:subClassOf	punctum:Thing
+punctum:Query	rdfs:subClassOf	subtexture:Query
+punctum:Region	rdf:type	owl:Class
+punctum:Region	rdfs:label	"Region"
+punctum:Region	rdfs:subClassOf	punctum:Thing
+punctum:RegionRoleValue	rdf:type	rdfs:Datatype
+punctum:Run	rdf:type	owl:Class
+punctum:Run	rdfs:label	"Run"
+punctum:Run	rdfs:subClassOf	punctum:Thing
+punctum:SamplingStrategyValue	rdf:type	rdfs:Datatype
+punctum:Set	rdf:type	owl:Class
+punctum:Set	rdfs:label	"Set"
+punctum:Set	rdfs:subClassOf	punctum:Thing
+punctum:Set	rdfs:subClassOf	subtexture:Set
+punctum:Stimulus	rdf:type	owl:Class
+punctum:Stimulus	rdfs:label	"Stimulus"
+punctum:Stimulus	rdfs:subClassOf	punctum:Thing
+punctum:Thing	rdf:type	owl:Class
+punctum:Thing	rdfs:label	"Thing"
+punctum:Thing	rdfs:subClassOf	subtexture:Thing
+punctum:TrendValue	rdf:type	rdfs:Datatype
+punctum:Trial	rdf:type	owl:Class
+punctum:Trial	rdfs:label	"Trial"
+punctum:Trial	rdfs:subClassOf	punctum:Thing
+punctum:TrialFormatValue	rdf:type	rdfs:Datatype
+punctum:TrialOutcomeValue	rdf:type	rdfs:Datatype
+punctum:abstract	owl:equivalentProperty	subtexture:abstract
+punctum:abstract	rdf:type	owl:DatatypeProperty
+punctum:abstract	rdfs:domain	punctum:Thing
+punctum:abstract	rdfs:label	"abstract"
+punctum:abstract	rdfs:range	xsd:string
+punctum:author	owl:equivalentProperty	subtexture:author
+punctum:author	rdf:type	owl:DatatypeProperty
+punctum:author	rdfs:domain	punctum:Thing
+punctum:author	rdfs:label	"author"
+punctum:author	rdfs:range	xsd:string
+punctum:candidateId	rdf:type	owl:ObjectProperty
+punctum:candidateId	rdfs:label	"candidateId"
+punctum:candidateId	rdfs:range	subtexture:Thing
+punctum:centroidPath	rdf:type	owl:DatatypeProperty
+punctum:centroidPath	rdfs:domain	punctum:Region
+punctum:centroidPath	rdfs:label	"centroidPath"
+punctum:centroidPath	rdfs:range	xsd:string
+punctum:contextCondition	rdf:type	owl:DatatypeProperty
+punctum:contextCondition	rdfs:domain	punctum:Run
+punctum:contextCondition	rdfs:label	"contextCondition"
+punctum:contextCondition	rdfs:range	punctum:ContextConditionValue
+punctum:createdDate	owl:equivalentProperty	subtexture:createdDate
+punctum:createdDate	rdf:type	owl:DatatypeProperty
+punctum:createdDate	rdfs:domain	punctum:Thing
+punctum:createdDate	rdfs:label	"createdDate"
+punctum:createdDate	rdfs:range	xsd:dateTime
+punctum:cue	owl:equivalentProperty	subtexture:cue
+punctum:cue	rdf:type	owl:DatatypeProperty
+punctum:cue	rdfs:domain	punctum:Thing
+punctum:cue	rdfs:label	"cue"
+punctum:cue	rdfs:range	xsd:string
+punctum:decisionMilliseconds	rdf:type	owl:DatatypeProperty
+punctum:decisionMilliseconds	rdfs:domain	punctum:Trial
+punctum:decisionMilliseconds	rdfs:label	"decisionMilliseconds"
+punctum:decisionMilliseconds	rdfs:range	xsd:integer
+punctum:description	owl:equivalentProperty	subtexture:description
+punctum:description	rdf:type	owl:DatatypeProperty
+punctum:description	rdfs:domain	punctum:Thing
+punctum:description	rdfs:label	"description"
+punctum:description	rdfs:range	xsd:string
+punctum:endorsed	rdf:type	owl:DatatypeProperty
+punctum:endorsed	rdfs:domain	punctum:Region
+punctum:endorsed	rdfs:label	"endorsed"
+punctum:endorsed	rdfs:range	xsd:boolean
+punctum:exemplarId	rdf:type	owl:ObjectProperty
+punctum:exemplarId	rdfs:domain	punctum:Region
+punctum:exemplarId	rdfs:label	"exemplarId"
+punctum:exemplarId	rdfs:range	subtexture:Thing
+punctum:globalScore	rdf:type	owl:DatatypeProperty
+punctum:globalScore	rdfs:domain	subtexture:Thing
+punctum:globalScore	rdfs:label	"globalScore"
+punctum:globalScore	rdfs:range	xsd:double
+punctum:id	owl:equivalentProperty	subtexture:id
+punctum:id	rdf:type	owl:ObjectProperty
+punctum:id	rdfs:domain	punctum:Thing
+punctum:id	rdfs:label	"id"
+punctum:id	rdfs:range	subtexture:Thing
+punctum:isAfk	rdf:type	owl:DatatypeProperty
+punctum:isAfk	rdfs:domain	punctum:Trial
+punctum:isAfk	rdfs:label	"isAfk"
+punctum:isAfk	rdfs:range	xsd:boolean
+punctum:negativeTerm	rdf:type	owl:DatatypeProperty
+punctum:negativeTerm	rdfs:domain	punctum:Region
+punctum:negativeTerm	rdfs:label	"negativeTerm"
+punctum:negativeTerm	rdfs:range	xsd:string
+punctum:owner	owl:equivalentProperty	subtexture:owner
+punctum:owner	rdf:type	owl:ObjectProperty
+punctum:owner	rdfs:domain	punctum:NamedGraph
+punctum:owner	rdfs:label	"owner"
+punctum:owner	rdfs:range	subtexture:Thing
+punctum:parameter	owl:equivalentProperty	subtexture:parameter
+punctum:parameter	rdf:type	owl:DatatypeProperty
+punctum:parameter	rdfs:domain	punctum:Query
+punctum:parameter	rdfs:label	"parameter"
+punctum:parameter	rdfs:range	xsd:string
+punctum:positiveTerm	rdf:type	owl:DatatypeProperty
+punctum:positiveTerm	rdfs:domain	punctum:Region
+punctum:positiveTerm	rdfs:label	"positiveTerm"
+punctum:positiveTerm	rdfs:range	xsd:string
+punctum:priorScore	rdf:type	owl:DatatypeProperty
+punctum:priorScore	rdfs:domain	rdf:Statement
+punctum:priorScore	rdfs:label	"priorScore"
+punctum:priorScore	rdfs:range	xsd:double
+punctum:readableBy	owl:equivalentProperty	subtexture:readableBy
+punctum:readableBy	rdf:type	owl:ObjectProperty
+punctum:readableBy	rdfs:domain	punctum:NamedGraph
+punctum:readableBy	rdfs:label	"readableBy"
+punctum:readableBy	rdfs:range	subtexture:Thing
+punctum:regionRole	rdf:type	owl:DatatypeProperty
+punctum:regionRole	rdfs:domain	punctum:Region
+punctum:regionRole	rdfs:label	"regionRole"
+punctum:regionRole	rdfs:range	punctum:RegionRoleValue
+punctum:relatedToId	owl:equivalentProperty	subtexture:relatedToId
+punctum:relatedToId	rdf:type	owl:ObjectProperty
+punctum:relatedToId	rdfs:domain	punctum:Thing
+punctum:relatedToId	rdfs:label	"relatedToId"
+punctum:relatedToId	rdfs:range	subtexture:Thing
+punctum:samplingStrategy	rdf:type	owl:DatatypeProperty
+punctum:samplingStrategy	rdfs:domain	punctum:Trial
+punctum:samplingStrategy	rdfs:label	"samplingStrategy"
+punctum:samplingStrategy	rdfs:range	punctum:SamplingStrategyValue
+punctum:service	owl:equivalentProperty	subtexture:service
+punctum:service	rdf:type	owl:DatatypeProperty
+punctum:service	rdfs:domain	punctum:Query
+punctum:service	rdfs:label	"service"
+punctum:service	rdfs:range	xsd:string
+punctum:slotIndex	rdf:type	owl:DatatypeProperty
+punctum:slotIndex	rdfs:domain	rdf:Statement
+punctum:slotIndex	rdfs:label	"slotIndex"
+punctum:slotIndex	rdfs:range	xsd:integer
+punctum:sparql	owl:equivalentProperty	subtexture:sparql
+punctum:sparql	rdf:type	owl:DatatypeProperty
+punctum:sparql	rdfs:domain	punctum:Query
+punctum:sparql	rdfs:label	"sparql"
+punctum:sparql	rdfs:range	xsd:string
+punctum:stimulusOrder	rdf:type	owl:DatatypeProperty
+punctum:stimulusOrder	rdfs:domain	punctum:Stimulus
+punctum:stimulusOrder	rdfs:label	"stimulusOrder"
+punctum:stimulusOrder	rdfs:range	xsd:integer
+punctum:storePercentile	rdf:type	owl:DatatypeProperty
+punctum:storePercentile	rdfs:domain	subtexture:Thing
+punctum:storePercentile	rdfs:label	"storePercentile"
+punctum:storePercentile	rdfs:range	xsd:double
+punctum:title	owl:equivalentProperty	subtexture:title
+punctum:title	rdf:type	owl:DatatypeProperty
+punctum:title	rdfs:domain	punctum:Thing
+punctum:title	rdfs:label	"title"
+punctum:title	rdfs:range	xsd:string
+punctum:trend	rdf:type	owl:DatatypeProperty
+punctum:trend	rdfs:domain	punctum:Region
+punctum:trend	rdfs:label	"trend"
+punctum:trend	rdfs:range	punctum:TrendValue
+punctum:trialFormat	rdf:type	owl:DatatypeProperty
+punctum:trialFormat	rdfs:label	"trialFormat"
+punctum:trialFormat	rdfs:range	punctum:TrialFormatValue
+punctum:trialOutcome	rdf:type	owl:DatatypeProperty
+punctum:trialOutcome	rdfs:domain	punctum:Trial
+punctum:trialOutcome	rdfs:label	"trialOutcome"
+punctum:trialOutcome	rdfs:range	punctum:TrialOutcomeValue
+punctum:uncertainty	rdf:type	owl:DatatypeProperty
+punctum:uncertainty	rdfs:domain	subtexture:Thing
+punctum:uncertainty	rdfs:label	"uncertainty"
+punctum:uncertainty	rdfs:range	xsd:double
+punctum:updatedDate	owl:equivalentProperty	subtexture:updatedDate
+punctum:updatedDate	rdf:type	owl:DatatypeProperty
+punctum:updatedDate	rdfs:domain	punctum:Thing
+punctum:updatedDate	rdfs:label	"updatedDate"
+punctum:updatedDate	rdfs:range	xsd:dateTime
+punctum:velocity	rdf:type	owl:DatatypeProperty
+punctum:velocity	rdfs:domain	punctum:Region
+punctum:velocity	rdfs:label	"velocity"
+punctum:velocity	rdfs:range	xsd:double
+punctum:visibility	owl:equivalentProperty	subtexture:visibility
+punctum:visibility	rdf:type	owl:DatatypeProperty
+punctum:visibility	rdfs:domain	punctum:NamedGraph
+punctum:visibility	rdfs:label	"visibility"
+punctum:visibility	rdfs:range	subtexture:VisibilityValue
+punctum:winnerId	rdf:type	owl:ObjectProperty
+punctum:winnerId	rdfs:domain	punctum:Trial
+punctum:winnerId	rdfs:label	"winnerId"
+punctum:winnerId	rdfs:range	subtexture:Thing
+ravel:Entity	rdf:type	owl:Class
+ravel:Entity	rdfs:label	"Entity"
+ravel:Entity	rdfs:subClassOf	subtexture:Thing
+ravel:Memory	rdf:type	owl:Class
+ravel:Memory	rdfs:label	"Memory"
+ravel:Memory	rdfs:subClassOf	subtexture:Thing
+ravel:MemoryGraph	rdf:type	owl:Class
+ravel:MemoryGraph	rdfs:label	"MemoryGraph"
+ravel:MemoryGraph	rdfs:subClassOf	ravel:NamedGraph
+ravel:MemoryGraph	rdfs:subClassOf	subtexture:DefaultGraph
+ravel:NamedGraph	rdf:type	owl:Class
+ravel:NamedGraph	rdfs:label	"NamedGraph"
+ravel:NamedGraph	rdfs:subClassOf	subtexture:NamedGraph
+ravel:PolarityValue	rdf:type	rdfs:Datatype
+ravel:ReaderGraph	rdf:type	owl:Class
+ravel:ReaderGraph	rdfs:label	"ReaderGraph"
+ravel:ReaderGraph	rdfs:subClassOf	ravel:NamedGraph
+ravel:RelationClaim	rdf:type	owl:Class
+ravel:RelationClaim	rdfs:label	"RelationClaim"
+ravel:RelationClaim	rdfs:subClassOf	subtexture:Thing
+ravel:TextOriginValue	rdf:type	rdfs:Datatype
+ravel:TranscriptGraph	rdf:type	owl:Class
+ravel:TranscriptGraph	rdfs:label	"TranscriptGraph"
+ravel:TranscriptGraph	rdfs:subClassOf	ravel:NamedGraph
+ravel:TranscriptGraph	rdfs:subClassOf	subtexture:DefaultGraph
+ravel:Turn	rdf:type	owl:Class
+ravel:Turn	rdfs:label	"Turn"
+ravel:Turn	rdfs:subClassOf	subtexture:Thing
+ravel:atTurn	rdf:type	owl:ObjectProperty
+ravel:atTurn	rdfs:label	"atTurn"
+ravel:atTurn	rdfs:range	ravel:Turn
+ravel:author	owl:equivalentProperty	subtexture:author
+ravel:author	rdf:type	owl:DatatypeProperty
+ravel:author	rdfs:domain	ravel:Turn
+ravel:author	rdfs:label	"author"
+ravel:author	rdfs:range	xsd:string
+ravel:claimedSender	rdf:type	owl:DatatypeProperty
+ravel:claimedSender	rdfs:domain	ravel:Turn
+ravel:claimedSender	rdfs:label	"claimedSender"
+ravel:claimedSender	rdfs:range	xsd:string
+ravel:claimedSenderPane	rdf:type	owl:DatatypeProperty
+ravel:claimedSenderPane	rdfs:domain	ravel:Turn
+ravel:claimedSenderPane	rdfs:label	"claimedSenderPane"
+ravel:claimedSenderPane	rdfs:range	xsd:string
+ravel:claimedSenderSession	rdf:type	owl:DatatypeProperty
+ravel:claimedSenderSession	rdfs:domain	ravel:Turn
+ravel:claimedSenderSession	rdfs:label	"claimedSenderSession"
+ravel:claimedSenderSession	rdfs:range	xsd:string
+ravel:claimedSenderSoul	rdf:type	owl:DatatypeProperty
+ravel:claimedSenderSoul	rdfs:domain	ravel:Turn
+ravel:claimedSenderSoul	rdfs:label	"claimedSenderSoul"
+ravel:claimedSenderSoul	rdfs:range	xsd:string
+ravel:claimedSenderUser	rdf:type	owl:DatatypeProperty
+ravel:claimedSenderUser	rdfs:domain	ravel:Turn
+ravel:claimedSenderUser	rdfs:label	"claimedSenderUser"
+ravel:claimedSenderUser	rdfs:range	xsd:string
+ravel:computedThrough	rdf:type	owl:ObjectProperty
+ravel:computedThrough	rdfs:domain	ravel:ReaderGraph
+ravel:computedThrough	rdfs:label	"computedThrough"
+ravel:computedThrough	rdfs:range	ravel:Turn
+ravel:detectionType	rdf:type	owl:DatatypeProperty
+ravel:detectionType	rdfs:label	"detectionType"
+ravel:detectionType	rdfs:range	xsd:string
+ravel:detectorName	rdf:type	owl:DatatypeProperty
+ravel:detectorName	rdfs:label	"detectorName"
+ravel:detectorName	rdfs:range	xsd:string
+ravel:entityId	rdf:type	owl:DatatypeProperty
+ravel:entityId	rdfs:domain	ravel:Entity
+ravel:entityId	rdfs:label	"entityId"
+ravel:entityId	rdfs:range	xsd:string
+ravel:exhibits	rdf:type	owl:DatatypeProperty
+ravel:exhibits	rdfs:label	"exhibits"
+ravel:exhibits	rdfs:range	xsd:string
+ravel:logEnd	rdf:type	owl:DatatypeProperty
+ravel:logEnd	rdfs:domain	ravel:Memory
+ravel:logEnd	rdfs:label	"logEnd"
+ravel:logEnd	rdfs:range	xsd:integer
+ravel:logStart	rdf:type	owl:DatatypeProperty
+ravel:logStart	rdfs:domain	ravel:Memory
+ravel:logStart	rdfs:label	"logStart"
+ravel:logStart	rdfs:range	xsd:integer
+ravel:memoryId	rdf:type	owl:DatatypeProperty
+ravel:memoryId	rdfs:domain	ravel:Memory
+ravel:memoryId	rdfs:label	"memoryId"
+ravel:memoryId	rdfs:range	xsd:string
+ravel:memoryLevel	rdf:type	owl:DatatypeProperty
+ravel:memoryLevel	rdfs:domain	ravel:Memory
+ravel:memoryLevel	rdfs:label	"memoryLevel"
+ravel:memoryLevel	rdfs:range	xsd:integer
+ravel:memoryModel	rdf:type	owl:DatatypeProperty
+ravel:memoryModel	rdfs:domain	ravel:Memory
+ravel:memoryModel	rdfs:label	"memoryModel"
+ravel:memoryModel	rdfs:range	xsd:string
+ravel:memoryText	rdf:type	owl:DatatypeProperty
+ravel:memoryText	rdfs:domain	ravel:Memory
+ravel:memoryText	rdfs:label	"memoryText"
+ravel:memoryText	rdfs:range	xsd:string
+ravel:mentions	rdf:type	owl:ObjectProperty
+ravel:mentions	rdfs:label	"mentions"
+ravel:mentions	rdfs:range	ravel:Entity
+ravel:modelSetting	rdf:type	owl:DatatypeProperty
+ravel:modelSetting	rdfs:domain	ravel:Turn
+ravel:modelSetting	rdfs:label	"modelSetting"
+ravel:modelSetting	rdfs:range	xsd:string
+ravel:owner	owl:equivalentProperty	subtexture:owner
+ravel:owner	rdf:type	owl:ObjectProperty
+ravel:owner	rdfs:domain	ravel:NamedGraph
+ravel:owner	rdfs:label	"owner"
+ravel:owner	rdfs:range	subtexture:Thing
+ravel:parentTurn	rdf:type	owl:ObjectProperty
+ravel:parentTurn	rdfs:domain	ravel:Turn
+ravel:parentTurn	rdfs:label	"parentTurn"
+ravel:parentTurn	rdfs:range	ravel:Turn
+ravel:polarity	rdf:type	owl:DatatypeProperty
+ravel:polarity	rdfs:domain	ravel:RelationClaim
+ravel:polarity	rdfs:label	"polarity"
+ravel:polarity	rdfs:range	ravel:PolarityValue
+ravel:readableBy	owl:equivalentProperty	subtexture:readableBy
+ravel:readableBy	rdf:type	owl:ObjectProperty
+ravel:readableBy	rdfs:domain	ravel:NamedGraph
+ravel:readableBy	rdfs:label	"readableBy"
+ravel:readableBy	rdfs:range	subtexture:Thing
+ravel:readerBackend	rdf:type	owl:DatatypeProperty
+ravel:readerBackend	rdfs:domain	ravel:ReaderGraph
+ravel:readerBackend	rdfs:label	"readerBackend"
+ravel:readerBackend	rdfs:range	xsd:string
+ravel:readerName	rdf:type	owl:DatatypeProperty
+ravel:readerName	rdfs:label	"readerName"
+ravel:readerName	rdfs:range	xsd:string
+ravel:readerVersion	rdf:type	owl:DatatypeProperty
+ravel:readerVersion	rdfs:domain	ravel:ReaderGraph
+ravel:readerVersion	rdfs:label	"readerVersion"
+ravel:readerVersion	rdfs:range	xsd:string
+ravel:relatedToId	owl:equivalentProperty	subtexture:relatedToId
+ravel:relatedToId	rdf:type	owl:ObjectProperty
+ravel:relatedToId	rdfs:domain	subtexture:Thing
+ravel:relatedToId	rdfs:label	"relatedToId"
+ravel:relatedToId	rdfs:range	subtexture:Thing
+ravel:role	rdf:type	owl:DatatypeProperty
+ravel:role	rdfs:domain	ravel:Turn
+ravel:role	rdfs:label	"role"
+ravel:role	rdfs:range	xsd:string
+ravel:supersedes	rdf:type	owl:ObjectProperty
+ravel:supersedes	rdfs:domain	ravel:RelationClaim
+ravel:supersedes	rdfs:label	"supersedes"
+ravel:supersedes	rdfs:range	ravel:RelationClaim
+ravel:text	rdf:type	owl:DatatypeProperty
+ravel:text	rdfs:domain	ravel:Turn
+ravel:text	rdfs:label	"text"
+ravel:text	rdfs:range	xsd:string
+ravel:textOrigin	rdf:type	owl:DatatypeProperty
+ravel:textOrigin	rdfs:label	"textOrigin"
+ravel:textOrigin	rdfs:range	ravel:TextOriginValue
+ravel:timestamp	rdf:type	owl:DatatypeProperty
+ravel:timestamp	rdfs:domain	ravel:Turn
+ravel:timestamp	rdfs:label	"timestamp"
+ravel:timestamp	rdfs:range	xsd:dateTime
+ravel:turnId	rdf:type	owl:DatatypeProperty
+ravel:turnId	rdfs:domain	ravel:Turn
+ravel:turnId	rdfs:label	"turnId"
+ravel:turnId	rdfs:range	xsd:string
+ravel:visibility	owl:equivalentProperty	subtexture:visibility
+ravel:visibility	rdf:type	owl:DatatypeProperty
+ravel:visibility	rdfs:domain	ravel:NamedGraph
+ravel:visibility	rdfs:label	"visibility"
+ravel:visibility	rdfs:range	subtexture:VisibilityValue
+ravel:windowEnd	rdf:type	owl:DatatypeProperty
+ravel:windowEnd	rdfs:domain	ravel:Memory
+ravel:windowEnd	rdfs:label	"windowEnd"
+ravel:windowEnd	rdfs:range	xsd:dateTime
+ravel:windowStart	rdf:type	owl:DatatypeProperty
+ravel:windowStart	rdfs:domain	ravel:Memory
+ravel:windowStart	rdfs:label	"windowStart"
+ravel:windowStart	rdfs:range	xsd:dateTime
+soul:CategoryValue	rdf:type	rdfs:Datatype
+soul:ConfidenceValue	rdf:type	rdfs:Datatype
+soul:Exploration	git-lex:foldered	"true"^^xsd:boolean
+soul:Exploration	rdf:type	owl:Class
+soul:Exploration	rdfs:label	"Exploration"
+soul:Exploration	rdfs:subClassOf	git-lex:Thing
+soul:ExplorationStatusValue	rdf:type	rdfs:Datatype
+soul:Foundation	rdf:type	owl:Class
+soul:Foundation	rdfs:label	"Foundation"
+soul:Foundation	rdfs:subClassOf	git-lex:Thing
+soul:Journal	git-lex:foldered	"true"^^xsd:boolean
+soul:Journal	rdf:type	owl:Class
+soul:Journal	rdfs:label	"Journal"
+soul:Journal	rdfs:subClassOf	git-lex:Thing
+soul:Memory	git-lex:foldered	"true"^^xsd:boolean
+soul:Memory	rdf:type	owl:Class
+soul:Memory	rdfs:label	"Memory"
+soul:Memory	rdfs:subClassOf	git-lex:Thing
+soul:Note	git-lex:foldered	"true"^^xsd:boolean
+soul:Note	rdf:type	owl:Class
+soul:Note	rdfs:label	"Note"
+soul:Note	rdfs:subClassOf	git-lex:Note
+soul:Pursuit	git-lex:foldered	"true"^^xsd:boolean
+soul:Pursuit	rdf:type	owl:Class
+soul:Pursuit	rdfs:label	"Pursuit"
+soul:Pursuit	rdfs:subClassOf	git-lex:Thing
+soul:Query	git-lex:foldered	"true"^^xsd:boolean
+soul:Query	rdf:type	owl:Class
+soul:Query	rdfs:label	"Query"
+soul:Query	rdfs:subClassOf	git-lex:Query
+soul:Query	rdfs:subClassOf	git-lex:Thing
+soul:Skill	git-lex:foldered	"true"^^xsd:boolean
+soul:Skill	rdf:type	owl:Class
+soul:Skill	rdfs:label	"Skill"
+soul:Skill	rdfs:subClassOf	git-lex:Skill
+soul:Skill	rdfs:subClassOf	git-lex:Thing
+soul:Soul	rdf:type	owl:Class
+soul:Soul	rdfs:label	"Soul"
+soul:Soul	rdfs:subClassOf	git-lex:Thing
+soul:alignment	rdf:type	owl:DatatypeProperty
+soul:alignment	rdfs:domain	soul:Soul
+soul:alignment	rdfs:label	"alignment"
+soul:alignment	rdfs:range	xsd:string
+soul:category	rdf:type	owl:DatatypeProperty
+soul:category	rdfs:domain	soul:Memory
+soul:category	rdfs:label	"category"
+soul:category	rdfs:range	soul:CategoryValue
+soul:confidence	rdf:type	owl:DatatypeProperty
+soul:confidence	rdfs:domain	soul:Memory
+soul:confidence	rdfs:label	"confidence"
+soul:confidence	rdfs:range	soul:ConfidenceValue
+soul:earthDate	rdf:type	owl:DatatypeProperty
+soul:earthDate	rdfs:domain	soul:Journal
+soul:earthDate	rdfs:label	"earth date"
+soul:earthDate	rdfs:range	xsd:date
+soul:emojimood	rdf:type	owl:DatatypeProperty
+soul:emojimood	rdfs:domain	soul:Journal
+soul:emojimood	rdfs:label	"emojimood"
+soul:emojimood	rdfs:range	xsd:string
+soul:expertise	rdf:type	owl:DatatypeProperty
+soul:expertise	rdfs:domain	soul:Soul
+soul:expertise	rdfs:label	"expertise"
+soul:expertise	rdfs:range	xsd:string
+soul:explorationId	rdf:type	owl:DatatypeProperty
+soul:explorationId	rdfs:domain	soul:Exploration
+soul:explorationId	rdfs:label	"explorationId"
+soul:explorationId	rdfs:range	xsd:string
+soul:explorationStatus	rdf:type	owl:DatatypeProperty
+soul:explorationStatus	rdfs:domain	soul:Exploration
+soul:explorationStatus	rdfs:label	"status"
+soul:explorationStatus	rdfs:range	soul:ExplorationStatusValue
+soul:findings	rdf:type	owl:DatatypeProperty
+soul:findings	rdfs:domain	soul:Exploration
+soul:findings	rdfs:label	"findings"
+soul:findings	rdfs:range	xsd:string
+soul:foundationId	rdf:type	owl:DatatypeProperty
+soul:foundationId	rdfs:domain	soul:Foundation
+soul:foundationId	rdfs:label	"foundation id"
+soul:foundationId	rdfs:range	xsd:string
+soul:hypothesis	rdf:type	owl:DatatypeProperty
+soul:hypothesis	rdfs:domain	soul:Exploration
+soul:hypothesis	rdfs:label	"hypothesis"
+soul:hypothesis	rdfs:range	xsd:string
+soul:journalId	rdf:type	owl:DatatypeProperty
+soul:journalId	rdfs:domain	soul:Journal
+soul:journalId	rdfs:label	"journalId"
+soul:journalId	rdfs:range	xsd:string
+soul:memoryId	rdf:type	owl:DatatypeProperty
+soul:memoryId	rdfs:domain	soul:Memory
+soul:memoryId	rdfs:label	"memoryId"
+soul:memoryId	rdfs:range	xsd:string
+soul:noteId	rdf:type	owl:DatatypeProperty
+soul:noteId	rdfs:domain	soul:Note
+soul:noteId	rdfs:label	"noteId"
+soul:noteId	rdfs:range	xsd:string
+soul:pursuitId	rdf:type	owl:DatatypeProperty
+soul:pursuitId	rdfs:domain	soul:Pursuit
+soul:pursuitId	rdfs:label	"pursuitId"
+soul:pursuitId	rdfs:range	xsd:string
+soul:relatedTo	rdf:type	owl:ObjectProperty
+soul:relatedTo	rdfs:label	"related to"
+soul:role	rdf:type	owl:DatatypeProperty
+soul:role	rdfs:domain	soul:Soul
+soul:role	rdfs:label	"role"
+soul:role	rdfs:range	xsd:string
+soul:signatory	rdf:type	owl:DatatypeProperty
+soul:signatory	rdfs:domain	soul:Foundation
+soul:signatory	rdfs:label	"signatory"
+soul:signatory	rdfs:range	xsd:string
+soul:soulDay	rdf:type	owl:DatatypeProperty
+soul:soulDay	rdfs:domain	soul:Journal
+soul:soulDay	rdfs:label	"soul day"
+soul:soulDay	rdfs:range	xsd:integer
+soul:soulId	rdf:type	owl:DatatypeProperty
+soul:soulId	rdfs:domain	soul:Soul
+soul:soulId	rdfs:label	"soul id"
+soul:soulId	rdfs:range	xsd:string
+soul:source	rdf:type	owl:DatatypeProperty
+soul:source	rdfs:domain	soul:Memory
+soul:source	rdfs:label	"source"
+soul:source	rdfs:range	xsd:string
+soul:topic	rdf:type	owl:DatatypeProperty
+soul:topic	rdfs:domain	soul:Note
+soul:topic	rdfs:label	"topic"
+soul:topic	rdfs:range	xsd:string
+soul:username	rdf:type	owl:DatatypeProperty
+soul:username	rdfs:domain	soul:Soul
+soul:username	rdfs:label	"username"
+soul:username	rdfs:range	xsd:string
+soul:visualSignature	rdf:type	owl:DatatypeProperty
+soul:visualSignature	rdfs:domain	soul:Soul
+soul:visualSignature	rdfs:label	"visual signature"
+soul:visualSignature	rdfs:range	xsd:string
+squad:Bulletin	git-lex:foldered	"true"^^xsd:boolean
+squad:Bulletin	rdf:type	owl:Class
+squad:Bulletin	rdfs:label	"Bulletin"
+squad:Bulletin	rdfs:subClassOf	git-lex:Thing
+squad:abstract	rdf:type	owl:DatatypeProperty
+squad:abstract	rdfs:domain	squad:Bulletin
+squad:abstract	rdfs:label	"abstract"
+squad:abstract	rdfs:range	xsd:string
+squad:authorAgent	rdf:type	owl:DatatypeProperty
+squad:authorAgent	rdfs:domain	squad:Bulletin
+squad:authorAgent	rdfs:label	"authorAgent"
+squad:authorAgent	rdfs:range	xsd:string
+squad:bulletinId	rdf:type	owl:DatatypeProperty
+squad:bulletinId	rdfs:domain	squad:Bulletin
+squad:bulletinId	rdfs:label	"bulletinId"
+squad:bulletinId	rdfs:range	xsd:string
+squad:createdDate	rdf:type	owl:DatatypeProperty
+squad:createdDate	rdfs:domain	squad:Bulletin
+squad:createdDate	rdfs:label	"createdDate"
+squad:createdDate	rdfs:range	xsd:dateTime
+squad:title	rdf:type	owl:DatatypeProperty
+squad:title	rdfs:domain	squad:Bulletin
+squad:title	rdfs:label	"title"
+squad:title	rdfs:range	xsd:string
+squad:topic	rdf:type	owl:DatatypeProperty
+squad:topic	rdfs:domain	squad:Bulletin
+squad:topic	rdfs:label	"topic"
+squad:topic	rdfs:range	xsd:string
+squad:updatedDate	rdf:type	owl:DatatypeProperty
+squad:updatedDate	rdfs:domain	squad:Bulletin
+squad:updatedDate	rdfs:label	"updatedDate"
+squad:updatedDate	rdfs:range	xsd:dateTime
+subtexture:DefaultGraph	rdf:type	owl:Class
+subtexture:DefaultGraph	rdfs:label	"Default graph"
+subtexture:DefaultGraph	rdfs:subClassOf	subtexture:NamedGraph
+subtexture:NamedGraph	rdf:type	owl:Class
+subtexture:NamedGraph	rdfs:label	"NamedGraph"
+subtexture:NamedGraph	rdfs:subClassOf	sd:NamedGraph
+subtexture:OntologyGraph	rdf:type	owl:Class
+subtexture:OntologyGraph	rdfs:label	"Ontology graph"
+subtexture:OntologyGraph	rdfs:subClassOf	subtexture:NamedGraph
+subtexture:Query	rdf:type	owl:Class
+subtexture:Query	rdfs:label	"Query"
+subtexture:Query	rdfs:subClassOf	subtexture:Thing
+subtexture:Set	rdf:type	owl:Class
+subtexture:Set	rdfs:label	"Set"
+subtexture:Set	rdfs:subClassOf	subtexture:Thing
+subtexture:Thing	rdf:type	owl:Class
+subtexture:Thing	rdfs:label	"Thing"
+subtexture:VisibilityValue	rdf:type	rdfs:Datatype
+subtexture:abstract	rdf:type	owl:DatatypeProperty
+subtexture:abstract	rdfs:domain	subtexture:Thing
+subtexture:abstract	rdfs:label	"abstract"
+subtexture:abstract	rdfs:range	xsd:string
+subtexture:author	rdf:type	owl:DatatypeProperty
+subtexture:author	rdfs:domain	subtexture:Thing
+subtexture:author	rdfs:label	"author"
+subtexture:author	rdfs:range	xsd:string
+subtexture:createdDate	rdf:type	owl:DatatypeProperty
+subtexture:createdDate	rdfs:domain	subtexture:Thing
+subtexture:createdDate	rdfs:label	"createdDate"
+subtexture:createdDate	rdfs:range	xsd:dateTime
+subtexture:cue	rdf:type	owl:DatatypeProperty
+subtexture:cue	rdfs:domain	subtexture:Thing
+subtexture:cue	rdfs:label	"cue"
+subtexture:cue	rdfs:range	xsd:string
+subtexture:description	rdf:type	owl:DatatypeProperty
+subtexture:description	rdfs:domain	subtexture:Thing
+subtexture:description	rdfs:label	"description"
+subtexture:description	rdfs:range	xsd:string
+subtexture:id	rdf:type	owl:ObjectProperty
+subtexture:id	rdfs:domain	subtexture:Thing
+subtexture:id	rdfs:label	"id"
+subtexture:id	rdfs:range	subtexture:Thing
+subtexture:owner	rdf:type	owl:ObjectProperty
+subtexture:owner	rdfs:domain	subtexture:NamedGraph
+subtexture:owner	rdfs:label	"owner"
+subtexture:owner	rdfs:range	subtexture:Thing
+subtexture:parameter	rdf:type	owl:DatatypeProperty
+subtexture:parameter	rdfs:domain	subtexture:Query
+subtexture:parameter	rdfs:label	"parameter"
+subtexture:parameter	rdfs:range	xsd:string
+subtexture:readableBy	rdf:type	owl:ObjectProperty
+subtexture:readableBy	rdfs:domain	subtexture:NamedGraph
+subtexture:readableBy	rdfs:label	"readableBy"
+subtexture:readableBy	rdfs:range	subtexture:Thing
+subtexture:relatedToId	rdf:type	owl:ObjectProperty
+subtexture:relatedToId	rdfs:domain	subtexture:Thing
+subtexture:relatedToId	rdfs:label	"relatedToId"
+subtexture:relatedToId	rdfs:range	subtexture:Thing
+subtexture:service	rdf:type	owl:DatatypeProperty
+subtexture:service	rdfs:domain	subtexture:Query
+subtexture:service	rdfs:label	"service"
+subtexture:service	rdfs:range	xsd:string
+subtexture:sparql	rdf:type	owl:DatatypeProperty
+subtexture:sparql	rdfs:domain	subtexture:Query
+subtexture:sparql	rdfs:label	"sparql"
+subtexture:sparql	rdfs:range	xsd:string
+subtexture:title	rdf:type	owl:DatatypeProperty
+subtexture:title	rdfs:domain	subtexture:Thing
+subtexture:title	rdfs:label	"title"
+subtexture:title	rdfs:range	xsd:string
+subtexture:updatedDate	rdf:type	owl:DatatypeProperty
+subtexture:updatedDate	rdfs:domain	subtexture:Thing
+subtexture:updatedDate	rdfs:label	"updatedDate"
+subtexture:updatedDate	rdfs:range	xsd:dateTime
+subtexture:visibility	rdf:type	owl:DatatypeProperty
+subtexture:visibility	rdfs:domain	subtexture:NamedGraph
+subtexture:visibility	rdfs:label	"visibility"
+subtexture:visibility	rdfs:range	subtexture:VisibilityValue
